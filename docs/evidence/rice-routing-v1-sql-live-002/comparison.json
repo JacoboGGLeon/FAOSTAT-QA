@@ -1,0 +1,1387 @@
+{
+  "latency_method": "SDK usage.client_duration_ms for one inference request per stage; paired sum excludes non-inference work",
+  "latency_ms": {
+    "flat": {
+      "context": {
+        "n": 10,
+        "median_ms": 2325.106,
+        "min_ms": 2188.622,
+        "max_ms": 6933.756
+      },
+      "sql": {
+        "n": 10,
+        "median_ms": 1716.271,
+        "min_ms": 1184.417,
+        "max_ms": 2504.838
+      },
+      "inference_sum": {
+        "n": 10,
+        "median_ms": 4022.943,
+        "min_ms": 3517.743,
+        "max_ms": 9438.594000000001
+      },
+      "prior_context": {
+        "n": 10,
+        "median_ms": 2210.199,
+        "min_ms": 1942.955,
+        "max_ms": 5732.874
+      },
+      "prior_sql": {
+        "n": 10,
+        "median_ms": 1636.034,
+        "min_ms": 1038.952,
+        "max_ms": 2434.842
+      },
+      "prior_inference_sum": {
+        "n": 10,
+        "median_ms": 3830.141,
+        "min_ms": 3243.633,
+        "max_ms": 8167.716
+      }
+    },
+    "hkb": {
+      "context": {
+        "n": 10,
+        "median_ms": 2376.145,
+        "min_ms": 2255.845,
+        "max_ms": 2971.625
+      },
+      "sql": {
+        "n": 10,
+        "median_ms": 1319.745,
+        "min_ms": 679.909,
+        "max_ms": 1663.812
+      },
+      "inference_sum": {
+        "n": 10,
+        "median_ms": 3761.253,
+        "min_ms": 2979.541,
+        "max_ms": 4283.112
+      },
+      "prior_context": {
+        "n": 10,
+        "median_ms": 2370.699,
+        "min_ms": 2214.766,
+        "max_ms": 2498.104
+      },
+      "prior_sql": {
+        "n": 10,
+        "median_ms": 1422.827,
+        "min_ms": 660.063,
+        "max_ms": 1592.063
+      },
+      "prior_inference_sum": {
+        "n": 10,
+        "median_ms": 3849.988,
+        "min_ms": 2885.8940000000002,
+        "max_ms": 4014.5200000000004
+      }
+    }
+  },
+  "stage_wall": {
+    "context_seconds": 63.2147783,
+    "scope": "Whole CLI stage, including initialization, all cases, validation and evidence writes",
+    "sql_seconds": 41.3186949
+  },
+  "prior_live_scores": {
+    "flat": 10,
+    "hkb": 6
+  },
+  "sdk": "2.1.9",
+  "context_requests": 20,
+  "sql_requests": 20,
+  "offline_scores": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "context_scores": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "live_scores": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "same_case_outcomes": 20,
+  "same_sql_inputs": 20,
+  "same_compiled_sql": 20,
+  "same_rows": 20,
+  "context_accepted": 20,
+  "plans_accepted": 20,
+  "compilers_succeeded": 20,
+  "different_input_pairs": 0,
+  "max_context_message_bytes": 2820,
+  "max_sql_message_bytes": 1713,
+  "pairs": [
+    {
+      "case_id": "brazil-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "brazil-synonym",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "thailand-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "thailand-synonym",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "japan-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "japan-synonym",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    }
+  ],
+  "runs": [
+    {
+      "latency_ms": {
+        "context": 6933.756,
+        "sql": 2504.838,
+        "inference_sum": 9438.594000000001,
+        "prior_context": 5732.874,
+        "prior_sql": 2434.842,
+        "prior_inference_sum": 8167.716
+      },
+      "case_id": "brazil-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2316.835,
+        "sql": 1400.799,
+        "inference_sum": 3717.634,
+        "prior_context": 2319.071,
+        "prior_sql": 1226.782,
+        "prior_inference_sum": 3545.853
+      },
+      "case_id": "brazil-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2482.773,
+        "sql": 1737.76,
+        "inference_sum": 4220.533,
+        "prior_context": 2193.379,
+        "prior_sql": 1647.609,
+        "prior_inference_sum": 3840.988
+      },
+      "case_id": "brazil-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2314.781,
+        "sql": 1276.086,
+        "inference_sum": 3590.867,
+        "prior_context": 2422.328,
+        "prior_sql": 1592.063,
+        "prior_inference_sum": 4014.391
+      },
+      "case_id": "brazil-synonym",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2389.682,
+        "sql": 1805.698,
+        "inference_sum": 4195.38,
+        "prior_context": 2215.718,
+        "prior_sql": 1458.949,
+        "prior_inference_sum": 3674.667
+      },
+      "case_id": "thailand-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2500.462,
+        "sql": 1304.41,
+        "inference_sum": 3804.8720000000003,
+        "prior_context": 2316.384,
+        "prior_sql": 1231.577,
+        "prior_inference_sum": 3547.9610000000002
+      },
+      "case_id": "thailand-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2384.982,
+        "sql": 1486.297,
+        "inference_sum": 3871.279,
+        "prior_context": 2165.187,
+        "prior_sql": 1654.107,
+        "prior_inference_sum": 3819.294
+      },
+      "case_id": "thailand-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2971.625,
+        "sql": 1311.487,
+        "inference_sum": 4283.112,
+        "prior_context": 2438.345,
+        "prior_sql": 1520.551,
+        "prior_inference_sum": 3958.8959999999997
+      },
+      "case_id": "thailand-synonym",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2247.18,
+        "sql": 1694.781,
+        "inference_sum": 3941.961,
+        "prior_context": 2445.94,
+        "prior_sql": 1624.459,
+        "prior_inference_sum": 4070.3990000000003
+      },
+      "case_id": "japan-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2255.845,
+        "sql": 1328.004,
+        "inference_sum": 3583.8489999999997,
+        "prior_context": 2491.439,
+        "prior_sql": 1331.459,
+        "prior_inference_sum": 3822.898
+      },
+      "case_id": "japan-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2316.887,
+        "sql": 1583.081,
+        "inference_sum": 3899.968,
+        "prior_context": 2231.195,
+        "prior_sql": 1648.788,
+        "prior_inference_sum": 3879.983
+      },
+      "case_id": "japan-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2541.771,
+        "sql": 1295.427,
+        "inference_sum": 3837.1980000000003,
+        "prior_context": 2498.104,
+        "prior_sql": 1514.194,
+        "prior_inference_sum": 4012.298
+      },
+      "case_id": "japan-synonym",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "latency_ms": {
+        "context": 2314.62,
+        "sql": 2038.411,
+        "inference_sum": 4353.031,
+        "prior_context": 2375.904,
+        "prior_sql": 1864.156,
+        "prior_inference_sum": 4240.0599999999995
+      },
+      "case_id": "indonesia-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "latency_ms": {
+        "context": 2435.454,
+        "sql": 1663.812,
+        "inference_sum": 4099.266,
+        "prior_context": 2307.29,
+        "prior_sql": 1569.789,
+        "prior_inference_sum": 3877.0789999999997
+      },
+      "case_id": "indonesia-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "latency_ms": {
+        "context": 2188.622,
+        "sql": 1915.304,
+        "inference_sum": 4103.9259999999995,
+        "prior_context": 2180.001,
+        "prior_sql": 1584.146,
+        "prior_inference_sum": 3764.147
+      },
+      "case_id": "indonesia-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "latency_ms": {
+        "context": 2438.939,
+        "sql": 1532.214,
+        "inference_sum": 3971.153,
+        "prior_context": 2466.434,
+        "prior_sql": 1548.086,
+        "prior_inference_sum": 4014.5200000000004
+      },
+      "case_id": "indonesia-synonym",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "latency_ms": {
+        "context": 2333.326,
+        "sql": 1184.417,
+        "inference_sum": 3517.743,
+        "prior_context": 2204.681,
+        "prior_sql": 1038.952,
+        "prior_inference_sum": 3243.633
+      },
+      "case_id": "japan-source-ambiguity",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT"
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    },
+    {
+      "latency_ms": {
+        "context": 2299.632,
+        "sql": 679.909,
+        "inference_sum": 2979.541,
+        "prior_context": 2225.831,
+        "prior_sql": 660.063,
+        "prior_inference_sum": 2885.8940000000002
+      },
+      "case_id": "japan-source-ambiguity",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 0
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 0
+        }
+      },
+      "candidate_tables": [
+        "GT"
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    },
+    {
+      "latency_ms": {
+        "context": 2293.1,
+        "sql": 1480.206,
+        "inference_sum": 3773.3059999999996,
+        "prior_context": 1942.955,
+        "prior_sql": 1395.931,
+        "prior_inference_sum": 3338.886
+      },
+      "case_id": "thailand-missing-year",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          1800
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    },
+    {
+      "latency_ms": {
+        "context": 2283.72,
+        "sql": 1335.731,
+        "inference_sum": 3619.451,
+        "prior_context": 2214.766,
+        "prior_sql": 1184.752,
+        "prior_inference_sum": 3399.518
+      },
+      "case_id": "thailand-missing-year",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 1
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 1
+        }
+      },
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          1800
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    }
+  ]
+}

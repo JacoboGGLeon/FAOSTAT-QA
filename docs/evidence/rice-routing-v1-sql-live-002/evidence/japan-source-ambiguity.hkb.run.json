@@ -1,0 +1,309 @@
+{
+  "text": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}"
+  },
+  "data": {
+    "action": "clarify",
+    "parameter_refs": []
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 387,
+    "completion_tokens": 17,
+    "prompt_tokens": 370,
+    "input_tokens": 370,
+    "output_tokens": 17,
+    "requests": 1,
+    "client_duration_ms": 679.909,
+    "inference_requests": 1,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2SQL_recovered_context",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Japan's rice methane emissions in kt in 2020?",
+      "resolution": "clarify",
+      "unsupported": [],
+      "series_cards": [
+        {
+          "series_ref": "s0",
+          "area": "Japan",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source": "UNFCCC"
+        },
+        {
+          "series_ref": "s1",
+          "area": "Japan",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source": "FAO TIER 1"
+        }
+      ],
+      "year_refs": {
+        "y0": 2020
+      }
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-634a4fb490ad49e1af063dff8985d8df"
+    ],
+    "writes": [
+      "action",
+      "parameter_refs"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 544,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-350a36899eaf404083ab01d632478ed0",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}"
+      },
+      "data": {
+        "output": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "result_ref": "run-6d5a179d70d24804a3e84a0f5c69a66e"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 387,
+        "completion_tokens": 17,
+        "prompt_tokens": 370,
+        "input_tokens": 370,
+        "output_tokens": 17,
+        "requests": 1,
+        "client_duration_ms": 679.909,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2SQL_recovered_context"
+      },
+      "execution_id": "run-634a4fb490ad49e1af063dff8985d8df",
+      "parent_execution_id": "run-350a36899eaf404083ab01d632478ed0",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}"
+          },
+          "data": {
+            "action": "clarify",
+            "parameter_refs": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 387,
+            "completion_tokens": 17,
+            "prompt_tokens": 370,
+            "input_tokens": 370,
+            "output_tokens": 17,
+            "requests": 1,
+            "client_duration_ms": 679.909,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "NL2SQL_recovered_context",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-6d5a179d70d24804a3e84a0f5c69a66e",
+          "parent_execution_id": "run-634a4fb490ad49e1af063dff8985d8df",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"parameter_refs\": []\n}"
+              },
+              "data": {
+                "action": "clarify",
+                "parameter_refs": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 387,
+                "completion_tokens": 17,
+                "prompt_tokens": 370,
+                "input_tokens": 370,
+                "output_tokens": 17,
+                "requests": 1,
+                "client_duration_ms": 679.909,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1002.998
+                },
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1002.998
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2SQL_recovered_context",
+                "input": {
+                  "question": "What were Japan's rice methane emissions in kt in 2020?",
+                  "resolution": "clarify",
+                  "unsupported": [],
+                  "series_cards": [
+                    {
+                      "series_ref": "s0",
+                      "area": "Japan",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source": "UNFCCC"
+                    },
+                    {
+                      "series_ref": "s1",
+                      "area": "Japan",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source": "FAO TIER 1"
+                    }
+                  ],
+                  "year_refs": {
+                    "y0": 2020
+                  }
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-2786b3f9238f41b6af2a505ac02995b7",
+              "parent_execution_id": "run-6d5a179d70d24804a3e84a0f5c69a66e",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

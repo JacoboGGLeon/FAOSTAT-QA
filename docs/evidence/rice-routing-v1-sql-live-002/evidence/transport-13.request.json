@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"query\"], \"title\": \"Action\", \"type\": \"string\"}, \"parameter_refs\": {\"items\": {\"type\": \"string\", \"enum\": [\"s0\", \"s1\", \"y0\", \"y1\"]}, \"title\": \"Parameter Refs\", \"type\": \"array\", \"minItems\": 4, \"maxItems\": 4, \"uniqueItems\": true}}, \"required\": [\"action\", \"parameter_refs\"], \"title\": \"SQLSelectionPlan\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"For 2019 and 2020, report Indonesia's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.\",\n  \"resolution\": \"select\",\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_ref\": \"s0\",\n      \"area\": \"Indonesia\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"FAO TIER 1\"\n    },\n    {\n      \"series_ref\": \"s1\",\n      \"area\": \"Indonesia\",\n      \"element\": \"Gross Production Index Number (2014-2016 = 100)\",\n      \"unit\": \"\",\n      \"source\": \"\"\n    }\n  ],\n  \"year_refs\": {\n    \"y0\": 2019,\n    \"y1\": 2020\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

@@ -105,3 +105,6 @@ Rice Routing V1 live validation reproduced all 20 offline case/method outcomes. 
 
 
 Measure-compatible HKB L3 routing passed Rice Routing V1 offline with Flat 10/10 and HKB 10/10. The unchanged NL2SQL V3 actor used mocked responses, and the compiler ran against the pinned source. The suite passed 90 installed-wheel tests. Evidence is in docs/evidence/rice-routing-v1-offline-004.
+
+
+Rice Routing V1 with corrected L3 and Ollama passed 10/10 for both methods at retrieval and through the common NL2SQL V3 chain with Agentic Systems 2.1.9. The 40 requests used zero retries. All 20 outcomes matched corrected offline evidence. Per-case inference times and stage stopwatch measurements are in docs/evidence/rice-routing-v1-sql-live-002/comparison.json.
