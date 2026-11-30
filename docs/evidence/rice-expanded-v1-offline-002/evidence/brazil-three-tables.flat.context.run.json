@@ -1,0 +1,759 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+    "retrieval": {
+      "handle": "8472407b455449a9a2eb25a905e935b1",
+      "count": 3,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1",
+                "c2"
+              ]
+            },
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Brazil\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c1\",\"QI\",\"Brazil\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c2\",\"QCL\",\"Brazil\",\"Rice\",\"Production\",\"t\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Brazil",
+            "measure": "ch4",
+            "options": [
+              "c0"
+            ]
+          },
+          {
+            "area": "Brazil",
+            "measure": "index_gross",
+            "options": [
+              "c1"
+            ]
+          },
+          {
+            "area": "Brazil",
+            "measure": "production_volume",
+            "options": [
+              "c2"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "c1": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "c2": "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3"
+      },
+      "input_bytes_upper_bound": 2792,
+      "input_budget_bytes": 3300,
+      "candidates_included": 3,
+      "schema_sha256": "08374a4dbc0442fff12805139a57059dde9a7a0b9c89cb3a482a5dd77dfd350c",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [
+      "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+      "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+      "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+          "table_code": "GT",
+          "area_code": "21",
+          "area": "Brazil",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -18.458286310917963
+        },
+        {
+          "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+          "table_code": "QI",
+          "area_code": "21",
+          "area": "Brazil",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -16.049628204236125
+        },
+        {
+          "series_id": "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3",
+          "table_code": "QCL",
+          "area_code": "21",
+          "area": "Brazil",
+          "item": "Rice",
+          "element_code": "5510",
+          "element": "Production",
+          "unit": "t",
+          "source_code": "",
+          "source": "",
+          "score": -10.842800412931217
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "21",
+          "area": "Brazil"
+        }
+      ],
+      "truncated": false,
+      "examined": 69,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2020\" OR \"brazil\" OR \"fao\" OR \"gross\" OR \"index\" OR \"kt\" OR \"methane\" OR \"production\" OR \"s\" OR \"show\" OR \"tier\" OR \"volume\"",
+        "area_codes": [
+          "21"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 3
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-9c008ab9fca945efb357005fea82981f",
+      "run-d96d2efe37ef410db46307e6920eb721",
+      "run-ca6ec4892da24bbcb86ab15920edbaf3"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 4100,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-aba3506ff0164362ba4fedce562452d0",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "8472407b455449a9a2eb25a905e935b1",
+          "count": 3,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "8472407b455449a9a2eb25a905e935b1",
+          "count": 3,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-9c008ab9fca945efb357005fea82981f",
+      "parent_execution_id": "run-aba3506ff0164362ba4fedce562452d0",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "8472407b455449a9a2eb25a905e935b1",
+              "count": 3,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "8472407b455449a9a2eb25a905e935b1",
+              "count": 3,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-bb55e0070d3e4cd6be3f63b5c5e5e5d6",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "8472407b455449a9a2eb25a905e935b1",
+                    "count": 3,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+            },
+            "tool_input": {
+              "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-5c74d1218df741228c7fe1bc544736ca",
+          "parent_execution_id": "run-9c008ab9fca945efb357005fea82981f",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "c9c410dbd90c4dd58d76fc542aeb441d",
+          "count": 3
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "c9c410dbd90c4dd58d76fc542aeb441d",
+          "count": 3
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-d96d2efe37ef410db46307e6920eb721",
+      "parent_execution_id": "run-aba3506ff0164362ba4fedce562452d0",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "c9c410dbd90c4dd58d76fc542aeb441d",
+              "count": 3
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "c9c410dbd90c4dd58d76fc542aeb441d",
+              "count": 3
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-9bd6524f45d04a88ae17b622ef731c91",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+                "retrieval": {
+                  "handle": "8472407b455449a9a2eb25a905e935b1",
+                  "count": 3,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "c9c410dbd90c4dd58d76fc542aeb441d",
+                    "count": 3
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+              "retrieval": {
+                "handle": "8472407b455449a9a2eb25a905e935b1",
+                "count": 3,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+              "retrieval": {
+                "handle": "8472407b455449a9a2eb25a905e935b1",
+                "count": 3,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-14f5f1116c944d42baac9f3006f1c964",
+          "parent_execution_id": "run-d96d2efe37ef410db46307e6920eb721",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1",
+                    "c2"
+                  ]
+                },
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Brazil\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c1\",\"QI\",\"Brazil\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c2\",\"QCL\",\"Brazil\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Brazil",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Brazil",
+                "measure": "index_gross",
+                "options": [
+                  "c1"
+                ]
+              },
+              {
+                "area": "Brazil",
+                "measure": "production_volume",
+                "options": [
+                  "c2"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+            "c1": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+            "c2": "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3"
+          },
+          "input_bytes_upper_bound": 2792,
+          "input_budget_bytes": 3300,
+          "candidates_included": 3,
+          "schema_sha256": "08374a4dbc0442fff12805139a57059dde9a7a0b9c89cb3a482a5dd77dfd350c",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+              "table_code": "GT",
+              "area_code": "21",
+              "area": "Brazil",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -18.458286310917963
+            },
+            {
+              "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+              "table_code": "QI",
+              "area_code": "21",
+              "area": "Brazil",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -16.049628204236125
+            },
+            {
+              "series_id": "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3",
+              "table_code": "QCL",
+              "area_code": "21",
+              "area": "Brazil",
+              "item": "Rice",
+              "element_code": "5510",
+              "element": "Production",
+              "unit": "t",
+              "source_code": "",
+              "source": "",
+              "score": -10.842800412931217
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "21",
+              "area": "Brazil"
+            }
+          ],
+          "truncated": false,
+          "examined": 69,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2020\" OR \"brazil\" OR \"fao\" OR \"gross\" OR \"index\" OR \"kt\" OR \"methane\" OR \"production\" OR \"s\" OR \"show\" OR \"tier\" OR \"volume\"",
+            "area_codes": [
+              "21"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 3
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": [
+          "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+          "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+          "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-ca6ec4892da24bbcb86ab15920edbaf3",
+      "parent_execution_id": "run-aba3506ff0164362ba4fedce562452d0",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

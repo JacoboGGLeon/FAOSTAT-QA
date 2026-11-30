@@ -617,7 +617,7 @@ def test_l3_routes_methane_by_measure_compatibility_not_table_code(catalog):
     assert catalog.contexts("Mexico methane in USD for 2020?")["contexts"] == []
 
 
-def test_l3_marks_incomplete_route_when_compatible_tables_exceed_cap(catalog):
+def test_l3_keeps_all_three_compatible_tables(catalog):
     with sqlite3.connect(catalog.path) as db:
         db.execute("DROP TABLE context_signatures")
         db.execute(
@@ -625,9 +625,9 @@ def test_l3_marks_incomplete_route_when_compatible_tables_exceed_cap(catalog):
         )
 
     route = catalog.contexts("Mexico methane and gross production index for 2020?")
-    assert len(route["contexts"]) == 2
+    assert set(route["contexts"]) == {"GT", "QI", "THIRD_SOURCE"}
     assert route["examined_contexts"] == 3
-    assert route["context_truncated"]
+    assert not route["context_truncated"]
 
 
 def test_l3_router_accepts_an_independent_domain_policy():

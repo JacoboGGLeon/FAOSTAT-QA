@@ -1,0 +1,707 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+    "retrieval": {
+      "handle": "d9baa978434640c2b68a23e1b40dd92c",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1"
+              ]
+            },
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Bangladesh",
+            "measure": "index_gross",
+            "options": [
+              "c0"
+            ]
+          },
+          {
+            "area": "Bangladesh",
+            "measure": "production_volume",
+            "options": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+        "c1": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+      },
+      "input_bytes_upper_bound": 2509,
+      "input_budget_bytes": 3300,
+      "candidates_included": 2,
+      "schema_sha256": "f80aa6ad240e9c902128d2a1b34342c067899963ae6f2a98e58dd4a9392003bb",
+      "temporal_scope": {
+        "years": [
+          2021
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2021
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [
+      "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+      "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+          "table_code": "QI",
+          "area_code": "16",
+          "area": "Bangladesh",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -15.994070464199442
+        },
+        {
+          "series_id": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+          "table_code": "QCL",
+          "area_code": "16",
+          "area": "Bangladesh",
+          "item": "Rice",
+          "element_code": "5510",
+          "element": "Production",
+          "unit": "t",
+          "source_code": "",
+          "source": "",
+          "score": -10.77560165335208
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "16",
+          "area": "Bangladesh"
+        }
+      ],
+      "truncated": false,
+      "examined": 73,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2021\" OR \"bangladesh\" OR \"gross\" OR \"index\" OR \"its\" OR \"production\" OR \"show\" OR \"volume\"",
+        "area_codes": [
+          "16"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 2
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2021
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-d2a3039ad9404f2e9788a83943e25b5c",
+      "run-952e8d1eb996470fbf96efdd445af30d",
+      "run-6c2f0604cf4a4d668831a3828ac8499e"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 3426,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-ae53534f72dd4bf68578dec7342c8e33",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "d9baa978434640c2b68a23e1b40dd92c",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "d9baa978434640c2b68a23e1b40dd92c",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-d2a3039ad9404f2e9788a83943e25b5c",
+      "parent_execution_id": "run-ae53534f72dd4bf68578dec7342c8e33",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "d9baa978434640c2b68a23e1b40dd92c",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "d9baa978434640c2b68a23e1b40dd92c",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-2ebd55f9be324270874022946d662dd0",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "d9baa978434640c2b68a23e1b40dd92c",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+            },
+            "tool_input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-0dfa024a784346a2bfe786d924f4d8d1",
+          "parent_execution_id": "run-d2a3039ad9404f2e9788a83943e25b5c",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "9bedcd784e3545628c84b13fc421ef1a",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "9bedcd784e3545628c84b13fc421ef1a",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-952e8d1eb996470fbf96efdd445af30d",
+      "parent_execution_id": "run-ae53534f72dd4bf68578dec7342c8e33",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "9bedcd784e3545628c84b13fc421ef1a",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "9bedcd784e3545628c84b13fc421ef1a",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-317b2fc9ba044fc5bbcc5b8dd8791571",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+                "retrieval": {
+                  "handle": "d9baa978434640c2b68a23e1b40dd92c",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "9bedcd784e3545628c84b13fc421ef1a",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+              "retrieval": {
+                "handle": "d9baa978434640c2b68a23e1b40dd92c",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+              "retrieval": {
+                "handle": "d9baa978434640c2b68a23e1b40dd92c",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-53ae290074484d619353dd1da7b0397b",
+          "parent_execution_id": "run-952e8d1eb996470fbf96efdd445af30d",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1"
+                  ]
+                },
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Bangladesh",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Bangladesh",
+                "measure": "production_volume",
+                "options": [
+                  "c1"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+            "c1": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+          },
+          "input_bytes_upper_bound": 2509,
+          "input_budget_bytes": 3300,
+          "candidates_included": 2,
+          "schema_sha256": "f80aa6ad240e9c902128d2a1b34342c067899963ae6f2a98e58dd4a9392003bb",
+          "temporal_scope": {
+            "years": [
+              2021
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+              "table_code": "QI",
+              "area_code": "16",
+              "area": "Bangladesh",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -15.994070464199442
+            },
+            {
+              "series_id": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+              "table_code": "QCL",
+              "area_code": "16",
+              "area": "Bangladesh",
+              "item": "Rice",
+              "element_code": "5510",
+              "element": "Production",
+              "unit": "t",
+              "source_code": "",
+              "source": "",
+              "score": -10.77560165335208
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "16",
+              "area": "Bangladesh"
+            }
+          ],
+          "truncated": false,
+          "examined": 73,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2021\" OR \"bangladesh\" OR \"gross\" OR \"index\" OR \"its\" OR \"production\" OR \"show\" OR \"volume\"",
+            "area_codes": [
+              "16"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 2
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2021
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2021
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": [
+          "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+          "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-6c2f0604cf4a4d668831a3828ac8499e",
+      "parent_execution_id": "run-ae53534f72dd4bf68578dec7342c8e33",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

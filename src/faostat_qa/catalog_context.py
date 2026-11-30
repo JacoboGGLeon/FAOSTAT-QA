@@ -24,7 +24,7 @@ from .coverage import (
 )
 from .ollama import LANGUAGE_MODEL
 
-L3_ROUTING_PROFILE = "measure-compatible-metadata-v1"
+L3_ROUTING_PROFILE = "measure-compatible-all-tables-v2"
 
 METADATA = (
     "series_id",
@@ -98,7 +98,7 @@ def build_catalog(source, destination):
     return str(destination)
 
 
-def route_contexts(signatures, requirements, compatible, *, limit):
+def route_contexts(signatures, requirements, compatible, *, limit=None):
     """Select compatible catalog contexts using an injected matching policy."""
     requirements = tuple(requirements)
     covered = {}
@@ -113,7 +113,7 @@ def route_contexts(signatures, requirements, compatible, *, limit):
     selected = [table for table, score in scores.items() if score > 0]
     return {
         "contexts": selected[:limit],
-        "context_truncated": len(selected) > limit,
+        "context_truncated": limit is not None and len(selected) > limit,
         "examined_contexts": len(scores),
         "scores": scores,
     }
@@ -150,7 +150,6 @@ class Catalog:
                 db.execute(query),
                 measure_specs(question),
                 lambda card, spec: matches(card, spec, question),
-                limit=2,
             )
 
     def search(self, question, contexts=None):
