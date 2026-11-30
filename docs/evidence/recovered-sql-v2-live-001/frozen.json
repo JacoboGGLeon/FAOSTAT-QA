@@ -1,0 +1,1085 @@
+{
+  "composition": "recovered-context-sql-v2-symbolic-bindings",
+  "sdk": "2.1.9",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runtime": {
+    "max_turns": 1,
+    "max_tool_calls": 1,
+    "timeout_s": 150,
+    "max_concurrency": 1,
+    "max_retries": 0,
+    "backoff_s": 0.0,
+    "provider": "ollama-runtime",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "region": null,
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "max_tokens": 512
+  },
+  "request_cap": 20,
+  "input_budget_bytes": 3300,
+  "instructions": "Generate SQLite SQL using symbolic parameter references. Return JSON only. Table: observations(row_id TEXT,series_id TEXT,year INTEGER). Select only row_id. Bind filters with ?; parameter_refs gives their order. Every series_ref and year_ref must appear exactly once. Use IN lists for multiple series or years and combine the two filters with AND. Native IDs are bound by a Tool; never invent or copy IDs into SQL. select requires query for every supplied series/year, including absent years; incomplete queries all available series. clarify/unresolved require empty SQL and refs. No row values or reference SQL are provided.",
+  "schema_template": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "query",
+          "clarify",
+          "unresolved",
+          "incomplete"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "sql": {
+        "title": "Sql",
+        "type": "string"
+      },
+      "parameter_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Parameter Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "action",
+      "sql",
+      "parameter_refs"
+    ],
+    "title": "SQLTemplate",
+    "type": "object"
+  },
+  "binding_implementation_sha256": "7b9843cf9c20c71d1f91b67a41fc07d29b739f24612b1f28dc3f4f3e7b3d4d1e",
+  "reference_sha256": "5a3d8fb70d5e2a5dcd1a1a01ce72e10b039de6acd8fad63848343590b1066dd6",
+  "source_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "parent_context_frozen_sha256": "7682cbbb46749259b9f8ea38bd7a4918f2490df10dd93ee7f88d0bf4b02dadd1",
+  "generator_implementation_sha256": "4f0acd0d40e12277f6abf181716f3a4c70471248bd48acfa73e87c65d216eb5f",
+  "inputs": [
+    {
+      "case_id": "exact-methane",
+      "method": "flat",
+      "payload": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      },
+      "context_sha256": "fd6073ba8d64fcb98b8a0d9fd102fd1189789fde3bade25853f8cb403ba77d94",
+      "input_sha256": "2fef03a1aab76139d5cec3e76d0646e1223a79fbf3d10b9482fdda5057415990"
+    },
+    {
+      "case_id": "exact-methane",
+      "method": "hkb",
+      "payload": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      },
+      "context_sha256": "c22db0ac99a18e0043aa37037d4a012ef890913ffb2e6d04145b4d7eaff3664d",
+      "input_sha256": "2fef03a1aab76139d5cec3e76d0646e1223a79fbf3d10b9482fdda5057415990"
+    },
+    {
+      "case_id": "exact-index",
+      "method": "flat",
+      "payload": {
+        "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "y0": 2020
+      },
+      "context_sha256": "3a18cf1efd1259124a532dab0ada0305b2f4f0c006a8d7e56618cc25e051b3ca",
+      "input_sha256": "644d695d81aeb284f84bfde1a2798dd8251b8526f614e11348fabc680287e99c"
+    },
+    {
+      "case_id": "exact-index",
+      "method": "hkb",
+      "payload": {
+        "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "y0": 2020
+      },
+      "context_sha256": "11376f3e0391715642992403cf8b65a852860b8e58c958c191286120f26fdb84",
+      "input_sha256": "644d695d81aeb284f84bfde1a2798dd8251b8526f614e11348fabc680287e99c"
+    },
+    {
+      "case_id": "multi-country",
+      "method": "flat",
+      "payload": {
+        "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "India",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+            "area": "India",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "s1": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "y0": 2020
+      },
+      "context_sha256": "881a20dafa0722343a25b77906db3f490a6043818ed788b42fff97490273fad6",
+      "input_sha256": "e6ca803df9b5ffc5e8b6feccc180f6332584f968cc37d94f7e31d47eda6d85c3"
+    },
+    {
+      "case_id": "multi-country",
+      "method": "hkb",
+      "payload": {
+        "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "India",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+            "area": "India",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "s1": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "y0": 2020
+      },
+      "context_sha256": "6dd408d79c29669016bea6636eaf651a82b7bf4a453618c50aea56e8271968ef",
+      "input_sha256": "e6ca803df9b5ffc5e8b6feccc180f6332584f968cc37d94f7e31d47eda6d85c3"
+    },
+    {
+      "case_id": "multi-year",
+      "method": "flat",
+      "payload": {
+        "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2019,
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2019,
+        "y1": 2020
+      },
+      "context_sha256": "818c3e000f814cfb61584d82013f1390089afeb2a176448b30ee1f0e9e4f42b9",
+      "input_sha256": "ece9d5207709ed1ab830317845ba465dabcad2102a2a82bdc15037093b63c82a"
+    },
+    {
+      "case_id": "multi-year",
+      "method": "hkb",
+      "payload": {
+        "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2019,
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2019,
+        "y1": 2020
+      },
+      "context_sha256": "4d2438e75a97c577db1ee8afb6e44fa0239a2932f10c4a157fdc235fbc6623fd",
+      "input_sha256": "ece9d5207709ed1ab830317845ba465dabcad2102a2a82bdc15037093b63c82a"
+    },
+    {
+      "case_id": "multi-context",
+      "method": "flat",
+      "payload": {
+        "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      },
+      "context_sha256": "e656d22ff692d1d8556998aa16c8e2b9ea239337a45bbb93d53b7ee51d929f81",
+      "input_sha256": "945eabc784761b9af61485d723e47aa1049ab73d20adac091dc35724c180351c"
+    },
+    {
+      "case_id": "multi-context",
+      "method": "hkb",
+      "payload": {
+        "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      },
+      "context_sha256": "5b43a377af1ece7279bedaad6316ef22e092804369bacf3aae5b08a8b89f6245",
+      "input_sha256": "945eabc784761b9af61485d723e47aa1049ab73d20adac091dc35724c180351c"
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "method": "flat",
+      "payload": {
+        "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s2",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "clarify",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "s2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "y0": 2020
+      },
+      "context_sha256": "55cdd68fa929c771f75f9314e9ab27494a8246ae00351ce98278b846399fd901",
+      "input_sha256": "3024c5990478432f37679017125795375cc883009a3153e0561187638583cbb0"
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "method": "hkb",
+      "payload": {
+        "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s2",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "clarify",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "s2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "y0": 2020
+      },
+      "context_sha256": "01d27b7e52dfc27e190fcff62f3c9c40b5415b3c5dd78aaf42d3563cead42351",
+      "input_sha256": "3024c5990478432f37679017125795375cc883009a3153e0561187638583cbb0"
+    },
+    {
+      "case_id": "ambiguous-index",
+      "method": "flat",
+      "payload": {
+        "question": "What was Mexico's rice production index in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What was Mexico's rice production index in 2020?",
+        "resolution": "clarify",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+            "area": "Mexico",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "y0": 2020
+      },
+      "context_sha256": "f07d355e5f628ac0a833aa64b39b39e56ee914d12a65679de43dbff7e5a66a8b",
+      "input_sha256": "0f554c030318a7392ac08c8d58cbecfe03d8c8c54667093840a1ede7a96b5f6f"
+    },
+    {
+      "case_id": "ambiguous-index",
+      "method": "hkb",
+      "payload": {
+        "question": "What was Mexico's rice production index in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What was Mexico's rice production index in 2020?",
+        "resolution": "clarify",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+            "area": "Mexico",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "y0": 2020
+      },
+      "context_sha256": "7a6348b27270fd0859d8d5a5af51fb45c264da8d4b4fdb2bcabebd43b4336f3f",
+      "input_sha256": "0f554c030318a7392ac08c8d58cbecfe03d8c8c54667093840a1ede7a96b5f6f"
+    },
+    {
+      "case_id": "missing-year",
+      "method": "flat",
+      "payload": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 1800
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "years": [
+          1800
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 1800
+      },
+      "context_sha256": "99394c8c184e049f18f86db4e2a72ee06b15744af5267173b027359762b23e53",
+      "input_sha256": "4f5211f4e89177b5b40953dad94530aa269f7bd8a162ecf6498702910e641d03"
+    },
+    {
+      "case_id": "missing-year",
+      "method": "hkb",
+      "payload": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 1800
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+        "resolution": "select",
+        "years": [
+          1800
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 1800
+      },
+      "context_sha256": "e825dd4e4a8f5701741ba5d7087ad81a3c1a3266c4c9efc5c913964816945e46",
+      "input_sha256": "4f5211f4e89177b5b40953dad94530aa269f7bd8a162ecf6498702910e641d03"
+    },
+    {
+      "case_id": "unavailable-unit",
+      "method": "flat",
+      "payload": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+        "resolution": "unresolved",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+        "resolution": "unresolved",
+        "years": [
+          2020
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": []
+      },
+      "bindings": {
+        "y0": 2020
+      },
+      "context_sha256": "8126b0a7dbefe94bcaf93bb1549b8b9094c4a7674cf63cbb184159d7f8e9e984",
+      "input_sha256": "378a16ccb57b958631fdbfcfa18b390a21982524408f66fee1e734b18fab00bd"
+    },
+    {
+      "case_id": "unavailable-unit",
+      "method": "hkb",
+      "payload": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+        "resolution": "unresolved",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+        "resolution": "unresolved",
+        "years": [
+          2020
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": []
+      },
+      "bindings": {
+        "y0": 2020
+      },
+      "context_sha256": "280bd12ab796cd803b40ec9ef0a3c1c9d078f0ea8fe1b80542eaec76023b3fe4",
+      "input_sha256": "378a16ccb57b958631fdbfcfa18b390a21982524408f66fee1e734b18fab00bd"
+    },
+    {
+      "case_id": "unavailable-measure",
+      "method": "flat",
+      "payload": {
+        "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_value",
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+        "resolution": "incomplete",
+        "years": [
+          2020
+        ],
+        "unsupported": [
+          "production_value",
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      },
+      "context_sha256": "aca4a08bce523984db45e2a5b6364eb34abd98fe6ced83d90e838453a04c02b5",
+      "input_sha256": "2032ac6ea2acddfdc715dc46e881d68009b0caff0e0e5104c15205e71fbb2bf2"
+    },
+    {
+      "case_id": "unavailable-measure",
+      "method": "hkb",
+      "payload": {
+        "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_value",
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "recovered_context": {
+        "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+        "resolution": "incomplete",
+        "years": [
+          2020
+        ],
+        "unsupported": [
+          "production_value",
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      },
+      "context_sha256": "4fed55b1262a0093de291819c2b34cc81e50670688090fb2d8606caa51fbe639",
+      "input_sha256": "2032ac6ea2acddfdc715dc46e881d68009b0caff0e0e5104c15205e71fbb2bf2"
+    }
+  ],
+  "scope": "Twenty independent common-generator calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers."
+}

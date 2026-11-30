@@ -1,0 +1,288 @@
+{
+  "text": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}"
+  },
+  "data": {
+    "action": "unresolved",
+    "sql": "",
+    "parameter_refs": []
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 369,
+    "completion_tokens": 22,
+    "prompt_tokens": 347,
+    "input_tokens": 347,
+    "output_tokens": 22,
+    "requests": 1,
+    "client_duration_ms": 1130.047,
+    "inference_requests": 1,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2SQL_recovered_context",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+      "resolution": "unresolved",
+      "unsupported": [
+        "ch4"
+      ],
+      "series_cards": [],
+      "year_refs": {
+        "y0": 2020
+      }
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-3025ad01673c4431aa6af938044db47b"
+    ],
+    "writes": [
+      "action",
+      "parameter_refs",
+      "sql"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 386,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-ca5ffcb11f6844c8b0f402d3753f4102",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}"
+      },
+      "data": {
+        "output": {
+          "action": "unresolved",
+          "sql": "",
+          "parameter_refs": []
+        },
+        "result_ref": "run-870e60ac72bd49dda20f8fe888ad61c7"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 369,
+        "completion_tokens": 22,
+        "prompt_tokens": 347,
+        "input_tokens": 347,
+        "output_tokens": 22,
+        "requests": 1,
+        "client_duration_ms": 1130.047,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2SQL_recovered_context"
+      },
+      "execution_id": "run-3025ad01673c4431aa6af938044db47b",
+      "parent_execution_id": "run-ca5ffcb11f6844c8b0f402d3753f4102",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "sql": "",
+            "parameter_refs": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 369,
+            "completion_tokens": 22,
+            "prompt_tokens": 347,
+            "input_tokens": 347,
+            "output_tokens": 22,
+            "requests": 1,
+            "client_duration_ms": 1130.047,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "NL2SQL_recovered_context",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-870e60ac72bd49dda20f8fe888ad61c7",
+          "parent_execution_id": "run-3025ad01673c4431aa6af938044db47b",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"sql\": \"\",\n  \"parameter_refs\": []\n}"
+              },
+              "data": {
+                "action": "unresolved",
+                "sql": "",
+                "parameter_refs": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 369,
+                "completion_tokens": 22,
+                "prompt_tokens": 347,
+                "input_tokens": 347,
+                "output_tokens": 22,
+                "requests": 1,
+                "client_duration_ms": 1130.047,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1408.981
+                },
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1408.981
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2SQL_recovered_context",
+                "input": {
+                  "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+                  "resolution": "unresolved",
+                  "unsupported": [
+                    "ch4"
+                  ],
+                  "series_cards": [],
+                  "year_refs": {
+                    "y0": 2020
+                  }
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-c0b1d9577d114742a5652db8b88fdc8a",
+              "parent_execution_id": "run-870e60ac72bd49dda20f8fe888ad61c7",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -87,3 +87,6 @@ Recovered-context NL2SQL live campaign: twenty common-generator calls over archi
 
 
 Recovered SQL V2 symbolic binding: 81 offline tests passed; twenty real-context deterministic SQL fixtures matched reference rows and recorded actual binding Tool evidence. Maximum calculated messages 1,995 bytes. No new inference. Evidence: sql-binding-offline-001; V1 original scores unchanged.
+
+
+Recovered SQL V2 live: twenty attempts without retries, flat 8/10 and HKB 8/10. Complete reference lists 20/20; eighteen schema-accepted templates/binding Tool results, ten successful reads and six abstentions. Two multi-context placeholder-arity failures and two partial-evidence empty-SQL schema failures retained. Actual messages max 1,995 bytes; no native IDs exposed. Evidence: recovered-sql-v2-live-001; comparisons are descriptive across profiles.
