@@ -385,3 +385,34 @@ def test_catalog_projection_uses_question_not_reference():
     ]
     assert project_catalog("India and Mexico in 2020", catalog) == catalog
     assert project_catalog("Unknown location", catalog)["areas"] == []
+
+
+def test_context_only_cli_preserves_campaign_budget_scope(monkeypatch, capsys):
+    import sys
+
+    import faostat_qa.golden_campaign
+    from faostat_qa.cli import main
+
+    captured = {}
+
+    def campaign(reference, database, destination, **options):
+        captured.update(options)
+        return {"transport_cap": 10}
+
+    monkeypatch.setattr(faostat_qa.golden_campaign, "run_golden_campaign", campaign)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "faostat-qa",
+            "golden-campaign",
+            "ref.json",
+            "source.sqlite",
+            "new-dir",
+            "--context-only",
+            "--project-entities",
+        ],
+    )
+    main()
+    assert captured == {"context_only": True, "project_entities": True}
+    assert "10" in capsys.readouterr().out

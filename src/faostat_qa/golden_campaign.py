@@ -459,7 +459,10 @@ def run_golden_campaign(
         "hkb_passed": sum(
             r["nl2context"].get("hkb", {}).get("passed", False) for r in results
         ),
-        "sql_passed": sum(bool(r["nl2sql"]["passed"]) for r in results),
+        "sql_passed": None
+        if context_only
+        else sum(bool(r["nl2sql"]["passed"]) for r in results),
+        "sql_cases": 0 if context_only else len(results),
         "transport_attempts": attempts,
         "scope": frozen["design"],
     }

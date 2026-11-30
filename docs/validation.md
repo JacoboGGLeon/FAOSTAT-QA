@@ -4,7 +4,7 @@ Target SDK: agentic-systems==2.1.9. Reviewed wheel SHA-256:
 `c0e8f7046dd4a839225f2673de8d5cceecef7d8ba7cecbc00bd706fa5311c233`.
 The matching authoring skill is installed in `.agents/skills/agentic-systems`.
 
-22 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
+23 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
 sdist passed twine check.
 
 Local tests cover the synthetic positive comparison, equal SQL/evidence, omitted

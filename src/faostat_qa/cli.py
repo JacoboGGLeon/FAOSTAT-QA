@@ -75,7 +75,13 @@ def main():
 
         print(
             json.dumps(
-                run_golden_campaign(args.reference, args.database, args.destination),
+                run_golden_campaign(
+                    args.reference,
+                    args.database,
+                    args.destination,
+                    project_entities=args.project_entities,
+                    context_only=args.context_only,
+                ),
                 indent=2,
             )
         )
