@@ -140,7 +140,7 @@ def test_out_of_packet_selection_is_rejected(catalog):
     result = build_nl2context("flat", catalog, decide).run(
         {"question": "Mexico rice methane"}, timeout_s=20
     )
-    assert not result.ok
+    assert not result.ok or not result.data.get("model_ok")
 
 
 def test_actual_sdk_wire_contains_only_bounded_payload(catalog, monkeypatch):
@@ -260,3 +260,58 @@ def test_transport_guard_rejects_oversized_messages_without_request(
                 },
             )
     assert not (tmp_path / "budget.sqlite").exists()
+
+
+@pytest.mark.parametrize(
+    "years,ambiguity,selected",
+    [
+        ([], [], ["c0"]),
+        ([2014, 2016, 2020], [], ["c0"]),
+        ([2020], ["c1"], ["c0"]),
+        ([2020], [], []),
+    ],
+)
+def test_semantic_validation_rejects_invalid_answers(years, ambiguity, selected):
+    from faostat_qa.catalog_context import validate_decision
+
+    with pytest.raises(ValueError):
+        validate_decision(
+            "Mexico index in 2020 (2014-2016 = 100)",
+            dict(
+                action="select",
+                selected_ids=selected,
+                ambiguity_ids=ambiguity,
+                years=years,
+                unsupported=[],
+            ),
+            {"c0": "s0", "c1": "s1"},
+        )
+
+
+def test_explicit_year_profile():
+    from faostat_qa.catalog_context import requested_years
+
+    assert requested_years("2019 and 2020 index (2014-2016 = 100)") == [2019, 2020]
+    assert requested_years("emissions in 1800") == [1800]
+    with pytest.raises(ValueError):
+        requested_years("2019-2020")
+
+
+@pytest.mark.parametrize("method", ["flat", "hkb"])
+def test_packing_preserves_multicountry_candidates(catalog, method):
+    def decide(payload):
+        assert len(payload["candidates"]["rows"]) >= 2
+        return dict(
+            action="select",
+            selected_ids=["c0"],
+            ambiguity_ids=[],
+            years=[2020],
+            unsupported=[],
+        )
+
+    result = build_nl2context(method, catalog, decide).run(
+        {"question": "India and Mexico CH4 in 2020"}, timeout_s=20
+    )
+    assert result.ok and result.data["model_ok"]
+    found = {c["series_id"] for c in result.data["retrieval_evidence"]["candidates"]}
+    assert found == set(result.data["packet"]["mapping"].values())

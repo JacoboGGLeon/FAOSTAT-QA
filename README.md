@@ -172,3 +172,6 @@ shared-interpretation/isolated-SQL experiment. Do not compare its scores as if i
 composition were identical. The notebook design reference and new composition
 are recorded in ADR-0001 before any live retest. Only offline infrastructure and
 simulated-transport checks have been run for this change; no accuracy is claimed.
+
+
+Tool-first v2 uses compact JSON-encoded row arrays and rejects oversized packets instead of silently dropping candidates. Semantic validation requires exact explicit observation years (excluding labeled index bases) and coherent action fields before evaluation. Year ranges and implicit dates are outside this initial temporal profile. The new profile has offline acceptance only; prior live scores remain historical.

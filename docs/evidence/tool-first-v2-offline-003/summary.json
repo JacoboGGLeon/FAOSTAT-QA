@@ -1,0 +1,166 @@
+{
+  "live_inference_requests": 0,
+  "fixture_not_accuracy": true,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2827
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2800
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2816
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2661
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 3237
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 3221
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2834
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2807
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2891
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 3159
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2811
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2784
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2792
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2637
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2827
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2800
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2827
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2800
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2876
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "ok": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 3144
+    }
+  ]
+}

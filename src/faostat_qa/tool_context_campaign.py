@@ -13,10 +13,12 @@ import agentic_systems as toolkit
 from .adapter_experiment import metered_transport
 from .catalog_context import (
     INSTRUCTIONS,
-    CandidateDecision,
     Catalog,
     build_catalog,
     build_nl2context,
+    decision_schema,
+    requested_years,
+    validate_decision,
 )
 from .ollama import LANGUAGE_MODEL
 
@@ -54,7 +56,7 @@ def run_tool_context_campaign(
     build_catalog(database, root / "catalog.sqlite")
     catalog = Catalog(root / "catalog.sqlite", max_candidates=max_candidates)
     frozen = {
-        "composition": "tool-first-v1",
+        "composition": "tool-first-v2-offline-validated",
         "sdk": "2.1.9",
         "provider": "ollama-runtime",
         "framework": "native",
@@ -71,7 +73,7 @@ def run_tool_context_campaign(
         "retries": 0,
         "concurrency": 1,
         "instructions": INSTRUCTIONS,
-        "schema": CandidateDecision.model_json_schema(),
+        "schema": decision_schema(),
         "scope": "Independent question -> flat catalog Tool or L3/L2 Tools -> compact payload -> model selection. Metadata FTS5 profile; no embeddings or NL2SQL calls.",
     }
     (root / "frozen.json").write_text(json.dumps(frozen, indent=2), encoding="utf-8")
@@ -96,10 +98,14 @@ def run_tool_context_campaign(
                     "method": method,
                     "model_ok": False,
                     "passed": False,
+                    "validation_errors": result.data.get("validation_errors", []),
                 }
                 if result.ok and result.data.get("model_ok"):
                     data = result.data
                     decision = data["decision"]
+                    validate_decision(
+                        case["question"], decision, data["packet"]["mapping"]
+                    )
                     keys = data["selected_series"]
                     rows = []
                     missing = False
@@ -126,6 +132,8 @@ def run_tool_context_campaign(
                         }
                     )
                     metrics = {
+                        "years_exact": sorted(decision["years"])
+                        == requested_years(case["question"]),
                         "action_exact": action == case["expected_action"],
                         "series_exact": set(keys) == set(case["expected_series"]),
                         "rows_exact": Counter(rows) == Counter(expected),
