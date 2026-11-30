@@ -1,0 +1,129 @@
+{
+  "live_inference_requests": 0,
+  "fixture_not_accuracy": true,
+  "prior_failed_responses_excluded": 9,
+  "prior_passed_responses_admitted": 11,
+  "order_independent_arrays": true,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2221
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2481
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2226
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2486
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2500
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2760
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2228
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2488
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2573
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2841
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2551
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2811
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2373
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2633
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2221
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2481
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2063
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2323
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2570
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "fixture_decision_unchanged": true,
+      "input_bytes": 2838
+    }
+  ]
+}

@@ -75,3 +75,6 @@ V4 metadata obligations: 60 offline tests and twenty final real-catalog fixture 
 
 
 V4 live campaign: twenty attempts, flat 5/10 and HKB 6/10. Eleven decisions accepted and reference-correct; nine rejected. Tool years and required identities preserved in 20/20. Maximum calculated input 2,824 bytes. Comparison with V3 is descriptive across changed policies. Evidence: tool-first-v4-live-001; no generated NL2SQL.
+
+
+V5 per-query contract: 65 offline tests passed; twenty fixture traversals preserved validated business decisions, maximum calculated 2,841 bytes. Nine historical rejected responses excluded; eleven historical passes still admissible. SDK native output_schema is prompt plus post-validation, not provider constrained decoding. No new inference. See ADR and v4-rejection-diagnosis-offline-002.

@@ -141,7 +141,8 @@ def test_out_of_packet_selection_is_rejected(catalog):
     assert not result.ok or not result.data.get("model_ok")
 
 
-def test_actual_sdk_wire_contains_only_bounded_payload(catalog, monkeypatch):
+@pytest.mark.parametrize("compliant", [True, False])
+def test_actual_sdk_wire_contains_only_bounded_payload(catalog, monkeypatch, compliant):
     pytest.importorskip("openai")
     import httpx
 
@@ -155,12 +156,21 @@ def test_actual_sdk_wire_contains_only_bounded_payload(catalog, monkeypatch):
         assert "SECRET_OBSERVATION" not in body and "native-methane" not in body
         assert "native-co2" not in body
         assert "columns" in body
+        assert (
+            "response_format" not in payload
+        )  # SDK 2.1.9: prompt + post-validation only.
+        assert '"minItems": 1' in payload["messages"][0]["content"]
+        assert '"enum": ["c0"]' in payload["messages"][0]["content"]
         content = {
             "action": "select",
             "selected_ids": ["c0"],
             "ambiguity_ids": [],
             "unsupported": [],
         }
+        if not compliant:
+            content = dict(
+                action="unresolved", selected_ids=[], ambiguity_ids=[], unsupported=[]
+            )
         return httpx.Response(
             200,
             json={
@@ -190,10 +200,11 @@ def test_actual_sdk_wire_contains_only_bounded_payload(catalog, monkeypatch):
     result = build_nl2context("hkb", catalog).run(
         {"question": "Mexico rice CH4 emissions in 2020"}, timeout_s=20
     )
-    assert result.ok and result.data["model_ok"] and len(requests) == 1, (
-        result.errors,
-        requests,
-    )
+    assert result.ok is compliant and len(requests) == 1
+    assert result.data.get("model_ok", False) is compliant
+    if not compliant:
+        assert "unresolved" in json.dumps(result.evidence())
+        assert "output_schema_mismatch" in json.dumps(result.evidence())
 
 
 def test_default_cli_uses_tool_first_and_freezes_limits(monkeypatch, capsys):
@@ -520,3 +531,67 @@ def test_gross_index_does_not_silently_include_per_capita_variant():
         "index_gross",
         "index_capita",
     ]
+
+
+@pytest.mark.parametrize(
+    "groups,expected",
+    [
+        (
+            [dict(options=["b", "a"], measure="emissions")],
+            dict(
+                action="clarify",
+                selected_ids=[],
+                ambiguity_ids=["a", "b"],
+                unsupported=[],
+            ),
+        ),
+        (
+            [
+                dict(options=["x"], measure="ch4"),
+                dict(options=[], measure="production_volume"),
+            ],
+            dict(
+                action="incomplete",
+                selected_ids=["x"],
+                ambiguity_ids=[],
+                unsupported=["production_volume"],
+            ),
+        ),
+        (
+            [dict(options=[], measure="ch4")],
+            dict(
+                action="unresolved",
+                selected_ids=[],
+                ambiguity_ids=[],
+                unsupported=["ch4"],
+            ),
+        ),
+    ],
+)
+def test_per_query_contract_uses_metadata_only(groups, expected):
+    from jsonschema import Draft202012Validator
+
+    from faostat_qa.catalog_context import decision_schema
+
+    schema = decision_schema(groups)
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    assert not list(validator.iter_errors(expected))
+    reordered = {
+        k: list(reversed(v)) if isinstance(v, list) else v for k, v in expected.items()
+    }
+    assert not list(validator.iter_errors(reordered))
+    wrong = dict(expected, unsupported=["USD", "2020"])
+    assert list(validator.iter_errors(wrong))
+
+
+def test_mixed_ambiguous_and_missing_scope_stays_unsupported():
+    from faostat_qa.catalog_context import decision_schema
+
+    with pytest.raises(ValueError):
+        decision_schema(
+            [
+                dict(options=["a", "b"], measure="emissions"),
+                dict(options=[], measure="production_volume"),
+            ]
+        )

@@ -15,7 +15,13 @@ from typing import Literal
 import agentic_systems as toolkit
 from pydantic import BaseModel, ConfigDict, Field
 
-from .coverage import coverage_groups, matches, measure_specs, validate_coverage
+from .coverage import (
+    admissible_selection,
+    coverage_groups,
+    matches,
+    measure_specs,
+    validate_coverage,
+)
 from .ollama import LANGUAGE_MODEL
 
 METADATA = (
@@ -237,8 +243,8 @@ class CandidateDecision(SelectionDecision):
     years: list[int]
 
 
-def decision_schema():
-    """Drop display-only schema titles without weakening validation."""
+def decision_schema(groups=None):
+    """Metadata-derived admissible domains; prompt/post-validation, not decoding."""
     schema = SelectionDecision.model_json_schema()
 
     def strip(value):
@@ -248,10 +254,20 @@ def decision_schema():
             return [strip(v) for v in value]
         return value
 
-    return strip(schema)
+    schema = strip(schema)
+    if groups is not None:
+        for name, value in admissible_selection(groups).items():
+            field = schema["properties"][name]
+            if isinstance(value, str):
+                field["enum"] = [value]
+            else:
+                field.update(minItems=len(value), maxItems=len(value), uniqueItems=True)
+                if value:
+                    field["items"]["enum"] = value
+    return schema
 
 
-INSTRUCTIONS = """JSON only; supplied IDs only. Rows encode arrays in column order. coverage lists every requested area/measure and candidate options. Select ALL singleton options. Any competing options require clarify with ALL alternatives and no selections. Empty options are missing measure names: use incomplete with available IDs, or unresolved if none. unsupported contains measure names, never IDs. Do not output years; the Tool owns them."""
+INSTRUCTIONS = """Return JSON satisfying the supplied per-query schema. Its constraints come from metadata coverage, not observation availability. Preserve every required alias and missing-measure name exactly. Do not output years. An absent observation year never makes a supplied series identity unresolved."""
 
 
 def requested_years(question):
@@ -352,16 +368,18 @@ def pack_candidates(question, retrieval, max_input_bytes=3300):
             )
         mapping[alias] = card["series_id"]
     payload["coverage"] = coverage_groups(question, retrieval, mapping)
+    schema = decision_schema(payload["coverage"])
     if size() > max_input_bytes:
         raise ValueError("Coverage packet exceeds budget")
     return {
+        "actor_schema": schema,
         "payload": payload,
         "mapping": mapping,
         "input_bytes_upper_bound": size(),
         "input_budget_bytes": max_input_bytes,
         "candidates_included": len(rows),
         "schema_sha256": hashlib.sha256(
-            json.dumps(decision_schema(), sort_keys=True).encode()
+            json.dumps(schema, sort_keys=True).encode()
         ).hexdigest(),
     }
 
@@ -450,9 +468,8 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
             "packet": {"handle": retain(packet), "count": packet["candidates_included"]}
         }
 
-    selector = None
-    if decision_runner is None:
-        selector = toolkit.Agent(
+    def declare_selector(schema):
+        return toolkit.Agent(
             "bounded_selector",
             runtime=toolkit.runtime(
                 provider="ollama-runtime",
@@ -467,7 +484,7 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
             ),
             framework=toolkit.framework("native"),
             instructions=INSTRUCTIONS,
-            contract={"output_schema": decision_schema()},
+            contract={"output_schema": schema},
         )
 
     def select_candidates(state: ContextState, *, context: toolkit.Context):
@@ -492,7 +509,7 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
                 + json.dumps(context.to_dict())
             )
         system += "\nReturn a JSON object satisfying this JSON Schema: " + json.dumps(
-            decision_schema()
+            packet["actor_schema"]
         )
 
         def wire_size():
@@ -523,7 +540,7 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
             )
             evidence = {"profile": "offline fixture"}
         else:
-            result = selector.run(model_input)
+            result = declare_selector(packet["actor_schema"]).run(model_input)
             evidence = result.evidence()
             if not result.ok:
                 records.pop(state.packet["handle"], None)

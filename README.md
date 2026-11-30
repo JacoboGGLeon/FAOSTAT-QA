@@ -181,3 +181,6 @@ V3 assigns supported explicit observation-year parsing to the catalog preparatio
 
 
 V4 adds an explicit English rice-metadata obligation profile. Shared Tools filter matching measures before the candidate cap and expose area/measure options; validation rejects omitted coverage, guessed ambiguity and invalid missing-measure labels. This is a bounded lexical policy, not general semantic understanding. Incomplete retrieval/context scopes fail before inference. Future V4 scores must remain separate from V3. Only offline acceptance has run; see ADR-0001 and coverage-offline-002.
+
+
+V5 derives per-query admissible output domains/cardinalities from metadata obligations. Each actual schema is archived with its packet. Agentic Systems 2.1.9 native output_schema adds instructions and post-validation; this route does not request Ollama constrained decoding. The supported policy determines the result, so future V5 scores measure bounded policy compliance rather than unconstrained semantic selection. Offline acceptance only; see ADR.

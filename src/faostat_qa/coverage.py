@@ -92,16 +92,18 @@ def coverage_groups(question, retrieval, mapping):
     return groups
 
 
-def validate_coverage(decision, groups):
+def admissible_selection(groups):
+    """Metadata policy, not a golden answer or a model-output repair."""
     ambiguous = {i for g in groups if len(g["options"]) > 1 for i in g["options"]}
     available = {g["options"][0] for g in groups if len(g["options"]) == 1}
     missing = {g["measure"] for g in groups if not g["options"]}
-    # Mixed ambiguity/partial requests need a richer contract; fail closed.
+    if not groups:
+        raise ValueError("An empty obligation scope cannot determine a decision")
     if ambiguous and missing:
         raise ValueError(
             "Mixed ambiguous and missing obligations require clarification support"
         )
-    expected_action = (
+    action = (
         "clarify"
         if ambiguous
         else "incomplete"
@@ -110,18 +112,27 @@ def validate_coverage(decision, groups):
         if available
         else "unresolved"
     )
-    if decision.action != expected_action:
+    return {
+        "action": action,
+        "selected_ids": [] if ambiguous else sorted(available),
+        "ambiguity_ids": sorted(ambiguous),
+        "unsupported": sorted(missing)
+        if action in {"incomplete", "unresolved"}
+        else [],
+    }
+
+
+def validate_coverage(decision, groups):
+    expected = admissible_selection(groups)
+    if decision.action != expected["action"]:
         raise ValueError("Decision action contradicts metadata obligations")
-    if set(decision.selected_ids) != (set() if ambiguous else available):
+    if set(decision.selected_ids) != set(expected["selected_ids"]):
         raise ValueError(
             "Decision omits or substitutes requested entity/measure coverage"
         )
-    if set(decision.ambiguity_ids) != ambiguous:
+    if set(decision.ambiguity_ids) != set(expected["ambiguity_ids"]):
         raise ValueError("Decision must preserve all competing metadata alternatives")
-    expected_missing = (
-        missing if expected_action in {"incomplete", "unresolved"} else set()
-    )
-    if set(decision.unsupported) != expected_missing:
+    if set(decision.unsupported) != set(expected["unsupported"]):
         raise ValueError(
             "Unsupported fields must name missing measures, not candidate IDs"
         )

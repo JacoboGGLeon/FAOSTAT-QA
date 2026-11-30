@@ -1,0 +1,249 @@
+{
+  "live_inference_requests": 0,
+  "fixture_not_accuracy": true,
+  "prior_rejected_responses_excluded_by_new_contract": 9,
+  "prior_passing_responses_admitted": 11,
+  "prior_requests_without_response_format": 20,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2149
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2409
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2154
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2414
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2428
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2688
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2156
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2416
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2501
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2769
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2479
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2739
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2301
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2561
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2149
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2409
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 1991
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2251
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2484
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "checks": {
+        "action": true,
+        "series": true,
+        "rows": true,
+        "alternatives": true,
+        "unsupported": true
+      },
+      "bytes": 2752
+    }
+  ]
+}

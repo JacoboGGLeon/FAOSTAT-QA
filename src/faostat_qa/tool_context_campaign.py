@@ -57,7 +57,7 @@ def run_tool_context_campaign(
     build_catalog(database, root / "catalog.sqlite")
     catalog = Catalog(root / "catalog.sqlite", max_candidates=max_candidates)
     frozen = {
-        "composition": "tool-first-v4-metadata-obligations",
+        "composition": "tool-first-v5-constrained-obligations",
         "sdk": "2.1.9",
         "provider": "ollama-runtime",
         "framework": "native",
@@ -74,7 +74,8 @@ def run_tool_context_campaign(
         "retries": 0,
         "concurrency": 1,
         "instructions": INSTRUCTIONS,
-        "schema": decision_schema(),
+        "schema_template": decision_schema(),
+        "schema_policy": "Per-query admissible action/ID/measure domains and cardinalities derived from metadata obligations; actual schema archived per packet",
         "coverage_profile": PROFILE,
         "coverage_implementation_sha256": filehash(
             Path(__file__).with_name("coverage.py")
