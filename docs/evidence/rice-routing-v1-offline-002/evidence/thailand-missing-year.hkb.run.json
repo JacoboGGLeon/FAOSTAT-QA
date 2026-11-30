@@ -1,0 +1,850 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What was Thailand's rice gross production index in 1800?",
+    "context_selection": {
+      "contexts": [
+        "QI"
+      ],
+      "context_truncated": false,
+      "examined_contexts": 2,
+      "scores": {
+        "GT": 0,
+        "QI": 3
+      }
+    },
+    "retrieval": {
+      "handle": "103771bce1a54619b8b39d99d12c0653",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Thailand\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Thailand",
+            "measure": "index_gross",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b"
+      },
+      "input_bytes_upper_bound": 2474,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+      "temporal_scope": {
+        "years": [
+          1800
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        1800
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [
+      "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b",
+          "table_code": "QI",
+          "area_code": "216",
+          "area": "Thailand",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -7.622411535956825
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "216",
+          "area": "Thailand"
+        }
+      ],
+      "truncated": false,
+      "examined": 2,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1800\" OR \"gross\" OR \"index\" OR \"production\" OR \"s\" OR \"thailand\"",
+        "area_codes": [
+          "216"
+        ],
+        "contexts": [
+          "QI"
+        ],
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        1800
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 0,
+    "tool_calls": 3
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_hkb",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What was Thailand's rice gross production index in 1800?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-3e04973115ee4911b342420ea5bd0b39",
+      "run-4a66daf2ebd147f1ab6c0d1d666fae8c",
+      "run-25d85d60d8eb4f0998b52ac5c4e75694",
+      "run-4b83eb37aa584bedb3e63983cce9ee6b"
+    ],
+    "writes": [
+      "actor_decision",
+      "context_selection",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 2942,
+      "max_lineage_refs": 4
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-a1ce2897351f436083fdb2296d242c26",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 2,
+          "scores": {
+            "GT": 0,
+            "QI": 3
+          }
+        }
+      },
+      "data": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 2,
+          "scores": {
+            "GT": 0,
+            "QI": 3
+          }
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_l3_contexts",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-3e04973115ee4911b342420ea5bd0b39",
+      "parent_execution_id": "run-a1ce2897351f436083fdb2296d242c26",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 3
+              }
+            }
+          },
+          "data": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 3
+              }
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-a4c2abb446044321b2b5d46dd360b8d4",
+              "name": "select_l3_contexts",
+              "input": {
+                "question": "What was Thailand's rice gross production index in 1800?"
+              },
+              "output": {
+                "data": {
+                  "context_selection": {
+                    "contexts": [
+                      "QI"
+                    ],
+                    "context_truncated": false,
+                    "examined_contexts": 2,
+                    "scores": {
+                      "GT": 0,
+                      "QI": 3
+                    }
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Thailand's rice gross production index in 1800?"
+            },
+            "tool_input": {
+              "question": "What was Thailand's rice gross production index in 1800?"
+            },
+            "name": "select_l3_contexts",
+            "kind": "tool"
+          },
+          "execution_id": "run-cb09df6967ba4af9a5cc773f8b7b41c3",
+          "parent_execution_id": "run-3e04973115ee4911b342420ea5bd0b39",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "103771bce1a54619b8b39d99d12c0653",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "103771bce1a54619b8b39d99d12c0653",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_l2_series",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-4a66daf2ebd147f1ab6c0d1d666fae8c",
+      "parent_execution_id": "run-a1ce2897351f436083fdb2296d242c26",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "103771bce1a54619b8b39d99d12c0653",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "103771bce1a54619b8b39d99d12c0653",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-cb47691c5ff34e7da47949b2b01cccaa",
+              "name": "search_l2_series",
+              "input": {
+                "question": "What was Thailand's rice gross production index in 1800?",
+                "context_selection": {
+                  "contexts": [
+                    "QI"
+                  ],
+                  "context_truncated": false,
+                  "examined_contexts": 2,
+                  "scores": {
+                    "GT": 0,
+                    "QI": 3
+                  }
+                }
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "103771bce1a54619b8b39d99d12c0653",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Thailand's rice gross production index in 1800?",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 2,
+                "scores": {
+                  "GT": 0,
+                  "QI": 3
+                }
+              }
+            },
+            "tool_input": {
+              "question": "What was Thailand's rice gross production index in 1800?",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 2,
+                "scores": {
+                  "GT": 0,
+                  "QI": 3
+                }
+              }
+            },
+            "name": "search_l2_series",
+            "kind": "tool"
+          },
+          "execution_id": "run-b0b80e054d6241a183f9972c5a99081b",
+          "parent_execution_id": "run-4a66daf2ebd147f1ab6c0d1d666fae8c",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "7e22746e7d994dd586289de526c06669",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "7e22746e7d994dd586289de526c06669",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-25d85d60d8eb4f0998b52ac5c4e75694",
+      "parent_execution_id": "run-a1ce2897351f436083fdb2296d242c26",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "7e22746e7d994dd586289de526c06669",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "7e22746e7d994dd586289de526c06669",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-a7d85d28493c4e0e88f26f012b7cbb1c",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What was Thailand's rice gross production index in 1800?",
+                "retrieval": {
+                  "handle": "103771bce1a54619b8b39d99d12c0653",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "7e22746e7d994dd586289de526c06669",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Thailand's rice gross production index in 1800?",
+              "retrieval": {
+                "handle": "103771bce1a54619b8b39d99d12c0653",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What was Thailand's rice gross production index in 1800?",
+              "retrieval": {
+                "handle": "103771bce1a54619b8b39d99d12c0653",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-e353499f5ee54a6eb73efde7da2e918f",
+          "parent_execution_id": "run-25d85d60d8eb4f0998b52ac5c4e75694",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Thailand\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Thailand",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b"
+          },
+          "input_bytes_upper_bound": 2474,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+          "temporal_scope": {
+            "years": [
+              1800
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b",
+              "table_code": "QI",
+              "area_code": "216",
+              "area": "Thailand",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -7.622411535956825
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "216",
+              "area": "Thailand"
+            }
+          ],
+          "truncated": false,
+          "examined": 2,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1800\" OR \"gross\" OR \"index\" OR \"production\" OR \"s\" OR \"thailand\"",
+            "area_codes": [
+              "216"
+            ],
+            "contexts": [
+              "QI"
+            ],
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            1800
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            1800
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": [
+          "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-4b83eb37aa584bedb3e63983cce9ee6b",
+      "parent_execution_id": "run-a1ce2897351f436083fdb2296d242c26",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

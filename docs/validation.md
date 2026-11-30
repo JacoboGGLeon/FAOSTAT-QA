@@ -96,3 +96,6 @@ Recovered SQL V3 validates an actor selection plan and compiles parameterized SQ
 
 
 Recovered SQL V3 live acceptance was 10/10 for both flat and HKB over 20 Ollama requests with Agentic Systems 2.1.9. All 20 compiler calls passed, with 14 reads and six abstentions. See docs/evidence/recovered-sql-v3-live-001 for the comparison with V2 and the campaign archive.
+
+
+Rice Routing V1 distinguishes the current Flat and HKB routes on four of ten new questions offline. Flat passed 10/10 and HKB 6/10 using the shared V3 NL2SQL actor with mocked responses and the real compiler Tool. The 87-test suite passed. See docs/evidence/rice-routing-v1-offline-002/summary.json.
