@@ -1,0 +1,584 @@
+{
+  "version": "rice-expanded-v1",
+  "source_snapshot_id": "rice-expanded-v1:6b2ef65750d662138a41a2134c62b5dda10b757d017f32bd39f8e1f3f86c61e0",
+  "source_sha256": "ed46e8c396746b98d43fdb1c6292a6d97be5e7d39fa5cb2359f71c5a95c19c4f",
+  "cases": [
+    {
+      "case_id": "brazil-three-tables",
+      "question": "For 2020, show Brazil's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+      "expected_action": "answer",
+      "expected_series": [
+        "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3"
+      ],
+      "candidate_series": [
+        "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "33bfad796156e2eccf21564f7503ce49d553ae686a7fe31bdf779379e9a0baa6",
+          "series_id": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+          "year": 2020,
+          "value": "108.983700"
+        },
+        {
+          "row_id": "4249c105de78776caa93294debbc836f7e8f323d63c4fdf0a619fca79b4cbe46",
+          "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+          "year": 2020,
+          "value": "94.800000"
+        },
+        {
+          "row_id": "99903f94242f73e3fece9d7fe9e736dbc6c21f2161887251361964f7f8dd029b",
+          "series_id": "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3",
+          "year": 2020,
+          "value": "11091011.000000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2020
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Brazil",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Brazil",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Brazil",
+            "QCL",
+            "5510",
+            "",
+            "t"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "thailand-production",
+      "question": "What was Thailand's rice production volume in 2020?",
+      "expected_action": "answer",
+      "expected_series": [
+        "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b"
+      ],
+      "candidate_series": [
+        "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "c1b383e802dd678a8611b1b0792e4f08e53ea74acee71c29d34a2481c56717a8",
+          "series_id": "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b",
+          "year": 2020,
+          "value": "31734268.000000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2020
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Thailand",
+            "QCL",
+            "5510",
+            "",
+            "t"
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "viet-nam-three-tables",
+      "question": "For 2021, give Viet Nam's rice production volume, CH4 emissions in kt using FAO TIER 1, and per capita production index.",
+      "expected_action": "answer",
+      "expected_series": [
+        "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "41e9bd2b7b6265d556fd2aa2f1ec031833424420a98fc844e75a29be2e330fcd",
+        "57f371941fa4f7159b71f4dd443f0f09f8986f5fdfb442d549849af1e6c5b49e"
+      ],
+      "candidate_series": [
+        "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "41e9bd2b7b6265d556fd2aa2f1ec031833424420a98fc844e75a29be2e330fcd",
+        "57f371941fa4f7159b71f4dd443f0f09f8986f5fdfb442d549849af1e6c5b49e"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "8484ef80c382fdcb4a08536627b9f861a141d19c99f08897a9ed7701c8393e31",
+          "series_id": "41e9bd2b7b6265d556fd2aa2f1ec031833424420a98fc844e75a29be2e330fcd",
+          "year": 2021,
+          "value": "43852728.690000"
+        },
+        {
+          "row_id": "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295",
+          "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+          "year": 2021,
+          "value": "1274.289800"
+        },
+        {
+          "row_id": "af2aa8c049afbfdaebaec4a5bf781254acb825bb00780fbc9cd0daabf183cb31",
+          "series_id": "57f371941fa4f7159b71f4dd443f0f09f8986f5fdfb442d549849af1e6c5b49e",
+          "year": 2021,
+          "value": "92.670000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2021
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Viet Nam",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Viet Nam",
+            "QI",
+            "434",
+            "",
+            ""
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Viet Nam",
+            "QCL",
+            "5510",
+            "",
+            "t"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "japan-methane-source",
+      "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+      "expected_action": "answer",
+      "expected_series": [
+        "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+      ],
+      "candidate_series": [
+        "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "f1e2f6f4e84f063ccdda3b4d80527d059d87f52bc7b760eb6d69e7beb532105f",
+          "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "year": 2020,
+          "value": "473.587000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2020
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Japan",
+            "GT",
+            "7225",
+            "UNFCCC",
+            "kt"
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "india-three-tables-two-years",
+      "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+      "expected_action": "answer",
+      "expected_series": [
+        "4fbf2a6c7ea32f949075e3b5e3faec1dff6ec7c1a22c45b86cbce534faeaac42",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d"
+      ],
+      "candidate_series": [
+        "4fbf2a6c7ea32f949075e3b5e3faec1dff6ec7c1a22c45b86cbce534faeaac42",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "3c7c6625fe533d1d7127622974a8dbd01a3fd72a2838cf6a37b931d134404019",
+          "series_id": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+          "year": 2019,
+          "value": "108.960000"
+        },
+        {
+          "row_id": "42c8d8eacec331a04667d74b7ebcbfad7d258043c6b139c9b74200ffbc1f1fcc",
+          "series_id": "4fbf2a6c7ea32f949075e3b5e3faec1dff6ec7c1a22c45b86cbce534faeaac42",
+          "year": 2020,
+          "value": "186500000.000000"
+        },
+        {
+          "row_id": "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+          "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          "year": 2020,
+          "value": "4750.971600"
+        },
+        {
+          "row_id": "a7dfd93f6d0bd4ad0da04da763ac0b206342a5b28fc76d74a594c2f8dedcd50a",
+          "series_id": "4fbf2a6c7ea32f949075e3b5e3faec1dff6ec7c1a22c45b86cbce534faeaac42",
+          "year": 2019,
+          "value": "178305480.000000"
+        },
+        {
+          "row_id": "abcaa08adc13c4919dc4ddc8ad908b2988144aa5cfda2640a2842dfb4f48fbdd",
+          "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          "year": 2019,
+          "value": "4560.725300"
+        },
+        {
+          "row_id": "df614b02172e818140f88a6f1a2d695d1910ad373d0a9fc8511b99716c1609af",
+          "series_id": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+          "year": 2020,
+          "value": "113.710000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2019,
+        2020
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "India",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "India",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "India",
+            "QCL",
+            "5510",
+            "",
+            "t"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "bangladesh-production-and-index",
+      "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+      "expected_action": "answer",
+      "expected_series": [
+        "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+        "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+      ],
+      "candidate_series": [
+        "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+        "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "18ea0a75030a46968bebfa6ff96545d0b96346e996ac83527489f87f77b89923",
+          "series_id": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+          "year": 2021,
+          "value": "108.940000"
+        },
+        {
+          "row_id": "5f4783eeac893e1903ab8f0b032cb9a9bab6a333e954ce41481d2eaa14438e79",
+          "series_id": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+          "year": 2021,
+          "value": "56383442.000000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2021
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Bangladesh",
+            "QCL",
+            "5510",
+            "",
+            "t"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Bangladesh",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "indonesia-methane-and-index",
+      "question": "For 2019, show Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+      "expected_action": "answer",
+      "expected_series": [
+        "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b"
+      ],
+      "candidate_series": [
+        "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "730fecf72a4930ac4dfab31346458930799c661e76a6d18764239e8afb43120d",
+          "series_id": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+          "year": 2019,
+          "value": "2257.604300"
+        },
+        {
+          "row_id": "acb5a1a47370b2d142728709110a318eb5aedf66939060fdc004a2250217aa15",
+          "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+          "year": 2019,
+          "value": "94.080000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2019
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Indonesia",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Indonesia",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "nepal-index-ambiguity",
+      "question": "For 2020, show Nepal's rice production index.",
+      "expected_action": "clarify",
+      "expected_series": [],
+      "candidate_series": [
+        "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5",
+        "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8"
+      ],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        2020
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Nepal",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Nepal",
+            "QI",
+            "434",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "egypt-absent-year",
+      "question": "What was the Egypt rice production volume in 1800?",
+      "expected_action": "missing_observation",
+      "expected_series": [
+        "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3"
+      ],
+      "candidate_series": [
+        "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3"
+      ],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        1800
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Egypt",
+            "QCL",
+            "5510",
+            "",
+            "t"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "australia-incompatible-unit",
+      "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+      "expected_action": "unresolved_series",
+      "expected_series": [],
+      "candidate_series": [],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        2020
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Australia",
+            "GT",
+            "7225",
+            "UNFCCC",
+            "kg"
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    }
+  ]
+}
