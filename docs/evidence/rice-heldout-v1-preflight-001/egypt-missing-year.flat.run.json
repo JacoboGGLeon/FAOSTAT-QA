@@ -1,0 +1,655 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What was Egypt's rice gross production index in 1801?",
+    "retrieval": {
+      "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Egypt\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Egypt",
+            "measure": "index_gross",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+      },
+      "input_bytes_upper_bound": 2205,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+      "temporal_scope": {
+        "years": [
+          1801
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        1801
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [
+      "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+          "table_code": "QI",
+          "area_code": "59",
+          "area": "Egypt",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -7.622411535956824
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "59",
+          "area": "Egypt"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1801\" OR \"egypt\" OR \"gross\" OR \"index\" OR \"production\" OR \"s\"",
+        "area_codes": [
+          "59"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        1801
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What was Egypt's rice gross production index in 1801?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-7088051c811d4539bbbe75321dfb4a40",
+      "run-f29ac1bddc324119a14abf438f3223be",
+      "run-3af58a96f938439caab5ff8fca50c986"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 2754,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-eb614285604a497abd6529c95f534552",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-7088051c811d4539bbbe75321dfb4a40",
+      "parent_execution_id": "run-eb614285604a497abd6529c95f534552",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-18d34a06de084ff38d016f0877e17fef",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "What was Egypt's rice gross production index in 1801?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Egypt's rice gross production index in 1801?"
+            },
+            "tool_input": {
+              "question": "What was Egypt's rice gross production index in 1801?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-cc5671b2238e430e91dbe53780a36486",
+          "parent_execution_id": "run-7088051c811d4539bbbe75321dfb4a40",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "96ed9ae1ae75459088ba56193377785b",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "96ed9ae1ae75459088ba56193377785b",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-f29ac1bddc324119a14abf438f3223be",
+      "parent_execution_id": "run-eb614285604a497abd6529c95f534552",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "96ed9ae1ae75459088ba56193377785b",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "96ed9ae1ae75459088ba56193377785b",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-1eea2d8ec9074afd9f306273337835cc",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What was Egypt's rice gross production index in 1801?",
+                "retrieval": {
+                  "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "96ed9ae1ae75459088ba56193377785b",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Egypt's rice gross production index in 1801?",
+              "retrieval": {
+                "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What was Egypt's rice gross production index in 1801?",
+              "retrieval": {
+                "handle": "5bf2d1163c75444c91e87c0b7007b7c6",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-67b43e4d7c504d8fa74a3093617683f2",
+          "parent_execution_id": "run-f29ac1bddc324119a14abf438f3223be",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Egypt\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Egypt",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+          },
+          "input_bytes_upper_bound": 2205,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+          "temporal_scope": {
+            "years": [
+              1801
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+              "table_code": "QI",
+              "area_code": "59",
+              "area": "Egypt",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -7.622411535956824
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "59",
+              "area": "Egypt"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1801\" OR \"egypt\" OR \"gross\" OR \"index\" OR \"production\" OR \"s\"",
+            "area_codes": [
+              "59"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            1801
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            1801
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": [
+          "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-3af58a96f938439caab5ff8fca50c986",
+      "parent_execution_id": "run-eb614285604a497abd6529c95f534552",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

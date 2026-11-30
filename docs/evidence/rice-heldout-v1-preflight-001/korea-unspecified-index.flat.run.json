@@ -1,0 +1,689 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "For 2022, what was the Republic of Korea rice production index?",
+    "retrieval": {
+      "handle": "a8afcd1779594c3ba2446acc57142837",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1"
+              ]
+            },
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Republic of Korea\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"QI\",\"Republic of Korea\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Republic of Korea",
+            "measure": "index",
+            "options": [
+              "c0",
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+        "c1": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06"
+      },
+      "input_bytes_upper_bound": 2421,
+      "input_budget_bytes": 3300,
+      "candidates_included": 2,
+      "schema_sha256": "86843defcb3c504e50d6159f9cafaad62c32db0fbc1cbf4f08728b91c3680261",
+      "temporal_scope": {
+        "years": [
+          2022
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": [],
+      "years": [
+        2022
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+          "table_code": "QI",
+          "area_code": "117",
+          "area": "Republic of Korea",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -8.724495022780195
+        },
+        {
+          "series_id": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+          "table_code": "QI",
+          "area_code": "117",
+          "area": "Republic of Korea",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -8.249156664493746
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "117",
+          "area": "Republic of Korea"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2022\" OR \"index\" OR \"korea\" OR \"production\" OR \"republic\"",
+        "area_codes": [
+          "117"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 2
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2022
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2022, what was the Republic of Korea rice production index?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-108b57ab10984fe9b6a6733753b0bf05",
+      "run-a8d1e5ca0fe34ced930d54b719d15372",
+      "run-f597c9f71d7d4f0787a7fa56b22a5929"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 3299,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-3b59578416bb44788fbccb2f69a15b8b",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "a8afcd1779594c3ba2446acc57142837",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "a8afcd1779594c3ba2446acc57142837",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-108b57ab10984fe9b6a6733753b0bf05",
+      "parent_execution_id": "run-3b59578416bb44788fbccb2f69a15b8b",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "a8afcd1779594c3ba2446acc57142837",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "a8afcd1779594c3ba2446acc57142837",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-42a20d38c6a84ae0b9e93c7948def574",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2022, what was the Republic of Korea rice production index?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "a8afcd1779594c3ba2446acc57142837",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2022, what was the Republic of Korea rice production index?"
+            },
+            "tool_input": {
+              "question": "For 2022, what was the Republic of Korea rice production index?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-ed63da2614b14c91ab90e92fc03cf888",
+          "parent_execution_id": "run-108b57ab10984fe9b6a6733753b0bf05",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "39a535a36e4c471e98a4ea27b195d2a1",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "39a535a36e4c471e98a4ea27b195d2a1",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-a8d1e5ca0fe34ced930d54b719d15372",
+      "parent_execution_id": "run-3b59578416bb44788fbccb2f69a15b8b",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "39a535a36e4c471e98a4ea27b195d2a1",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "39a535a36e4c471e98a4ea27b195d2a1",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-fbbc0b5ec74347998c12073a8f0bee32",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2022, what was the Republic of Korea rice production index?",
+                "retrieval": {
+                  "handle": "a8afcd1779594c3ba2446acc57142837",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "39a535a36e4c471e98a4ea27b195d2a1",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2022, what was the Republic of Korea rice production index?",
+              "retrieval": {
+                "handle": "a8afcd1779594c3ba2446acc57142837",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2022, what was the Republic of Korea rice production index?",
+              "retrieval": {
+                "handle": "a8afcd1779594c3ba2446acc57142837",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-d8e8002496c14ba2a47d9e72716c28fb",
+          "parent_execution_id": "run-a8d1e5ca0fe34ced930d54b719d15372",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "clarify"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1"
+                  ]
+                },
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Republic of Korea\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QI\",\"Republic of Korea\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Republic of Korea",
+                "measure": "index",
+                "options": [
+                  "c0",
+                  "c1"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+            "c1": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06"
+          },
+          "input_bytes_upper_bound": 2421,
+          "input_budget_bytes": 3300,
+          "candidates_included": 2,
+          "schema_sha256": "86843defcb3c504e50d6159f9cafaad62c32db0fbc1cbf4f08728b91c3680261",
+          "temporal_scope": {
+            "years": [
+              2022
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+              "table_code": "QI",
+              "area_code": "117",
+              "area": "Republic of Korea",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -8.724495022780195
+            },
+            {
+              "series_id": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+              "table_code": "QI",
+              "area_code": "117",
+              "area": "Republic of Korea",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -8.249156664493746
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "117",
+              "area": "Republic of Korea"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2022\" OR \"index\" OR \"korea\" OR \"production\" OR \"republic\"",
+            "area_codes": [
+              "117"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 2
+          }
+        },
+        "decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1"
+          ],
+          "unsupported": [],
+          "years": [
+            2022
+          ]
+        },
+        "actor_decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1"
+          ],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2022
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-f597c9f71d7d4f0787a7fa56b22a5929",
+      "parent_execution_id": "run-3b59578416bb44788fbccb2f69a15b8b",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

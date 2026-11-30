@@ -1,0 +1,1768 @@
+{
+  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+    "retrieval": {
+      "handle": "4813e462cc34460ebec985f6e52aec03",
+      "count": 3,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1",
+                "c2"
+              ]
+            },
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Pakistan",
+            "measure": "emissions",
+            "options": [
+              "c0",
+              "c1",
+              "c2"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+        "c1": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+        "c2": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586"
+      },
+      "input_bytes_upper_bound": 2559,
+      "input_budget_bytes": 3300,
+      "candidates_included": 3,
+      "schema_sha256": "ca4230a06f402056db966cf4a81ccda826bde27d3d7cbe6401613ce37fcb3849",
+      "temporal_scope": {
+        "years": [
+          2022
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "unsupported": [],
+      "years": [
+        2022
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 764,
+        "completion_tokens": 47,
+        "prompt_tokens": 717,
+        "input_tokens": 717,
+        "output_tokens": 47,
+        "requests": 1,
+        "client_duration_ms": 2563.441,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Pakistan",
+                "measure": "emissions",
+                "options": [
+                  "c0",
+                  "c1",
+                  "c2"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-68fc23eaea9e4098a4e73199b824c930"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "4f058bfe5a5a133d7a6fd4bc8a77d28720a1bc442b4162bf78c642c0e6bda1b6",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-d91fe6fb9c1342938d3fabacdced5c9a",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "clarify",
+              "selected_ids": [],
+              "ambiguity_ids": [
+                "c0",
+                "c1",
+                "c2"
+              ],
+              "unsupported": []
+            },
+            "result_ref": "run-f7b04c19646a47e09ed00b0c06ce1169"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 764,
+            "completion_tokens": 47,
+            "prompt_tokens": 717,
+            "input_tokens": 717,
+            "output_tokens": 47,
+            "requests": 1,
+            "client_duration_ms": 2563.441,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-68fc23eaea9e4098a4e73199b824c930",
+          "parent_execution_id": "run-d91fe6fb9c1342938d3fabacdced5c9a",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "clarify",
+                "selected_ids": [],
+                "ambiguity_ids": [
+                  "c0",
+                  "c1",
+                  "c2"
+                ],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 764,
+                "completion_tokens": 47,
+                "prompt_tokens": 717,
+                "input_tokens": 717,
+                "output_tokens": 47,
+                "requests": 1,
+                "client_duration_ms": 2563.441,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-f7b04c19646a47e09ed00b0c06ce1169",
+              "parent_execution_id": "run-68fc23eaea9e4098a4e73199b824c930",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "clarify",
+                    "selected_ids": [],
+                    "ambiguity_ids": [
+                      "c0",
+                      "c1",
+                      "c2"
+                    ],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 764,
+                    "completion_tokens": 47,
+                    "prompt_tokens": 717,
+                    "input_tokens": 717,
+                    "output_tokens": 47,
+                    "requests": 1,
+                    "client_duration_ms": 2563.441,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2807.466
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2807.466
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                          "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                          "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Pakistan",
+                            "measure": "emissions",
+                            "options": [
+                              "c0",
+                              "c1",
+                              "c2"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-a39d772d253d46dcba3bed66e15cb813",
+                  "parent_execution_id": "run-f7b04c19646a47e09ed00b0c06ce1169",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+          "table_code": "GT",
+          "area_code": "165",
+          "area": "Pakistan",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.284084134880608
+        },
+        {
+          "series_id": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+          "table_code": "GT",
+          "area_code": "165",
+          "area": "Pakistan",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.1318426403935
+        },
+        {
+          "series_id": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+          "table_code": "GT",
+          "area_code": "165",
+          "area": "Pakistan",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -4.852243460234681
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "165",
+          "area": "Pakistan"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2022\" OR \"emissions\" OR \"fao\" OR \"kt\" OR \"pakistan\" OR \"s\" OR \"tier\"",
+        "area_codes": [
+          "165"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 3
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2022
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 764,
+    "completion_tokens": 47,
+    "prompt_tokens": 717,
+    "input_tokens": 717,
+    "output_tokens": 47,
+    "client_duration_ms": 2563.441
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-ef9cd8e4fe144bf1b3fab25ff85cb240",
+      "run-e01a630b1c714afd9de571cf08d42a40",
+      "run-fcefac08ce1a40b9a9848c5a95bed51a"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 11264,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-1ba77ddfb7354efbbe48e062971b3dcc",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "4813e462cc34460ebec985f6e52aec03",
+          "count": 3,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "4813e462cc34460ebec985f6e52aec03",
+          "count": 3,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-ef9cd8e4fe144bf1b3fab25ff85cb240",
+      "parent_execution_id": "run-1ba77ddfb7354efbbe48e062971b3dcc",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "4813e462cc34460ebec985f6e52aec03",
+              "count": 3,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "4813e462cc34460ebec985f6e52aec03",
+              "count": 3,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-2fadd64f1ea04cbda3046aca0e3c31c9",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "4813e462cc34460ebec985f6e52aec03",
+                    "count": 3,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?"
+            },
+            "tool_input": {
+              "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-efdd9a316bd64830952d4f605c12524f",
+          "parent_execution_id": "run-ef9cd8e4fe144bf1b3fab25ff85cb240",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "6cbd04f5d60247a79190c078dc1c031b",
+          "count": 3
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "6cbd04f5d60247a79190c078dc1c031b",
+          "count": 3
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-e01a630b1c714afd9de571cf08d42a40",
+      "parent_execution_id": "run-1ba77ddfb7354efbbe48e062971b3dcc",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "6cbd04f5d60247a79190c078dc1c031b",
+              "count": 3
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "6cbd04f5d60247a79190c078dc1c031b",
+              "count": 3
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-aae90968b0164280adcf8253ff31c6d8",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+                "retrieval": {
+                  "handle": "4813e462cc34460ebec985f6e52aec03",
+                  "count": 3,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "6cbd04f5d60247a79190c078dc1c031b",
+                    "count": 3
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+              "retrieval": {
+                "handle": "4813e462cc34460ebec985f6e52aec03",
+                "count": 3,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+              "retrieval": {
+                "handle": "4813e462cc34460ebec985f6e52aec03",
+                "count": 3,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-0336b1ca5ab341398c913dc07f948cde",
+          "parent_execution_id": "run-e01a630b1c714afd9de571cf08d42a40",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "clarify"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1",
+                    "c2"
+                  ]
+                },
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Pakistan",
+                "measure": "emissions",
+                "options": [
+                  "c0",
+                  "c1",
+                  "c2"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+            "c1": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+            "c2": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586"
+          },
+          "input_bytes_upper_bound": 2559,
+          "input_budget_bytes": 3300,
+          "candidates_included": 3,
+          "schema_sha256": "ca4230a06f402056db966cf4a81ccda826bde27d3d7cbe6401613ce37fcb3849",
+          "temporal_scope": {
+            "years": [
+              2022
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+              "table_code": "GT",
+              "area_code": "165",
+              "area": "Pakistan",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.284084134880608
+            },
+            {
+              "series_id": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+              "table_code": "GT",
+              "area_code": "165",
+              "area": "Pakistan",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.1318426403935
+            },
+            {
+              "series_id": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+              "table_code": "GT",
+              "area_code": "165",
+              "area": "Pakistan",
+              "item": "Rice Cultivation",
+              "element_code": "724413",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -4.852243460234681
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "165",
+              "area": "Pakistan"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2022\" OR \"emissions\" OR \"fao\" OR \"kt\" OR \"pakistan\" OR \"s\" OR \"tier\"",
+            "area_codes": [
+              "165"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 3
+          }
+        },
+        "decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "unsupported": [],
+          "years": [
+            2022
+          ]
+        },
+        "actor_decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2022
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "clarify",
+            "selected_ids": [],
+            "ambiguity_ids": [
+              "c0",
+              "c1",
+              "c2"
+            ],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 764,
+            "completion_tokens": 47,
+            "prompt_tokens": 717,
+            "input_tokens": 717,
+            "output_tokens": 47,
+            "requests": 1,
+            "client_duration_ms": 2563.441,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Pakistan",
+                    "measure": "emissions",
+                    "options": [
+                      "c0",
+                      "c1",
+                      "c2"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-68fc23eaea9e4098a4e73199b824c930"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "4f058bfe5a5a133d7a6fd4bc8a77d28720a1bc442b4162bf78c642c0e6bda1b6",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-d91fe6fb9c1342938d3fabacdced5c9a",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "clarify",
+                  "selected_ids": [],
+                  "ambiguity_ids": [
+                    "c0",
+                    "c1",
+                    "c2"
+                  ],
+                  "unsupported": []
+                },
+                "result_ref": "run-f7b04c19646a47e09ed00b0c06ce1169"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 764,
+                "completion_tokens": 47,
+                "prompt_tokens": 717,
+                "input_tokens": 717,
+                "output_tokens": 47,
+                "requests": 1,
+                "client_duration_ms": 2563.441,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-68fc23eaea9e4098a4e73199b824c930",
+              "parent_execution_id": "run-d91fe6fb9c1342938d3fabacdced5c9a",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "clarify",
+                    "selected_ids": [],
+                    "ambiguity_ids": [
+                      "c0",
+                      "c1",
+                      "c2"
+                    ],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 764,
+                    "completion_tokens": 47,
+                    "prompt_tokens": 717,
+                    "input_tokens": 717,
+                    "output_tokens": 47,
+                    "requests": 1,
+                    "client_duration_ms": 2563.441,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-f7b04c19646a47e09ed00b0c06ce1169",
+                  "parent_execution_id": "run-68fc23eaea9e4098a4e73199b824c930",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "clarify",
+                        "selected_ids": [],
+                        "ambiguity_ids": [
+                          "c0",
+                          "c1",
+                          "c2"
+                        ],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 764,
+                        "completion_tokens": 47,
+                        "prompt_tokens": 717,
+                        "input_tokens": 717,
+                        "output_tokens": 47,
+                        "requests": 1,
+                        "client_duration_ms": 2563.441,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2807.466
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2807.466
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Pakistan",
+                                "measure": "emissions",
+                                "options": [
+                                  "c0",
+                                  "c1",
+                                  "c2"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-a39d772d253d46dcba3bed66e15cb813",
+                      "parent_execution_id": "run-f7b04c19646a47e09ed00b0c06ce1169",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 764,
+        "completion_tokens": 47,
+        "prompt_tokens": 717,
+        "input_tokens": 717,
+        "output_tokens": 47,
+        "requests": 1,
+        "client_duration_ms": 2563.441,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-fcefac08ce1a40b9a9848c5a95bed51a",
+      "parent_execution_id": "run-1ba77ddfb7354efbbe48e062971b3dcc",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "clarify",
+            "selected_ids": [],
+            "ambiguity_ids": [
+              "c0",
+              "c1",
+              "c2"
+            ],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 764,
+            "completion_tokens": 47,
+            "prompt_tokens": 717,
+            "input_tokens": 717,
+            "output_tokens": 47,
+            "requests": 1,
+            "client_duration_ms": 2563.441,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Pakistan",
+                    "measure": "emissions",
+                    "options": [
+                      "c0",
+                      "c1",
+                      "c2"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-68fc23eaea9e4098a4e73199b824c930"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "4f058bfe5a5a133d7a6fd4bc8a77d28720a1bc442b4162bf78c642c0e6bda1b6",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-d91fe6fb9c1342938d3fabacdced5c9a",
+          "parent_execution_id": "run-fcefac08ce1a40b9a9848c5a95bed51a",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "clarify",
+                  "selected_ids": [],
+                  "ambiguity_ids": [
+                    "c0",
+                    "c1",
+                    "c2"
+                  ],
+                  "unsupported": []
+                },
+                "result_ref": "run-f7b04c19646a47e09ed00b0c06ce1169"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 764,
+                "completion_tokens": 47,
+                "prompt_tokens": 717,
+                "input_tokens": 717,
+                "output_tokens": 47,
+                "requests": 1,
+                "client_duration_ms": 2563.441,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-68fc23eaea9e4098a4e73199b824c930",
+              "parent_execution_id": "run-d91fe6fb9c1342938d3fabacdced5c9a",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "clarify",
+                    "selected_ids": [],
+                    "ambiguity_ids": [
+                      "c0",
+                      "c1",
+                      "c2"
+                    ],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 764,
+                    "completion_tokens": 47,
+                    "prompt_tokens": 717,
+                    "input_tokens": 717,
+                    "output_tokens": 47,
+                    "requests": 1,
+                    "client_duration_ms": 2563.441,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-f7b04c19646a47e09ed00b0c06ce1169",
+                  "parent_execution_id": "run-68fc23eaea9e4098a4e73199b824c930",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\",\n    \"c2\"\n  ],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "clarify",
+                        "selected_ids": [],
+                        "ambiguity_ids": [
+                          "c0",
+                          "c1",
+                          "c2"
+                        ],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 764,
+                        "completion_tokens": 47,
+                        "prompt_tokens": 717,
+                        "input_tokens": 717,
+                        "output_tokens": 47,
+                        "requests": 1,
+                        "client_duration_ms": 2563.441,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2807.466
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2807.466
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c1\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c2\",\"GT\",\"Pakistan\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Pakistan",
+                                "measure": "emissions",
+                                "options": [
+                                  "c0",
+                                  "c1",
+                                  "c2"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-a39d772d253d46dcba3bed66e15cb813",
+                      "parent_execution_id": "run-f7b04c19646a47e09ed00b0c06ce1169",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

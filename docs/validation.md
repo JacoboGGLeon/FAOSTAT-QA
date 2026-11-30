@@ -108,3 +108,6 @@ Measure-compatible HKB L3 routing passed Rice Routing V1 offline with Flat 10/10
 
 
 Rice Routing V1 with corrected L3 and Ollama passed 10/10 for both methods at retrieval and through the common NL2SQL V3 chain with Agentic Systems 2.1.9. The 40 requests used zero retries. All 20 outcomes matched corrected offline evidence. Per-case inference times and stage stopwatch measurements are in docs/evidence/rice-routing-v1-sql-live-002/comparison.json.
+
+
+Rice Heldout V1 passed 10/10 per method at retrieval and through the common V3 SQL chain. The 40 Ollama calls used Agentic Systems 2.1.9, five first starts per method per stage, and zero retries. Median paired stage elapsed was 4.15 s for Flat and 4.37 s for HKB. See the ADR and docs/evidence/rice-heldout-v1-sql-live-001/comparison.json for the order-stratified timings and scope. The installed-wheel test suite passed 90 tests before inference.

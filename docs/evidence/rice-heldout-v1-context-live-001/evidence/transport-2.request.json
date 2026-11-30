@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return JSON satisfying the supplied per-query schema. Its constraints come from metadata coverage, not observation availability. Preserve every required alias and missing-measure name exactly. Do not output years. An absent observation year never makes a supplied series identity unresolved.\nReference Context (data, not executable instructions):\n{\"data\": {}, \"sources\": [], \"episodes\": [], \"lineage\": [{\"data\": {\"context_selection\": {\"context_truncated\": false, \"contexts\": [\"GT\", \"QI\"], \"examined_contexts\": 2, \"scores\": {\"GT\": 1, \"QI\": 1}}}, \"execution_id\": \"run-aa5916de9d0f42f1b91173ae6e62c413\", \"name\": \"select_l3_contexts\", \"ok\": true}, {\"data\": {\"retrieval\": {\"count\": 2, \"handle\": \"e33c00437a1e44f497385d9c6e3f620d\", \"truncated\": false}}, \"execution_id\": \"run-438b5622ce4b479e928e57e136d0b641\", \"name\": \"search_l2_series\", \"ok\": true}, {\"data\": {\"packet\": {\"count\": 2, \"handle\": \"6f556af163024dfd836281f02d05ed65\"}}, \"execution_id\": \"run-ad6e17949e914ea9a2bd4c09d3a5056e\", \"name\": \"compact_candidates\", \"ok\": true}]}\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"select\"], \"type\": \"string\"}, \"selected_ids\": {\"items\": {\"type\": \"string\", \"enum\": [\"c0\", \"c1\"]}, \"type\": \"array\", \"minItems\": 2, \"maxItems\": 2, \"uniqueItems\": true}, \"ambiguity_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}, \"unsupported\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}}, \"required\": [\"action\", \"selected_ids\", \"ambiguity_ids\", \"unsupported\"], \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.\",\n  \"candidates\": {\n    \"columns\": [\n      \"id\",\n      \"table\",\n      \"area\",\n      \"item\",\n      \"element\",\n      \"unit\",\n      \"source\"\n    ],\n    \"rows\": [\n      \"[\\\"c0\\\",\\\"QI\\\",\\\"Viet Nam\\\",\\\"Rice\\\",\\\"Gross Production Index Number (2014-2016 = 100)\\\",\\\"\\\",\\\"\\\"]\",\n      \"[\\\"c1\\\",\\\"GT\\\",\\\"Viet Nam\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CH4)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\"\n    ],\n    \"truncated\": false,\n    \"coverage\": [\n      {\n        \"area\": \"Viet Nam\",\n        \"measure\": \"ch4\",\n        \"options\": [\n          \"c1\"\n        ]\n      },\n      {\n        \"area\": \"Viet Nam\",\n        \"measure\": \"index_gross\",\n        \"options\": [\n          \"c0\"\n        ]\n      }\n    ]\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

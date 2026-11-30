@@ -1,0 +1,591 @@
+{
+  "reference_sha256": "253daab9d5a99c96e410bdc05a11fb78c90eeb22ed79a9ef6180f2be15644a85",
+  "catalog_sha256": "d83d0f8ffc579cb6c1d10d68c33a2a0855ac4e3cac31a226b167093620c745c3",
+  "live_inference_requests": 0,
+  "results": [
+    {
+      "case_id": "viet-nam-cross-table",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "fd7a9617a7684d580a0d69073eba4443f561acdcf047c890b5997edf403734c8",
+      "ready": true,
+      "sql_message_bytes": 1672,
+      "recovered": {
+        "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+        "resolution": "select",
+        "years": [
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+            "area": "Viet Nam",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+            "area": "Viet Nam",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "viet-nam-cross-table",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "0abb594c76c68273c7e6fb471c1b173786f711ea633bd75b95c127777ff6c0e7",
+      "ready": true,
+      "sql_message_bytes": 1672,
+      "recovered": {
+        "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+        "resolution": "select",
+        "years": [
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+            "area": "Viet Nam",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+            "area": "Viet Nam",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bangladesh-two-years",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "a92fccdbbf3bf5a370dde60a64992593e58268f90b7bf460ce8bd61265429fc7",
+      "ready": true,
+      "sql_message_bytes": 1478,
+      "recovered": {
+        "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2017,
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+            "area": "Bangladesh",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bangladesh-two-years",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "b4cf85a06bbb34d0ca2cce96571d59092e8b16d1b19d6e5b4d6d58cdda128c99",
+      "ready": true,
+      "sql_message_bytes": 1478,
+      "recovered": {
+        "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2017,
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+            "area": "Bangladesh",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "philippines-index",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "d8e92f61f8a2f38b6f2a4e9599b22407b66cdf71a5007fa8c43e5b3f0f132a83",
+      "ready": true,
+      "sql_message_bytes": 1468,
+      "recovered": {
+        "question": "What was the Philippines rice per capita production index in 2018?",
+        "resolution": "select",
+        "years": [
+          2018
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+            "area": "Philippines",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "philippines-index",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "44a0aae50c549c6feeb9989988b63d2d73713a649a6445961adaeef10e502416",
+      "ready": true,
+      "sql_message_bytes": 1468,
+      "recovered": {
+        "question": "What was the Philippines rice per capita production index in 2018?",
+        "resolution": "select",
+        "years": [
+          2018
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+            "area": "Philippines",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "australia-source",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "bfcdc0b23f6cb3c1f4fc4608cdb17433c12d35ca2386af4646b62543ed9f24d6",
+      "ready": true,
+      "sql_message_bytes": 1424,
+      "recovered": {
+        "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+        "resolution": "select",
+        "years": [
+          2017
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+            "area": "Australia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "australia-source",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "22639421987a2435830f3af1d332f1b5869ce8c35e194282c6155d8cb201c2fe",
+      "ready": true,
+      "sql_message_bytes": 1424,
+      "recovered": {
+        "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+        "resolution": "select",
+        "years": [
+          2017
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+            "area": "Australia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pakistan-unspecified-emissions",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "93ecdaab81252d99fe1b2484542b566dee54eb9ab0e6f69e523d5bf1b5a29285",
+      "ready": true,
+      "sql_message_bytes": 1789,
+      "recovered": {
+        "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+            "area": "Pakistan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pakistan-unspecified-emissions",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "6fa989d8f7a440e412e4408038c6136c6faeeead291916e239d536e50bf21160",
+      "ready": true,
+      "sql_message_bytes": 1789,
+      "recovered": {
+        "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+            "area": "Pakistan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "korea-unspecified-index",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "785058600afb45b2ed5cda56d365a3f2a660d391e9d46a71a53e9298f799a07d",
+      "ready": true,
+      "sql_message_bytes": 1652,
+      "recovered": {
+        "question": "For 2022, what was the Republic of Korea rice production index?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+            "area": "Republic of Korea",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+            "area": "Republic of Korea",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "korea-unspecified-index",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "088234d1832ee9f505a5e37dcfc4ea4cd0af1db8e6f25629e39667a6578c3f4c",
+      "ready": true,
+      "sql_message_bytes": 1652,
+      "recovered": {
+        "question": "For 2022, what was the Republic of Korea rice production index?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+            "area": "Republic of Korea",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+            "area": "Republic of Korea",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cambodia-co2eq-variants",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "d022f95c2ede2bc5c439565483c68942bf443836f081bfcd6d002b378273cb21",
+      "ready": true,
+      "sql_message_bytes": 1627,
+      "recovered": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "years": [
+          2016
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cambodia-co2eq-variants",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "79021a0851a512a7a3869e58bff3215dac723cadad18f3b4626ec600a5af9870",
+      "ready": true,
+      "sql_message_bytes": 1627,
+      "recovered": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "years": [
+          2016
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "myanmar-unsupported-unit",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "9f39b60fa8162e3d28632314eecbfe45b2cc3f2c79fdfd4ec564d814154f3e93",
+      "ready": true,
+      "sql_message_bytes": 1253,
+      "recovered": {
+        "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+        "resolution": "unresolved",
+        "years": [
+          2021
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": []
+      }
+    },
+    {
+      "case_id": "myanmar-unsupported-unit",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "baed5d1b0cc7f3437adb3b782aa649405c5cd217b8ac5824a4aee4f4e9f07230",
+      "ready": true,
+      "sql_message_bytes": 1253,
+      "recovered": {
+        "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+        "resolution": "unresolved",
+        "years": [
+          2021
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": []
+      }
+    },
+    {
+      "case_id": "nepal-partial",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "57b44f3508f9108845c247f2dedc30d08a7c7e9636b8a90b76359826c8609947",
+      "ready": true,
+      "sql_message_bytes": 1496,
+      "recovered": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "years": [
+          2015
+        ],
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "nepal-partial",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "8251056570220d28770bdb492d5e8c8ff345ac70dc374aa198e385782b0fc58f",
+      "ready": true,
+      "sql_message_bytes": 1496,
+      "recovered": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "years": [
+          2015
+        ],
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "egypt-missing-year",
+      "method": "hkb",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "bb4bcea0842d60a6782228e20d0d23d420a94c456e766827fd67047796d25dd1",
+      "ready": true,
+      "sql_message_bytes": 1438,
+      "recovered": {
+        "question": "What was Egypt's rice gross production index in 1801?",
+        "resolution": "select",
+        "years": [
+          1801
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+            "area": "Egypt",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "egypt-missing-year",
+      "method": "flat",
+      "graph_ok": true,
+      "errors": [],
+      "run_sha256": "0066e05bd7c8c297d68b27a4ff260161d172684cb05a85e350479881fb0ff741",
+      "ready": true,
+      "sql_message_bytes": 1438,
+      "recovered": {
+        "question": "What was Egypt's rice gross production index in 1801?",
+        "resolution": "select",
+        "years": [
+          1801
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+            "area": "Egypt",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      }
+    }
+  ]
+}
