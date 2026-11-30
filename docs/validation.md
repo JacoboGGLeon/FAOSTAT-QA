@@ -54,3 +54,6 @@ with deterministic fixture decisions, plus mocked-transport SDK serialization
 checks. Maximum computed input size was 3,296 bytes. These checks are infrastructure
 acceptance only; no new live model results or retrieval accuracy were measured.
 The notebook was read statically as design input and was not executed or copied.
+
+
+Tool-first live campaign 002: 20/20 schema-valid decisions without context overflow; full acceptance flat 1/10, HKB 0/10. All packets truncated; see ADR and evidence/tool-first-live-002. No generated NL2SQL was run.

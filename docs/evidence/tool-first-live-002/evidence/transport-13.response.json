@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"id\":\"chatcmpl-102\",\"object\":\"chat.completion\",\"created\":1796009106,\"model\":\"qwen3:4b-instruct-2507-q4_K_M\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"action\\\": \\\"clarify\\\",\\n  \\\"selected_ids\\\": [],\\n  \\\"ambiguity_ids\\\": [\\n    \\\"c0\\\",\\n    \\\"c1\\\",\\n    \\\"c2\\\"\\n  ],\\n  \\\"years\\\": [],\\n  \\\"unsupported\\\": [\\n    \\\"Gross Production Index Number (2014-2016 = 100)\\\",\\n    \\\"Gross per capita Production Index Number (2014-2016 = 100)\\\",\\n    \\\"Emissions (CH4)\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":849,\"prompt_tokens_details\":{\"cached_tokens\":187},\"completion_tokens\":110,\"total_tokens\":959}}\n"
+}

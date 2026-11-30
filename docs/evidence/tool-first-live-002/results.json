@@ -1,0 +1,405 @@
+[
+  {
+    "case_id": "exact-methane",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": false
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3288
+  },
+  {
+    "case_id": "exact-methane",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": false
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3110
+  },
+  {
+    "case_id": "exact-index",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "QI"
+    ],
+    "selected_series": [
+      "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+    ],
+    "row_ids": [
+      "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef"
+    ],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3284
+  },
+  {
+    "case_id": "exact-index",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": false
+    },
+    "action": "answer",
+    "contexts": [
+      "QI"
+    ],
+    "selected_series": [
+      "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+    ],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3103
+  },
+  {
+    "case_id": "multi-country",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": false,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3296
+  },
+  {
+    "case_id": "multi-country",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": false,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3119
+  },
+  {
+    "case_id": "multi-year",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": false
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3295
+  },
+  {
+    "case_id": "multi-year",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": false
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3117
+  },
+  {
+    "case_id": "multi-context",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": false,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 2,
+    "truncated": true,
+    "input_bytes": 3146
+  },
+  {
+    "case_id": "multi-context",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": false,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3186
+  },
+  {
+    "case_id": "ambiguous-emissions",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3272
+  },
+  {
+    "case_id": "ambiguous-emissions",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3094
+  },
+  {
+    "case_id": "ambiguous-index",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3260
+  },
+  {
+    "case_id": "ambiguous-index",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3079
+  },
+  {
+    "case_id": "missing-year",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": true,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3288
+  },
+  {
+    "case_id": "missing-year",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": true
+    },
+    "action": "unresolved_series",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3110
+  },
+  {
+    "case_id": "unavailable-unit",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": true,
+      "rows_exact": true,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": true,
+    "input_bytes": 3288
+  },
+  {
+    "case_id": "unavailable-unit",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": true,
+      "rows_exact": true,
+      "alternatives_exact": false
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3110
+  },
+  {
+    "case_id": "unavailable-measure",
+    "method": "flat",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": false
+    },
+    "action": "unresolved_series",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 2,
+    "truncated": true,
+    "input_bytes": 3131
+  },
+  {
+    "case_id": "unavailable-measure",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": false,
+    "metrics": {
+      "action_exact": false,
+      "series_exact": false,
+      "rows_exact": false
+    },
+    "action": "unresolved_series",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": true,
+    "input_bytes": 3171
+  }
+]

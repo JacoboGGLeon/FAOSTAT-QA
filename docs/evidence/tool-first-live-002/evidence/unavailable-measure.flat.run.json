@@ -1,0 +1,1755 @@
+{
+  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+  },
+  "data": {
+    "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+    "retrieval": {
+      "handle": "b500fc76ce5d440b9b77faba20b71804",
+      "count": 5,
+      "truncated": false
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area_code",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source_code",
+          "source"
+        ],
+        "rows": [
+          [
+            "c0",
+            "QI",
+            "138",
+            "Mexico",
+            "Rice",
+            "Gross Production Index Number (2014-2016 = 100)",
+            "",
+            "",
+            ""
+          ],
+          [
+            "c1",
+            "QI",
+            "138",
+            "Mexico",
+            "Rice",
+            "Gross per capita Production Index Number (2014-2016 = 100)",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "truncated": true
+      },
+      "mapping": {
+        "c0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "c1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af"
+      },
+      "input_bytes_upper_bound": 3131,
+      "input_budget_bytes": 3300,
+      "candidates_included": 2,
+      "schema_sha256": "178543fe3c5e0fee10903eff57788085869b52b47f7c8e6ac26c2405c223b74c"
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "years": [],
+      "unsupported": [
+        "production volume (t)",
+        "production value (USD)",
+        "CH4 emissions (kt, FAO TIER 1)"
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+      },
+      "data": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "production volume (t)",
+          "production value (USD)",
+          "CH4 emissions (kt, FAO TIER 1)"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 879,
+        "completion_tokens": 66,
+        "prompt_tokens": 813,
+        "input_tokens": 813,
+        "output_tokens": 66,
+        "requests": 1,
+        "client_duration_ms": 3346.11,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area_code",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source_code",
+              "source"
+            ],
+            "rows": [
+              [
+                "c0",
+                "QI",
+                "138",
+                "Mexico",
+                "Rice",
+                "Gross Production Index Number (2014-2016 = 100)",
+                "",
+                "",
+                ""
+              ],
+              [
+                "c1",
+                "QI",
+                "138",
+                "Mexico",
+                "Rice",
+                "Gross per capita Production Index Number (2014-2016 = 100)",
+                "",
+                "",
+                ""
+              ]
+            ],
+            "truncated": true
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-4c77df0f471d4b9794c5acc56c7d623c"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported",
+          "years"
+        ],
+        "context": {
+          "fingerprint": "08f00b3c8c8b555943e4ea0435119c9d5afc4502566706dc3b03cb8c531d9957",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-0f4d87cf59e5418ba877d1100f06307a",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+          },
+          "data": {
+            "output": {
+              "action": "unresolved",
+              "selected_ids": [],
+              "ambiguity_ids": [],
+              "years": [],
+              "unsupported": [
+                "production volume (t)",
+                "production value (USD)",
+                "CH4 emissions (kt, FAO TIER 1)"
+              ]
+            },
+            "result_ref": "run-c9e7f9e73239405ead88809e959e7343"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 879,
+            "completion_tokens": 66,
+            "prompt_tokens": 813,
+            "input_tokens": 813,
+            "output_tokens": 66,
+            "requests": 1,
+            "client_duration_ms": 3346.11,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-4c77df0f471d4b9794c5acc56c7d623c",
+          "parent_execution_id": "run-0f4d87cf59e5418ba877d1100f06307a",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+              },
+              "data": {
+                "action": "unresolved",
+                "selected_ids": [],
+                "ambiguity_ids": [],
+                "years": [],
+                "unsupported": [
+                  "production volume (t)",
+                  "production value (USD)",
+                  "CH4 emissions (kt, FAO TIER 1)"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 879,
+                "completion_tokens": 66,
+                "prompt_tokens": 813,
+                "input_tokens": 813,
+                "output_tokens": 66,
+                "requests": 1,
+                "client_duration_ms": 3346.11,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-c9e7f9e73239405ead88809e959e7343",
+              "parent_execution_id": "run-4c77df0f471d4b9794c5acc56c7d623c",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "years": [],
+                    "unsupported": [
+                      "production volume (t)",
+                      "production value (USD)",
+                      "CH4 emissions (kt, FAO TIER 1)"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 879,
+                    "completion_tokens": 66,
+                    "prompt_tokens": 813,
+                    "input_tokens": 813,
+                    "output_tokens": 66,
+                    "requests": 1,
+                    "client_duration_ms": 3346.11,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 3646.985
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 3646.985
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area_code",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source_code",
+                          "source"
+                        ],
+                        "rows": [
+                          [
+                            "c0",
+                            "QI",
+                            "138",
+                            "Mexico",
+                            "Rice",
+                            "Gross Production Index Number (2014-2016 = 100)",
+                            "",
+                            "",
+                            ""
+                          ],
+                          [
+                            "c1",
+                            "QI",
+                            "138",
+                            "Mexico",
+                            "Rice",
+                            "Gross per capita Production Index Number (2014-2016 = 100)",
+                            "",
+                            "",
+                            ""
+                          ]
+                        ],
+                        "truncated": true
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-eb0ed50010bb4b68933ee60e053ffc99",
+                  "parent_execution_id": "run-c9e7f9e73239405ead88809e959e7343",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -6.171223338438369
+        },
+        {
+          "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -5.8156210278484375
+        },
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.525259487249677
+        },
+        {
+          "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.1318426403935
+        },
+        {
+          "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.073708807195712
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"kt\" OR \"mexico\" OR \"production\" OR \"s\" OR \"snapshot\" OR \"t\" OR \"this\" OR \"tier\" OR \"usd\" OR \"value\" OR \"volume\"",
+        "area_codes": [
+          "138"
+        ],
+        "contexts": null,
+        "candidate_limit": 8
+      }
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 879,
+    "completion_tokens": 66,
+    "prompt_tokens": 813,
+    "input_tokens": 813,
+    "output_tokens": 66,
+    "client_duration_ms": 3346.11
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-18510da795e5421bb96b8318acd31a8f",
+      "run-2816dbcd7a924976a25ee906e5fa29f1",
+      "run-4f826cecbb28407db9e4c9249163fca2"
+    ],
+    "writes": [
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 11784,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-483dccec369c4e63bc052a087b900771",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "b500fc76ce5d440b9b77faba20b71804",
+          "count": 5,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "b500fc76ce5d440b9b77faba20b71804",
+          "count": 5,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-18510da795e5421bb96b8318acd31a8f",
+      "parent_execution_id": "run-483dccec369c4e63bc052a087b900771",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "b500fc76ce5d440b9b77faba20b71804",
+              "count": 5,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "b500fc76ce5d440b9b77faba20b71804",
+              "count": 5,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-43037a13b5e64989b7bd87f5c8d36ce6",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "b500fc76ce5d440b9b77faba20b71804",
+                    "count": 5,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+            },
+            "tool_input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-2eeca5adfb474dc3b6abd49f7fa958cc",
+          "parent_execution_id": "run-18510da795e5421bb96b8318acd31a8f",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "4d04b599ee7d430fb7a0202796183eef",
+          "count": 5
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "4d04b599ee7d430fb7a0202796183eef",
+          "count": 5
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-2816dbcd7a924976a25ee906e5fa29f1",
+      "parent_execution_id": "run-483dccec369c4e63bc052a087b900771",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "4d04b599ee7d430fb7a0202796183eef",
+              "count": 5
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "4d04b599ee7d430fb7a0202796183eef",
+              "count": 5
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-659678bef8034c7bb3a9069ca0a59bcb",
+              "name": "compact_candidates",
+              "input": {
+                "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                "retrieval": {
+                  "handle": "b500fc76ce5d440b9b77faba20b71804",
+                  "count": 5,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "4d04b599ee7d430fb7a0202796183eef",
+                    "count": 5
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "retrieval": {
+                "handle": "b500fc76ce5d440b9b77faba20b71804",
+                "count": 5,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "retrieval": {
+                "handle": "b500fc76ce5d440b9b77faba20b71804",
+                "count": 5,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-bf1b90e980b3437d81a193b87e4c6053",
+          "parent_execution_id": "run-2816dbcd7a924976a25ee906e5fa29f1",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+      },
+      "data": {
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area_code",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source_code",
+              "source"
+            ],
+            "rows": [
+              [
+                "c0",
+                "QI",
+                "138",
+                "Mexico",
+                "Rice",
+                "Gross Production Index Number (2014-2016 = 100)",
+                "",
+                "",
+                ""
+              ],
+              [
+                "c1",
+                "QI",
+                "138",
+                "Mexico",
+                "Rice",
+                "Gross per capita Production Index Number (2014-2016 = 100)",
+                "",
+                "",
+                ""
+              ]
+            ],
+            "truncated": true
+          },
+          "mapping": {
+            "c0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "c1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af"
+          },
+          "input_bytes_upper_bound": 3131,
+          "input_budget_bytes": 3300,
+          "candidates_included": 2,
+          "schema_sha256": "178543fe3c5e0fee10903eff57788085869b52b47f7c8e6ac26c2405c223b74c"
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -6.171223338438369
+            },
+            {
+              "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -5.8156210278484375
+            },
+            {
+              "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.525259487249677
+            },
+            {
+              "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.1318426403935
+            },
+            {
+              "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "724413",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.073708807195712
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"kt\" OR \"mexico\" OR \"production\" OR \"s\" OR \"snapshot\" OR \"t\" OR \"this\" OR \"tier\" OR \"usd\" OR \"value\" OR \"volume\"",
+            "area_codes": [
+              "138"
+            ],
+            "contexts": null,
+            "candidate_limit": 8
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "years": [],
+          "unsupported": [
+            "production volume (t)",
+            "production value (USD)",
+            "CH4 emissions (kt, FAO TIER 1)"
+          ]
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "years": [],
+            "unsupported": [
+              "production volume (t)",
+              "production value (USD)",
+              "CH4 emissions (kt, FAO TIER 1)"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 879,
+            "completion_tokens": 66,
+            "prompt_tokens": 813,
+            "input_tokens": 813,
+            "output_tokens": 66,
+            "requests": 1,
+            "client_duration_ms": 3346.11,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area_code",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source_code",
+                  "source"
+                ],
+                "rows": [
+                  [
+                    "c0",
+                    "QI",
+                    "138",
+                    "Mexico",
+                    "Rice",
+                    "Gross Production Index Number (2014-2016 = 100)",
+                    "",
+                    "",
+                    ""
+                  ],
+                  [
+                    "c1",
+                    "QI",
+                    "138",
+                    "Mexico",
+                    "Rice",
+                    "Gross per capita Production Index Number (2014-2016 = 100)",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                "truncated": true
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-4c77df0f471d4b9794c5acc56c7d623c"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported",
+              "years"
+            ],
+            "context": {
+              "fingerprint": "08f00b3c8c8b555943e4ea0435119c9d5afc4502566706dc3b03cb8c531d9957",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-0f4d87cf59e5418ba877d1100f06307a",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "years": [],
+                  "unsupported": [
+                    "production volume (t)",
+                    "production value (USD)",
+                    "CH4 emissions (kt, FAO TIER 1)"
+                  ]
+                },
+                "result_ref": "run-c9e7f9e73239405ead88809e959e7343"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 879,
+                "completion_tokens": 66,
+                "prompt_tokens": 813,
+                "input_tokens": 813,
+                "output_tokens": 66,
+                "requests": 1,
+                "client_duration_ms": 3346.11,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-4c77df0f471d4b9794c5acc56c7d623c",
+              "parent_execution_id": "run-0f4d87cf59e5418ba877d1100f06307a",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "years": [],
+                    "unsupported": [
+                      "production volume (t)",
+                      "production value (USD)",
+                      "CH4 emissions (kt, FAO TIER 1)"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 879,
+                    "completion_tokens": 66,
+                    "prompt_tokens": 813,
+                    "input_tokens": 813,
+                    "output_tokens": 66,
+                    "requests": 1,
+                    "client_duration_ms": 3346.11,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-c9e7f9e73239405ead88809e959e7343",
+                  "parent_execution_id": "run-4c77df0f471d4b9794c5acc56c7d623c",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "years": [],
+                        "unsupported": [
+                          "production volume (t)",
+                          "production value (USD)",
+                          "CH4 emissions (kt, FAO TIER 1)"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 879,
+                        "completion_tokens": 66,
+                        "prompt_tokens": 813,
+                        "input_tokens": 813,
+                        "output_tokens": 66,
+                        "requests": 1,
+                        "client_duration_ms": 3346.11,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 3646.985
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 3646.985
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area_code",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source_code",
+                              "source"
+                            ],
+                            "rows": [
+                              [
+                                "c0",
+                                "QI",
+                                "138",
+                                "Mexico",
+                                "Rice",
+                                "Gross Production Index Number (2014-2016 = 100)",
+                                "",
+                                "",
+                                ""
+                              ],
+                              [
+                                "c1",
+                                "QI",
+                                "138",
+                                "Mexico",
+                                "Rice",
+                                "Gross per capita Production Index Number (2014-2016 = 100)",
+                                "",
+                                "",
+                                ""
+                              ]
+                            ],
+                            "truncated": true
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-eb0ed50010bb4b68933ee60e053ffc99",
+                      "parent_execution_id": "run-c9e7f9e73239405ead88809e959e7343",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 879,
+        "completion_tokens": 66,
+        "prompt_tokens": 813,
+        "input_tokens": 813,
+        "output_tokens": 66,
+        "requests": 1,
+        "client_duration_ms": 3346.11,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-4f826cecbb28407db9e4c9249163fca2",
+      "parent_execution_id": "run-483dccec369c4e63bc052a087b900771",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "years": [],
+            "unsupported": [
+              "production volume (t)",
+              "production value (USD)",
+              "CH4 emissions (kt, FAO TIER 1)"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 879,
+            "completion_tokens": 66,
+            "prompt_tokens": 813,
+            "input_tokens": 813,
+            "output_tokens": 66,
+            "requests": 1,
+            "client_duration_ms": 3346.11,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area_code",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source_code",
+                  "source"
+                ],
+                "rows": [
+                  [
+                    "c0",
+                    "QI",
+                    "138",
+                    "Mexico",
+                    "Rice",
+                    "Gross Production Index Number (2014-2016 = 100)",
+                    "",
+                    "",
+                    ""
+                  ],
+                  [
+                    "c1",
+                    "QI",
+                    "138",
+                    "Mexico",
+                    "Rice",
+                    "Gross per capita Production Index Number (2014-2016 = 100)",
+                    "",
+                    "",
+                    ""
+                  ]
+                ],
+                "truncated": true
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-4c77df0f471d4b9794c5acc56c7d623c"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported",
+              "years"
+            ],
+            "context": {
+              "fingerprint": "08f00b3c8c8b555943e4ea0435119c9d5afc4502566706dc3b03cb8c531d9957",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-0f4d87cf59e5418ba877d1100f06307a",
+          "parent_execution_id": "run-4f826cecbb28407db9e4c9249163fca2",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "years": [],
+                  "unsupported": [
+                    "production volume (t)",
+                    "production value (USD)",
+                    "CH4 emissions (kt, FAO TIER 1)"
+                  ]
+                },
+                "result_ref": "run-c9e7f9e73239405ead88809e959e7343"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 879,
+                "completion_tokens": 66,
+                "prompt_tokens": 813,
+                "input_tokens": 813,
+                "output_tokens": 66,
+                "requests": 1,
+                "client_duration_ms": 3346.11,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-4c77df0f471d4b9794c5acc56c7d623c",
+              "parent_execution_id": "run-0f4d87cf59e5418ba877d1100f06307a",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "years": [],
+                    "unsupported": [
+                      "production volume (t)",
+                      "production value (USD)",
+                      "CH4 emissions (kt, FAO TIER 1)"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 879,
+                    "completion_tokens": 66,
+                    "prompt_tokens": 813,
+                    "input_tokens": 813,
+                    "output_tokens": 66,
+                    "requests": 1,
+                    "client_duration_ms": 3346.11,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-c9e7f9e73239405ead88809e959e7343",
+                  "parent_execution_id": "run-4c77df0f471d4b9794c5acc56c7d623c",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"years\": [],\n  \"unsupported\": [\n    \"production volume (t)\",\n    \"production value (USD)\",\n    \"CH4 emissions (kt, FAO TIER 1)\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "years": [],
+                        "unsupported": [
+                          "production volume (t)",
+                          "production value (USD)",
+                          "CH4 emissions (kt, FAO TIER 1)"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 879,
+                        "completion_tokens": 66,
+                        "prompt_tokens": 813,
+                        "input_tokens": 813,
+                        "output_tokens": 66,
+                        "requests": 1,
+                        "client_duration_ms": 3346.11,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 3646.985
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 3646.985
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area_code",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source_code",
+                              "source"
+                            ],
+                            "rows": [
+                              [
+                                "c0",
+                                "QI",
+                                "138",
+                                "Mexico",
+                                "Rice",
+                                "Gross Production Index Number (2014-2016 = 100)",
+                                "",
+                                "",
+                                ""
+                              ],
+                              [
+                                "c1",
+                                "QI",
+                                "138",
+                                "Mexico",
+                                "Rice",
+                                "Gross per capita Production Index Number (2014-2016 = 100)",
+                                "",
+                                "",
+                                ""
+                              ]
+                            ],
+                            "truncated": true
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-eb0ed50010bb4b68933ee60e053ffc99",
+                      "parent_execution_id": "run-c9e7f9e73239405ead88809e959e7343",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}
