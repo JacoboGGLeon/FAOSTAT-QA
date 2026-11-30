@@ -15,8 +15,24 @@ from .catalog_context import validate_decision
 from .coverage import validate_coverage
 from .golden_campaign import SQLDraft, execute_model_sql
 from .ollama import LANGUAGE_MODEL
+from .sql_binding import (
+    SQLTemplate,
+    bind_sql_parameters,
+    symbolic_input,
+    template_schema,
+)
 
-INSTRUCTIONS = """Generate SQLite SQL from recovered context. Return JSON only. Authorized table: observations(row_id TEXT,series_id TEXT,year INTEGER). Return only row_id. Bind all supplied series IDs and observation years with ? parameters; use no other filters or tables. resolution=select means action=query and query every supplied series/year, even if a year may be absent. resolution=clarify means action=clarify, empty sql/parameters; never choose among alternatives. resolution=unresolved means action=unresolved and empty sql/parameters. resolution=incomplete means action=incomplete and query all available selected series/years while retaining the unresolved measures. Output sql and parameters in every case. Never infer observation availability or fabricate row IDs. No values or reference SQL are supplied."""
+INSTRUCTIONS = """Generate SQLite SQL using symbolic parameter references. Return JSON only. Table: observations(row_id TEXT,series_id TEXT,year INTEGER). Select only row_id. Bind filters with ?; parameter_refs gives their order. Every series_ref and year_ref must appear exactly once. Use IN lists for multiple series or years and combine the two filters with AND. Native IDs are bound by a Tool; never invent or copy IDs into SQL. select requires query for every supplied series/year, including absent years; incomplete queries all available series. clarify/unresolved require empty SQL and refs. No row values or reference SQL are provided."""
+
+
+def declare_generator(payload, runtime):
+    return toolkit.Agent(
+        "NL2SQL_recovered_context",
+        runtime=runtime,
+        framework=toolkit.framework("native"),
+        instructions=INSTRUCTIONS,
+        contract={"output_schema": template_schema(payload)},
+    )
 
 
 def filehash(path):
@@ -60,7 +76,7 @@ def message_size(payload):
     system = (
         INSTRUCTIONS
         + "\nReturn a JSON object satisfying this JSON Schema: "
-        + json.dumps(SQLDraft.model_json_schema())
+        + json.dumps(template_schema(payload))
     )
     return len(
         json.dumps(
@@ -108,6 +124,22 @@ def execute_scoped(database, draft, payload):
             ).fetchone()
             if row is None or row[0] not in keys or row[1] not in years:
                 raise ValueError("SQL returned a row outside recovered context")
+        # Check observed coverage independently of the model SQL and golden cases.
+        authorized = [
+            r[0]
+            for r in db.execute(
+                "SELECT row_id FROM observations WHERE series_id IN ("
+                + ",".join("?" for _ in keys)
+                + ") AND year IN ("
+                + ",".join("?" for _ in years)
+                + ")",
+                (*sorted(keys), *sorted(years)),
+            )
+        ]
+        if Counter(rows) != Counter(authorized):
+            raise ValueError(
+                "SQL omits or duplicates observations within recovered scope"
+            )
     return rows
 
 
@@ -130,6 +162,8 @@ def prepare_inputs(reference, database, context_root):
             payload = recovered_input(json.loads(path.read_text()))
             if payload["question"] != case["question"]:
                 raise ValueError("Question differs from archived recovery")
+            recovered_context = payload
+            payload, bindings = symbolic_input(recovered_context)
             if message_size(payload) > 3300:
                 raise ValueError("SQL input exceeds frozen budget")
             inputs.append(
@@ -137,6 +171,8 @@ def prepare_inputs(reference, database, context_root):
                     case_id=case["case_id"],
                     method=method,
                     payload=payload,
+                    recovered_context=recovered_context,
+                    bindings=bindings,
                     context_sha256=filehash(path),
                     input_sha256=input_hash(payload),
                 )
@@ -172,15 +208,9 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         max_tokens=512,
         max_concurrency=1,
     )
-    generator = toolkit.Agent(
-        "NL2SQL_recovered_context",
-        runtime=runtime,
-        framework=toolkit.framework("native"),
-        instructions=INSTRUCTIONS,
-        contract={"output_schema": SQLDraft.model_json_schema()},
-    )
+
     frozen = dict(
-        composition="recovered-context-sql-v1",
+        composition="recovered-context-sql-v2-symbolic-bindings",
         sdk=toolkit.__version__,
         model=LANGUAGE_MODEL,
         digest=digest,
@@ -188,7 +218,10 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         request_cap=20,
         input_budget_bytes=3300,
         instructions=INSTRUCTIONS,
-        schema=SQLDraft.model_json_schema(),
+        schema_template=SQLTemplate.model_json_schema(),
+        binding_implementation_sha256=filehash(
+            Path(__file__).with_name("sql_binding.py")
+        ),
         reference_sha256=filehash(reference),
         source_sha256=filehash(database),
         parent_context_frozen_sha256=filehash(Path(context_root) / "frozen.json"),
@@ -203,7 +236,7 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         for entry in inputs:
             name = f"{entry['case_id']}.{entry['method']}"
             payload = entry["payload"]
-            result = generator.run(payload, timeout_s=150)
+            result = declare_generator(payload, runtime).run(payload, timeout_s=150)
             (root / "evidence" / f"{name}.run.json").write_text(
                 json.dumps(result.evidence(), indent=2), encoding="utf-8"
             )
@@ -217,9 +250,23 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
             try:
                 if not result.ok:
                     raise ValueError("SQL actor failed; raw evidence retained")
-                draft = SQLDraft.model_validate(result.data)
+                template = SQLTemplate.model_validate(result.data)
+                report["template"] = template.model_dump()
+                binding = bind_sql_parameters.run(
+                    {
+                        "template": template.model_dump(),
+                        "actor_input": payload,
+                        "bindings": entry["bindings"],
+                    }
+                )
+                (root / "evidence" / f"{name}.binding.run.json").write_text(
+                    json.dumps(binding.evidence(), indent=2), encoding="utf-8"
+                )
+                if not binding.ok:
+                    raise ValueError("SQL binding Tool rejected the template")
+                draft = SQLDraft.model_validate(binding.data["bound_draft"])
                 report["draft"] = draft.model_dump()
-                observed = execute_scoped(database, draft, payload)
+                observed = execute_scoped(database, draft, entry["recovered_context"])
                 case = cases[entry["case_id"]]
                 expected_action = {
                     "answer": "query",

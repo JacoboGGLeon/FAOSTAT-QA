@@ -193,3 +193,6 @@ faostat-qa recovered-sql-campaign benchmarks/rice-v1/golden.json runs/ground-tru
 ```
 
 This command performs up to twenty independent local-model requests and must be explicitly authorized. It verifies archived context hashes and supplies only recovered metadata, resolution and years. SQL execution is read-only and scoped; golden rows/SQL never enter the generator. Identical projected contexts test generator repeatability rather than retriever differences.
+
+
+The recovered SQL command now uses the V2 symbolic-binding profile: the actor generates SQL plus ordered parameter_refs, and an Agentic Systems Tool binds full native identities/years outside the model output. Missing/duplicate references and incomplete observed coverage fail validation; no generated SQL is repaired. This is a changed generation contract with offline acceptance only. Historical V1 evidence remains preserved; see ADR and sql-binding-offline-001.

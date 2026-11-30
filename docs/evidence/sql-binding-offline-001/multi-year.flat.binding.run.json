@@ -1,0 +1,175 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2019,
+        2020
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2019,
+        2020
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-5beb6c32836f43f8a381424e0f1a7c29",
+      "name": "bind_sql_parameters",
+      "input": {
+        "template": {
+          "action": "query",
+          "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+          "parameter_refs": [
+            "s0",
+            "y0",
+            "y1"
+          ]
+        },
+        "actor_input": {
+          "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+          "resolution": "select",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Mexico",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2019,
+            "y1": 2020
+          }
+        },
+        "bindings": {
+          "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "query",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+            "parameters": [
+              "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              2019,
+              2020
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "template": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+        "parameter_refs": [
+          "s0",
+          "y0",
+          "y1"
+        ]
+      },
+      "actor_input": {
+        "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2019,
+        "y1": 2020
+      }
+    },
+    "tool_input": {
+      "template": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+        "parameter_refs": [
+          "s0",
+          "y0",
+          "y1"
+        ]
+      },
+      "actor_input": {
+        "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2019,
+        "y1": 2020
+      }
+    },
+    "name": "bind_sql_parameters",
+    "kind": "tool"
+  },
+  "execution_id": "run-122f2d1232a542a181452598284730d2",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

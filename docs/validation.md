@@ -84,3 +84,6 @@ V5 live campaign: twenty attempts without retries; flat 10/10 and HKB 10/10, all
 
 
 Recovered-context NL2SQL live campaign: twenty common-generator calls over archived V5 contexts, no new retrieval. Flat 7/10 and HKB 7/10; all twenty SQLDraft outputs valid, six scope rejections before execution, eight successful reads and six correct abstentions. All ten projected input pairs and draft pairs were identical. Maximum actual messages 2,337 bytes. Evidence: recovered-sql-live-001. Implementation passed 73 offline installed-wheel tests before inference.
+
+
+Recovered SQL V2 symbolic binding: 81 offline tests passed; twenty real-context deterministic SQL fixtures matched reference rows and recorded actual binding Tool evidence. Maximum calculated messages 1,995 bytes. No new inference. Evidence: sql-binding-offline-001; V1 original scores unchanged.

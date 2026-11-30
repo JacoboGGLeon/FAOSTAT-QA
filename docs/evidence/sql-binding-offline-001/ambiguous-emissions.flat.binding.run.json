@@ -1,0 +1,193 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-8706f53a8cda403ebb55e754a34e9205",
+      "name": "bind_sql_parameters",
+      "input": {
+        "template": {
+          "action": "clarify",
+          "sql": "",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Mexico",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Mexico",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            },
+            {
+              "series_ref": "s2",
+              "area": "Mexico",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "s2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "clarify",
+            "sql": "",
+            "parameters": []
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "template": {
+        "action": "clarify",
+        "sql": "",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s2",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "s2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "template": {
+        "action": "clarify",
+        "sql": "",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s2",
+            "area": "Mexico",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "s2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "y0": 2020
+      }
+    },
+    "name": "bind_sql_parameters",
+    "kind": "tool"
+  },
+  "execution_id": "run-4ed2e2cdb2ec4b20a9f36a7b555407eb",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

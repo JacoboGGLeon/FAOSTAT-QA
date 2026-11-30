@@ -33,7 +33,14 @@ def test_recovered_projection_has_no_oracle_or_run_state():
         "unsupported",
         "series_cards",
     }
-    assert message_size(payload) <= 3300
+    from faostat_qa.sql_binding import symbolic_input
+
+    actor_input, bindings = symbolic_input(payload)
+    assert all(
+        c["series_id"] not in json.dumps(actor_input) for c in payload["series_cards"]
+    )
+    assert message_size(actor_input) <= 3300
+    assert set(bindings) == {"s0", "s1", "y0"}
     flat["data"]["model_ok"] = False
     with pytest.raises(ValueError):
         recovered_input(flat)
@@ -140,3 +147,117 @@ def test_recovered_sql_cli_forwards_without_inference(monkeypatch, capsys):
     main()
     assert calls == [(Path("gold"), Path("source"), Path("contexts"), Path("new-dir"))]
     assert "20" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "refs", [["s0"], ["s0", "y0", "y0"], ["changed-id", "y0"], ["s0", "y9"]]
+)
+def test_symbolic_binding_rejects_missing_duplicate_and_unknown_refs(refs):
+    from faostat_qa.sql_binding import bind_template, symbolic_input
+
+    actor, bindings = symbolic_input(payload())
+    with pytest.raises(ValueError):
+        bind_template(
+            dict(
+                action="query",
+                sql="SELECT row_id FROM observations WHERE series_id=? AND year=?",
+                parameter_refs=refs,
+            ),
+            actor,
+            bindings,
+        )
+
+
+def test_symbolic_binding_tool_preserves_native_ids_and_full_year_coverage(sql_source):
+    from faostat_qa.sql_binding import bind_sql_parameters, symbolic_input
+
+    actor, bindings = symbolic_input(payload(years=[2019, 2020]))
+    template = dict(
+        action="query",
+        sql="SELECT row_id FROM observations WHERE year IN (?,?) AND series_id=?",
+        parameter_refs=["y0", "y1", "s0"],
+    )
+    result = bind_sql_parameters.run(
+        dict(template=template, actor_input=actor, bindings=bindings)
+    )
+    assert result.ok and result.check_invariants().ok
+    assert any(
+        e.name == "bind_sql_parameters" and e.ok
+        for r in result.walk()
+        for e in r.tool_events
+    )
+    draft = SQLDraft.model_validate(result.data["bound_draft"])
+    assert draft.parameters == [2019, 2020, "s1"]
+    assert execute_scoped(sql_source, draft, payload(years=[2019, 2020])) == ["r1"]
+
+
+def test_scope_check_rejects_omitted_measure_even_if_all_parameters_present(sql_source):
+    recovered = payload()
+    recovered["series_cards"].append(dict(series_id="s2"))
+    draft = SQLDraft(
+        action="query",
+        sql="SELECT row_id FROM observations WHERE series_id=? AND ? IS NOT NULL AND year=?",
+        parameters=["s1", "s2", 2020],
+    )
+    with pytest.raises(ValueError, match="omits or duplicates"):
+        execute_scoped(sql_source, draft, recovered)
+
+
+@pytest.mark.parametrize("compliant", [True, False])
+def test_actual_sql_actor_wire_hides_native_ids_and_checks_reference_coverage(
+    monkeypatch, compliant
+):
+    import agentic_systems as toolkit
+    import httpx
+
+    from faostat_qa.ollama import LANGUAGE_MODEL
+    from faostat_qa.recovered_sql_campaign import declare_generator
+    from faostat_qa.sql_binding import symbolic_input
+
+    recovered = payload(years=[2019, 2020])
+    recovered["series_cards"][0]["series_id"] = "NATIVE_ID_NEVER_IN_PROMPT"
+    actor, _ = symbolic_input(recovered)
+    requests = []
+
+    def respond(transport, request):
+        body = json.loads(request.content)
+        requests.append(body)
+        assert "NATIVE_ID_NEVER_IN_PROMPT" not in json.dumps(body)
+        assert len(json.dumps(body["messages"]).encode()) <= 3300
+        assert "parameter_refs" in body["messages"][0]["content"]
+        content = dict(
+            action="query",
+            sql="SELECT row_id FROM observations WHERE series_id=? AND year IN (?,?)",
+            parameter_refs=["s0", "y0", "y1"] if compliant else ["s0", "y0"],
+        )
+        return httpx.Response(
+            200,
+            json=dict(
+                id="offline",
+                object="chat.completion",
+                created=0,
+                model=body["model"],
+                choices=[
+                    dict(
+                        index=0,
+                        message=dict(role="assistant", content=json.dumps(content)),
+                        finish_reason="stop",
+                    )
+                ],
+                usage=dict(prompt_tokens=1, completion_tokens=1, total_tokens=2),
+            ),
+        )
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", respond)
+    runtime = toolkit.runtime(
+        provider="ollama-runtime",
+        model=LANGUAGE_MODEL,
+        endpoint="http://127.0.0.1:11434/v1",
+        max_retries=0,
+        max_turns=1,
+        max_tokens=512,
+    )
+    result = declare_generator(actor, runtime).run(actor, timeout_s=20)
+    assert result.ok is compliant and len(requests) == 1
+    if not compliant:
+        assert "output_schema_mismatch" in json.dumps(result.evidence())
