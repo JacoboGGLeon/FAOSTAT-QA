@@ -259,3 +259,50 @@ def test_adapter_transport_cap_counts_actual_attempts(tmp_path, monkeypatch):
             )
     assert len(calls) == 1
     assert (tmp_path / "evidence/transport-1.request.json").exists()
+
+
+def test_recorded_adapter_campaigns_keep_failure_and_success_distinct():
+    import json
+    from pathlib import Path
+
+    from faostat_qa.experiments import StructuredQuery
+
+    root = Path(__file__).resolve().parents[1] / "docs/evidence"
+    previous = json.loads((root / "ollama-adapter-001/summary.json").read_text())
+    corrected = json.loads((root / "ollama-adapter-002/summary.json").read_text())
+    assert previous["required-tool"]["result_ok"] is False
+    assert corrected["required-tool"]["result_ok"] is True
+    assert corrected["transport_attempts"] == 3
+    result = json.loads(
+        (root / "ollama-adapter-002/evidence/required-tool.run.json").read_text()
+    )
+    events = []
+
+    def visit(value):
+        if isinstance(value, dict):
+            events.extend(value.get("tool_events", []))
+            for key, child in value.items():
+                if key != "tool_events":
+                    visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(result)
+    expected = {
+        "item": "Rice Cultivation",
+        "element": "Emissions (CH4)",
+        "unit": "kt",
+        "year": 2005,
+    }
+    assert any(
+        e["name"] == "record_query"
+        and e["ok"]
+        and e["input"] == expected
+        and e["output"] == expected
+        for e in events
+    )
+    structured = json.loads(
+        (root / "ollama-adapter-002/evidence/structured.run.json").read_text()
+    )
+    assert StructuredQuery.model_validate(structured["data"]).model_dump() == expected

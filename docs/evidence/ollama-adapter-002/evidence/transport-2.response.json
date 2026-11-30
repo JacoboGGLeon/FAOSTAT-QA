@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"id\":\"chatcmpl-766\",\"object\":\"chat.completion\",\"created\":1796005602,\"model\":\"qwen3:4b-instruct-2507-q4_K_M\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"NCZ8igI2pFLophZqtMCALQJJqG2pRZ2H\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"record_query\",\"arguments\":\"{\\\"item\\\":\\\"Rice Cultivation\\\",\\\"element\\\":\\\"Emissions (CH4)\\\",\\\"unit\\\":\\\"kt\\\",\\\"year\\\":2005}\"}}]},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":272,\"prompt_tokens_details\":{\"cached_tokens\":3},\"completion_tokens\":48,\"total_tokens\":320}}\n"
+}

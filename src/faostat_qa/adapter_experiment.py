@@ -96,6 +96,14 @@ def adapter_smoke(destination, request_cap=3):
         "endpoint": "http://127.0.0.1:11434/v1",
         "request_cap": request_cap,
         "schema": StructuredQuery.model_json_schema(),
+        "stages": {"structured": {"max_turns": 1}, "required-tool": {"max_turns": 2}},
+        "runtime_limits": {
+            "max_retries": 0,
+            "max_tool_calls": 1,
+            "max_tokens": 512,
+            "max_concurrency": 1,
+            "timeout_s": 150,
+        },
     }
     (root / "frozen.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
 
@@ -181,9 +189,13 @@ def adapter_smoke(destination, request_cap=3):
                     passed = False
             else:
                 passed = result.ok and any(
-                    e.name == "record_query" and e.ok and e.input == expected
+                    e.name == "record_query"
+                    and e.ok
+                    and e.input == expected
+                    and e.output == expected
                     for e in events
                 )
+            passed = passed and result.check_invariants().ok
             summary[name] = {
                 "passed": passed,
                 "result_ok": result.ok,
@@ -199,7 +211,7 @@ def adapter_smoke(destination, request_cap=3):
         ).fetchone()[0]
     (root / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     hashes = {
-        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
         for p in root.rglob("*.json")
     }
     (root / "checksums.json").write_text(json.dumps(hashes, indent=2), encoding="utf-8")

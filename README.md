@@ -110,8 +110,8 @@ in ADR-0001 and the recorded local evidence under docs/evidence/local-smoke-001.
 `faostat-qa adapter-smoke PATH` exercises the actual `ollama-runtime`/`native`
 route. The first recorded campaign passed structured output and executed the
 required Tool, but finalization failed because its one-turn configuration was
-insufficient. A corrected three-request/two-turn profile is prepared, not yet
-run. See ADR-0001 and docs/evidence/ollama-adapter-001 for the original failure.
+insufficient. The corrected three-request/two-turn profile subsequently passed both stages;
+see configs/ollama.adapter.verified.json and docs/evidence/ollama-adapter-002. See ADR-0001 and docs/evidence/ollama-adapter-001 for the original failure.
 Do not rerun a live campaign without a separately approved persistent budget.
 
 The local open-weight profile uses SQLite plus sqlite-vec 0.1.9.

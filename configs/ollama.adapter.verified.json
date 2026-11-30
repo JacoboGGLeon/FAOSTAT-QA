@@ -1,0 +1,61 @@
+{
+  "sdk": "2.1.9",
+  "provider": "ollama-runtime",
+  "framework": "native",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "request_cap": 3,
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "item": {
+        "title": "Item",
+        "type": "string"
+      },
+      "element": {
+        "title": "Element",
+        "type": "string"
+      },
+      "unit": {
+        "title": "Unit",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "item",
+      "element",
+      "unit",
+      "year"
+    ],
+    "title": "StructuredQuery",
+    "type": "object"
+  },
+  "status": "initial_verified_profile",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "max_retries": 0,
+  "max_tool_calls": 1,
+  "max_concurrency": 1,
+  "timeout_s": 150,
+  "stages": {
+    "structured": {
+      "max_turns": 1,
+      "requests": 1
+    },
+    "required-tool": {
+      "max_turns": 2,
+      "requests": 2,
+      "tool_choice": "required",
+      "completion": "when_required_tools_satisfied",
+      "failure_policy": "no_unresolved"
+    }
+  },
+  "evidence": "docs/evidence/ollama-adapter-002",
+  "prior_evidence_hashes_verified": true,
+  "scope": "One live synthetic extraction case per stage; no accuracy, repeatability, or global-optimum claim; no FAOSTAT observations queried."
+}
