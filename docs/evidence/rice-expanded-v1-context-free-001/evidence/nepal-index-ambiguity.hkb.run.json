@@ -1,0 +1,1946 @@
+{
+  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "For 2020, show Nepal's rice production index.",
+    "context_selection": {
+      "contexts": [
+        "QI"
+      ],
+      "context_truncated": false,
+      "examined_contexts": 7,
+      "scores": {
+        "AUX-DEFLATORS": 0,
+        "AUX-LAND": 0,
+        "AUX-POPULATION": 0,
+        "AUX-TEMPERATURE": 0,
+        "GT": 0,
+        "QCL": 0,
+        "QI": 1
+      }
+    },
+    "retrieval": {
+      "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1"
+              ]
+            },
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Nepal",
+            "measure": "index",
+            "options": [
+              "c0",
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+        "c1": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5"
+      },
+      "input_bytes_upper_bound": 2725,
+      "input_budget_bytes": null,
+      "candidates_included": 2,
+      "schema_sha256": "86843defcb3c504e50d6159f9cafaad62c32db0fbc1cbf4f08728b91c3680261",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 869,
+        "completion_tokens": 42,
+        "prompt_tokens": 827,
+        "input_tokens": 827,
+        "output_tokens": 42,
+        "requests": 1,
+        "client_duration_ms": 804.703,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2020, show Nepal's rice production index.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Nepal",
+                "measure": "index",
+                "options": [
+                  "c0",
+                  "c1"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-2e467084c7fa4f3d885c9e8ac9a08341"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "a549918662daea949eb60b1b2ae3f1785f883d8cc2d0c14ac07831db52be954e",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-ed944c138bbb42ecbd6d006e64a20fd9",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "clarify",
+              "selected_ids": [],
+              "ambiguity_ids": [
+                "c0",
+                "c1"
+              ],
+              "unsupported": []
+            },
+            "result_ref": "run-fca9bd01d660418a9b35a5a9464ca0a0"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 869,
+            "completion_tokens": 42,
+            "prompt_tokens": 827,
+            "input_tokens": 827,
+            "output_tokens": 42,
+            "requests": 1,
+            "client_duration_ms": 804.703,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-2e467084c7fa4f3d885c9e8ac9a08341",
+          "parent_execution_id": "run-ed944c138bbb42ecbd6d006e64a20fd9",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "clarify",
+                "selected_ids": [],
+                "ambiguity_ids": [
+                  "c0",
+                  "c1"
+                ],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 869,
+                "completion_tokens": 42,
+                "prompt_tokens": 827,
+                "input_tokens": 827,
+                "output_tokens": 42,
+                "requests": 1,
+                "client_duration_ms": 804.703,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-fca9bd01d660418a9b35a5a9464ca0a0",
+              "parent_execution_id": "run-2e467084c7fa4f3d885c9e8ac9a08341",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "clarify",
+                    "selected_ids": [],
+                    "ambiguity_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 869,
+                    "completion_tokens": 42,
+                    "prompt_tokens": 827,
+                    "input_tokens": 827,
+                    "output_tokens": 42,
+                    "requests": 1,
+                    "client_duration_ms": 804.703,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 1087.463
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 1087.463
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2020, show Nepal's rice production index.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                          "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Nepal",
+                            "measure": "index",
+                            "options": [
+                              "c0",
+                              "c1"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-30aacf8919464598892fa7746acec066",
+                  "parent_execution_id": "run-fca9bd01d660418a9b35a5a9464ca0a0",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+          "table_code": "QI",
+          "area_code": "149",
+          "area": "Nepal",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -12.95035099293359
+        },
+        {
+          "series_id": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5",
+          "table_code": "QI",
+          "area_code": "149",
+          "area": "Nepal",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -12.111133469944363
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "149",
+          "area": "Nepal"
+        }
+      ],
+      "truncated": false,
+      "examined": 2,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"index\" OR \"nepal\" OR \"production\" OR \"s\" OR \"show\"",
+        "area_codes": [
+          "149"
+        ],
+        "contexts": [
+          "QI"
+        ],
+        "candidate_limit": null,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 2
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 4,
+    "inference_requests": 1,
+    "tool_calls": 3,
+    "total_tokens": 869,
+    "completion_tokens": 42,
+    "prompt_tokens": 827,
+    "input_tokens": 827,
+    "output_tokens": 42,
+    "client_duration_ms": 804.703
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_hkb",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2020, show Nepal's rice production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-f49cd06f004d470abb7d878fc5fb4700",
+      "run-dc872c1245864f9da1674c8ce4888533",
+      "run-fad8ae3300004b238eb72d8f51cc3239",
+      "run-c4ff30c5b9704f8dbda12a72e64b4748"
+    ],
+    "writes": [
+      "actor_decision",
+      "context_selection",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 5,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 10544,
+      "max_lineage_refs": 4
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-1ee8a46fd9d147379d6c96c0887c60b1",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 7,
+          "scores": {
+            "AUX-DEFLATORS": 0,
+            "AUX-LAND": 0,
+            "AUX-POPULATION": 0,
+            "AUX-TEMPERATURE": 0,
+            "GT": 0,
+            "QCL": 0,
+            "QI": 1
+          }
+        }
+      },
+      "data": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 7,
+          "scores": {
+            "AUX-DEFLATORS": 0,
+            "AUX-LAND": 0,
+            "AUX-POPULATION": 0,
+            "AUX-TEMPERATURE": 0,
+            "GT": 0,
+            "QCL": 0,
+            "QI": 1
+          }
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_l3_contexts",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-f49cd06f004d470abb7d878fc5fb4700",
+      "parent_execution_id": "run-1ee8a46fd9d147379d6c96c0887c60b1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 0,
+                "QI": 1
+              }
+            }
+          },
+          "data": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 0,
+                "QI": 1
+              }
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-6cffe6cd44ab40c28e46035b193ce820",
+              "name": "select_l3_contexts",
+              "input": {
+                "question": "For 2020, show Nepal's rice production index."
+              },
+              "output": {
+                "data": {
+                  "context_selection": {
+                    "contexts": [
+                      "QI"
+                    ],
+                    "context_truncated": false,
+                    "examined_contexts": 7,
+                    "scores": {
+                      "AUX-DEFLATORS": 0,
+                      "AUX-LAND": 0,
+                      "AUX-POPULATION": 0,
+                      "AUX-TEMPERATURE": 0,
+                      "GT": 0,
+                      "QCL": 0,
+                      "QI": 1
+                    }
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Nepal's rice production index."
+            },
+            "tool_input": {
+              "question": "For 2020, show Nepal's rice production index."
+            },
+            "name": "select_l3_contexts",
+            "kind": "tool"
+          },
+          "execution_id": "run-524beab12b8b4339b6ed4ca583da5000",
+          "parent_execution_id": "run-f49cd06f004d470abb7d878fc5fb4700",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_l2_series",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-dc872c1245864f9da1674c8ce4888533",
+      "parent_execution_id": "run-1ee8a46fd9d147379d6c96c0887c60b1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-cf6e1456753c44ae8f6e9a928451fdd5",
+              "name": "search_l2_series",
+              "input": {
+                "question": "For 2020, show Nepal's rice production index.",
+                "context_selection": {
+                  "contexts": [
+                    "QI"
+                  ],
+                  "context_truncated": false,
+                  "examined_contexts": 7,
+                  "scores": {
+                    "AUX-DEFLATORS": 0,
+                    "AUX-LAND": 0,
+                    "AUX-POPULATION": 0,
+                    "AUX-TEMPERATURE": 0,
+                    "GT": 0,
+                    "QCL": 0,
+                    "QI": 1
+                  }
+                }
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Nepal's rice production index.",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 7,
+                "scores": {
+                  "AUX-DEFLATORS": 0,
+                  "AUX-LAND": 0,
+                  "AUX-POPULATION": 0,
+                  "AUX-TEMPERATURE": 0,
+                  "GT": 0,
+                  "QCL": 0,
+                  "QI": 1
+                }
+              }
+            },
+            "tool_input": {
+              "question": "For 2020, show Nepal's rice production index.",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 7,
+                "scores": {
+                  "AUX-DEFLATORS": 0,
+                  "AUX-LAND": 0,
+                  "AUX-POPULATION": 0,
+                  "AUX-TEMPERATURE": 0,
+                  "GT": 0,
+                  "QCL": 0,
+                  "QI": 1
+                }
+              }
+            },
+            "name": "search_l2_series",
+            "kind": "tool"
+          },
+          "execution_id": "run-07f05b50ec9d48bfaba862dc999892cb",
+          "parent_execution_id": "run-dc872c1245864f9da1674c8ce4888533",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "5038e49688644c5b8de284ef3f81ae9b",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "5038e49688644c5b8de284ef3f81ae9b",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-fad8ae3300004b238eb72d8f51cc3239",
+      "parent_execution_id": "run-1ee8a46fd9d147379d6c96c0887c60b1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "5038e49688644c5b8de284ef3f81ae9b",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "5038e49688644c5b8de284ef3f81ae9b",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-9ade252416f54dfc9edaed710eed477b",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2020, show Nepal's rice production index.",
+                "retrieval": {
+                  "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "5038e49688644c5b8de284ef3f81ae9b",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Nepal's rice production index.",
+              "retrieval": {
+                "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2020, show Nepal's rice production index.",
+              "retrieval": {
+                "handle": "47e1cdc9e7b240fa98bdc70336ae382d",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-48f9a1c76b1e42b698ddae5e7f2efdb5",
+          "parent_execution_id": "run-fad8ae3300004b238eb72d8f51cc3239",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "clarify"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1"
+                  ]
+                },
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Nepal",
+                "measure": "index",
+                "options": [
+                  "c0",
+                  "c1"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+            "c1": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5"
+          },
+          "input_bytes_upper_bound": 2725,
+          "input_budget_bytes": null,
+          "candidates_included": 2,
+          "schema_sha256": "86843defcb3c504e50d6159f9cafaad62c32db0fbc1cbf4f08728b91c3680261",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+              "table_code": "QI",
+              "area_code": "149",
+              "area": "Nepal",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -12.95035099293359
+            },
+            {
+              "series_id": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5",
+              "table_code": "QI",
+              "area_code": "149",
+              "area": "Nepal",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -12.111133469944363
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "149",
+              "area": "Nepal"
+            }
+          ],
+          "truncated": false,
+          "examined": 2,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"index\" OR \"nepal\" OR \"production\" OR \"s\" OR \"show\"",
+            "area_codes": [
+              "149"
+            ],
+            "contexts": [
+              "QI"
+            ],
+            "candidate_limit": null,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 2
+          }
+        },
+        "decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1"
+          ],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1"
+          ],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "clarify",
+            "selected_ids": [],
+            "ambiguity_ids": [
+              "c0",
+              "c1"
+            ],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 869,
+            "completion_tokens": 42,
+            "prompt_tokens": 827,
+            "input_tokens": 827,
+            "output_tokens": 42,
+            "requests": 1,
+            "client_duration_ms": 804.703,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2020, show Nepal's rice production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Nepal",
+                    "measure": "index",
+                    "options": [
+                      "c0",
+                      "c1"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-2e467084c7fa4f3d885c9e8ac9a08341"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "a549918662daea949eb60b1b2ae3f1785f883d8cc2d0c14ac07831db52be954e",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-ed944c138bbb42ecbd6d006e64a20fd9",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "clarify",
+                  "selected_ids": [],
+                  "ambiguity_ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "unsupported": []
+                },
+                "result_ref": "run-fca9bd01d660418a9b35a5a9464ca0a0"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 869,
+                "completion_tokens": 42,
+                "prompt_tokens": 827,
+                "input_tokens": 827,
+                "output_tokens": 42,
+                "requests": 1,
+                "client_duration_ms": 804.703,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-2e467084c7fa4f3d885c9e8ac9a08341",
+              "parent_execution_id": "run-ed944c138bbb42ecbd6d006e64a20fd9",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "clarify",
+                    "selected_ids": [],
+                    "ambiguity_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 869,
+                    "completion_tokens": 42,
+                    "prompt_tokens": 827,
+                    "input_tokens": 827,
+                    "output_tokens": 42,
+                    "requests": 1,
+                    "client_duration_ms": 804.703,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-fca9bd01d660418a9b35a5a9464ca0a0",
+                  "parent_execution_id": "run-2e467084c7fa4f3d885c9e8ac9a08341",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "clarify",
+                        "selected_ids": [],
+                        "ambiguity_ids": [
+                          "c0",
+                          "c1"
+                        ],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 869,
+                        "completion_tokens": 42,
+                        "prompt_tokens": 827,
+                        "input_tokens": 827,
+                        "output_tokens": 42,
+                        "requests": 1,
+                        "client_duration_ms": 804.703,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1087.463
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1087.463
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2020, show Nepal's rice production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Nepal",
+                                "measure": "index",
+                                "options": [
+                                  "c0",
+                                  "c1"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-30aacf8919464598892fa7746acec066",
+                      "parent_execution_id": "run-fca9bd01d660418a9b35a5a9464ca0a0",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 869,
+        "completion_tokens": 42,
+        "prompt_tokens": 827,
+        "input_tokens": 827,
+        "output_tokens": 42,
+        "requests": 1,
+        "client_duration_ms": 804.703,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-c4ff30c5b9704f8dbda12a72e64b4748",
+      "parent_execution_id": "run-1ee8a46fd9d147379d6c96c0887c60b1",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "clarify",
+            "selected_ids": [],
+            "ambiguity_ids": [
+              "c0",
+              "c1"
+            ],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 869,
+            "completion_tokens": 42,
+            "prompt_tokens": 827,
+            "input_tokens": 827,
+            "output_tokens": 42,
+            "requests": 1,
+            "client_duration_ms": 804.703,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2020, show Nepal's rice production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Nepal",
+                    "measure": "index",
+                    "options": [
+                      "c0",
+                      "c1"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-2e467084c7fa4f3d885c9e8ac9a08341"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "a549918662daea949eb60b1b2ae3f1785f883d8cc2d0c14ac07831db52be954e",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-ed944c138bbb42ecbd6d006e64a20fd9",
+          "parent_execution_id": "run-c4ff30c5b9704f8dbda12a72e64b4748",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "clarify",
+                  "selected_ids": [],
+                  "ambiguity_ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "unsupported": []
+                },
+                "result_ref": "run-fca9bd01d660418a9b35a5a9464ca0a0"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 869,
+                "completion_tokens": 42,
+                "prompt_tokens": 827,
+                "input_tokens": 827,
+                "output_tokens": 42,
+                "requests": 1,
+                "client_duration_ms": 804.703,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-2e467084c7fa4f3d885c9e8ac9a08341",
+              "parent_execution_id": "run-ed944c138bbb42ecbd6d006e64a20fd9",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "clarify",
+                    "selected_ids": [],
+                    "ambiguity_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 869,
+                    "completion_tokens": 42,
+                    "prompt_tokens": 827,
+                    "input_tokens": 827,
+                    "output_tokens": 42,
+                    "requests": 1,
+                    "client_duration_ms": 804.703,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-fca9bd01d660418a9b35a5a9464ca0a0",
+                  "parent_execution_id": "run-2e467084c7fa4f3d885c9e8ac9a08341",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"clarify\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "clarify",
+                        "selected_ids": [],
+                        "ambiguity_ids": [
+                          "c0",
+                          "c1"
+                        ],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 869,
+                        "completion_tokens": 42,
+                        "prompt_tokens": 827,
+                        "input_tokens": 827,
+                        "output_tokens": 42,
+                        "requests": 1,
+                        "client_duration_ms": 804.703,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1087.463
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1087.463
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2020, show Nepal's rice production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Nepal\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c1\",\"QI\",\"Nepal\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Nepal",
+                                "measure": "index",
+                                "options": [
+                                  "c0",
+                                  "c1"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-30aacf8919464598892fa7746acec066",
+                      "parent_execution_id": "run-fca9bd01d660418a9b35a5a9464ca0a0",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

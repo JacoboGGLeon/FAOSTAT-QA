@@ -1,0 +1,169 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-ff7d7a7d5d904367a35b97c7bb6b5924",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "incomplete",
+          "parameter_refs": [
+            "s0",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+          "resolution": "incomplete",
+          "unsupported": [
+            "production_value",
+            "production_volume"
+          ],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Mexico",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "incomplete",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+            "parameters": [
+              "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              2020
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_value",
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_value",
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-78fe878e45d547b2b63d3fbf43b26f03",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

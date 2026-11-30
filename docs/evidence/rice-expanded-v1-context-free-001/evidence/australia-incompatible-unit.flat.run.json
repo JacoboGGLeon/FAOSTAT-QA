@@ -1,0 +1,1580 @@
+{
+  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+  },
+  "data": {
+    "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+    "retrieval": {
+      "handle": "b0f23995108249068c1e0fe96a24c708",
+      "count": 0,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "unresolved"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ch4"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Australia",
+            "measure": "ch4",
+            "options": []
+          }
+        ]
+      },
+      "mapping": {},
+      "input_bytes_upper_bound": 2042,
+      "input_budget_bytes": null,
+      "candidates_included": 0,
+      "schema_sha256": "2775216bc8b7166df9e0e2fc012b7c3bf018ee5394c387fd5237a4663e157895",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+      },
+      "data": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 610,
+        "completion_tokens": 33,
+        "prompt_tokens": 577,
+        "input_tokens": 577,
+        "output_tokens": 33,
+        "requests": 1,
+        "client_duration_ms": 597.14,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Australia",
+                "measure": "ch4",
+                "options": []
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-ebe847fad81244ef9535575a4ace643b"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "5c565c98ed1f62bcc631bf9d90f1dd9ef3be96823fcb81e0ccdef11f6c12c59e",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-7a8cd51b39aa4ad7b2e5f8eefea88ce8",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+          },
+          "data": {
+            "output": {
+              "action": "unresolved",
+              "selected_ids": [],
+              "ambiguity_ids": [],
+              "unsupported": [
+                "ch4"
+              ]
+            },
+            "result_ref": "run-0bfcab40878249ffb20abae85b96ff63"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 610,
+            "completion_tokens": 33,
+            "prompt_tokens": 577,
+            "input_tokens": 577,
+            "output_tokens": 33,
+            "requests": 1,
+            "client_duration_ms": 597.14,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-ebe847fad81244ef9535575a4ace643b",
+          "parent_execution_id": "run-7a8cd51b39aa4ad7b2e5f8eefea88ce8",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+              },
+              "data": {
+                "action": "unresolved",
+                "selected_ids": [],
+                "ambiguity_ids": [],
+                "unsupported": [
+                  "ch4"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 610,
+                "completion_tokens": 33,
+                "prompt_tokens": 577,
+                "input_tokens": 577,
+                "output_tokens": 33,
+                "requests": 1,
+                "client_duration_ms": 597.14,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-0bfcab40878249ffb20abae85b96ff63",
+              "parent_execution_id": "run-ebe847fad81244ef9535575a4ace643b",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 610,
+                    "completion_tokens": 33,
+                    "prompt_tokens": 577,
+                    "input_tokens": 577,
+                    "output_tokens": 33,
+                    "requests": 1,
+                    "client_duration_ms": 597.14,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 883.706
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 883.706
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Australia",
+                            "measure": "ch4",
+                            "options": []
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-a7e1965af7ef4648b107b30bc2d72094",
+                  "parent_execution_id": "run-0bfcab40878249ffb20abae85b96ff63",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [],
+      "entities": [
+        {
+          "area_code": "10",
+          "area": "Australia"
+        }
+      ],
+      "truncated": false,
+      "examined": 70,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"australia\" OR \"kg\" OR \"methane\" OR \"s\" OR \"show\" OR \"unfccc\"",
+        "area_codes": [
+          "10"
+        ],
+        "contexts": null,
+        "candidate_limit": null,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 0
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 610,
+    "completion_tokens": 33,
+    "prompt_tokens": 577,
+    "input_tokens": 577,
+    "output_tokens": 33,
+    "client_duration_ms": 597.14
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2020, show Australia's rice methane in kg using UNFCCC."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-807e60ad8efc43bc8048ba1aabaff4a5",
+      "run-2290ca123fc24acbb07dee0392f46f53",
+      "run-0e4741f3c6e443f18e5e8b7b117c2e10"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 8737,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-ac4cf8c653f541459ba5618c9b479578",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "b0f23995108249068c1e0fe96a24c708",
+          "count": 0,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "b0f23995108249068c1e0fe96a24c708",
+          "count": 0,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-807e60ad8efc43bc8048ba1aabaff4a5",
+      "parent_execution_id": "run-ac4cf8c653f541459ba5618c9b479578",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "b0f23995108249068c1e0fe96a24c708",
+              "count": 0,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "b0f23995108249068c1e0fe96a24c708",
+              "count": 0,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-ebea25c197c04fde8b8a82dbec3b8c59",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2020, show Australia's rice methane in kg using UNFCCC."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "b0f23995108249068c1e0fe96a24c708",
+                    "count": 0,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Australia's rice methane in kg using UNFCCC."
+            },
+            "tool_input": {
+              "question": "For 2020, show Australia's rice methane in kg using UNFCCC."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-e3c9fc0f56cc4bde81e52ab50a458efb",
+          "parent_execution_id": "run-807e60ad8efc43bc8048ba1aabaff4a5",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "f0eda9d8d679470c8adf184c2b565022",
+          "count": 0
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "f0eda9d8d679470c8adf184c2b565022",
+          "count": 0
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-2290ca123fc24acbb07dee0392f46f53",
+      "parent_execution_id": "run-ac4cf8c653f541459ba5618c9b479578",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "f0eda9d8d679470c8adf184c2b565022",
+              "count": 0
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "f0eda9d8d679470c8adf184c2b565022",
+              "count": 0
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-bb2c1b63b87041ba932b6b6130e9e5e6",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+                "retrieval": {
+                  "handle": "b0f23995108249068c1e0fe96a24c708",
+                  "count": 0,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "f0eda9d8d679470c8adf184c2b565022",
+                    "count": 0
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+              "retrieval": {
+                "handle": "b0f23995108249068c1e0fe96a24c708",
+                "count": 0,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+              "retrieval": {
+                "handle": "b0f23995108249068c1e0fe96a24c708",
+                "count": 0,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-8a37ae96bfca4b6787fecb6b340b6b17",
+          "parent_execution_id": "run-2290ca123fc24acbb07dee0392f46f53",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "unresolved"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ch4"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Australia",
+                "measure": "ch4",
+                "options": []
+              }
+            ]
+          },
+          "mapping": {},
+          "input_bytes_upper_bound": 2042,
+          "input_budget_bytes": null,
+          "candidates_included": 0,
+          "schema_sha256": "2775216bc8b7166df9e0e2fc012b7c3bf018ee5394c387fd5237a4663e157895",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [],
+          "entities": [
+            {
+              "area_code": "10",
+              "area": "Australia"
+            }
+          ],
+          "truncated": false,
+          "examined": 70,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"australia\" OR \"kg\" OR \"methane\" OR \"s\" OR \"show\" OR \"unfccc\"",
+            "area_codes": [
+              "10"
+            ],
+            "contexts": null,
+            "candidate_limit": null,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 0
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ]
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "ch4"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 610,
+            "completion_tokens": 33,
+            "prompt_tokens": 577,
+            "input_tokens": 577,
+            "output_tokens": 33,
+            "requests": 1,
+            "client_duration_ms": 597.14,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Australia",
+                    "measure": "ch4",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-ebe847fad81244ef9535575a4ace643b"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "5c565c98ed1f62bcc631bf9d90f1dd9ef3be96823fcb81e0ccdef11f6c12c59e",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-7a8cd51b39aa4ad7b2e5f8eefea88ce8",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "ch4"
+                  ]
+                },
+                "result_ref": "run-0bfcab40878249ffb20abae85b96ff63"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 610,
+                "completion_tokens": 33,
+                "prompt_tokens": 577,
+                "input_tokens": 577,
+                "output_tokens": 33,
+                "requests": 1,
+                "client_duration_ms": 597.14,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-ebe847fad81244ef9535575a4ace643b",
+              "parent_execution_id": "run-7a8cd51b39aa4ad7b2e5f8eefea88ce8",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 610,
+                    "completion_tokens": 33,
+                    "prompt_tokens": 577,
+                    "input_tokens": 577,
+                    "output_tokens": 33,
+                    "requests": 1,
+                    "client_duration_ms": 597.14,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-0bfcab40878249ffb20abae85b96ff63",
+                  "parent_execution_id": "run-ebe847fad81244ef9535575a4ace643b",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "ch4"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 610,
+                        "completion_tokens": 33,
+                        "prompt_tokens": 577,
+                        "input_tokens": 577,
+                        "output_tokens": 33,
+                        "requests": 1,
+                        "client_duration_ms": 597.14,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 883.706
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 883.706
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Australia",
+                                "measure": "ch4",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-a7e1965af7ef4648b107b30bc2d72094",
+                      "parent_execution_id": "run-0bfcab40878249ffb20abae85b96ff63",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 610,
+        "completion_tokens": 33,
+        "prompt_tokens": 577,
+        "input_tokens": 577,
+        "output_tokens": 33,
+        "requests": 1,
+        "client_duration_ms": 597.14,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-0e4741f3c6e443f18e5e8b7b117c2e10",
+      "parent_execution_id": "run-ac4cf8c653f541459ba5618c9b479578",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "ch4"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 610,
+            "completion_tokens": 33,
+            "prompt_tokens": 577,
+            "input_tokens": 577,
+            "output_tokens": 33,
+            "requests": 1,
+            "client_duration_ms": 597.14,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Australia",
+                    "measure": "ch4",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-ebe847fad81244ef9535575a4ace643b"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "5c565c98ed1f62bcc631bf9d90f1dd9ef3be96823fcb81e0ccdef11f6c12c59e",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-7a8cd51b39aa4ad7b2e5f8eefea88ce8",
+          "parent_execution_id": "run-0e4741f3c6e443f18e5e8b7b117c2e10",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "ch4"
+                  ]
+                },
+                "result_ref": "run-0bfcab40878249ffb20abae85b96ff63"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 610,
+                "completion_tokens": 33,
+                "prompt_tokens": 577,
+                "input_tokens": 577,
+                "output_tokens": 33,
+                "requests": 1,
+                "client_duration_ms": 597.14,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-ebe847fad81244ef9535575a4ace643b",
+              "parent_execution_id": "run-7a8cd51b39aa4ad7b2e5f8eefea88ce8",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 610,
+                    "completion_tokens": 33,
+                    "prompt_tokens": 577,
+                    "input_tokens": 577,
+                    "output_tokens": 33,
+                    "requests": 1,
+                    "client_duration_ms": 597.14,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-0bfcab40878249ffb20abae85b96ff63",
+                  "parent_execution_id": "run-ebe847fad81244ef9535575a4ace643b",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "ch4"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 610,
+                        "completion_tokens": 33,
+                        "prompt_tokens": 577,
+                        "input_tokens": 577,
+                        "output_tokens": 33,
+                        "requests": 1,
+                        "client_duration_ms": 597.14,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 883.706
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 883.706
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Australia",
+                                "measure": "ch4",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-a7e1965af7ef4648b107b30bc2d72094",
+                      "parent_execution_id": "run-0bfcab40878249ffb20abae85b96ff63",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

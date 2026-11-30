@@ -1,0 +1,1952 @@
+{
+  "text": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}",
+  "final": {
+    "ok": false,
+    "error": {
+      "code": "BadRequestError",
+      "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+    }
+  },
+  "data": {},
+  "ok": false,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "inference_requests": 0,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": {
+    "ok": false,
+    "issues": [
+      {
+        "code": "invalid_structured_output",
+        "message": "Model text is not JSON"
+      },
+      {
+        "code": "output_schema_mismatch",
+        "message": "'areas' is a required property",
+        "path": []
+      },
+      {
+        "code": "output_schema_mismatch",
+        "message": "'years' is a required property",
+        "path": []
+      },
+      {
+        "code": "output_schema_mismatch",
+        "message": "'measures' is a required property",
+        "path": []
+      },
+      {
+        "code": "output_schema_mismatch",
+        "message": "'clarify' is a required property",
+        "path": []
+      },
+      {
+        "code": "output_schema_mismatch",
+        "message": "'unsupported' is a required property",
+        "path": []
+      }
+    ]
+  },
+  "errors": [
+    {
+      "code": "_NodeFailure",
+      "message": "Required node failed: actor"
+    },
+    {
+      "code": "run_failed",
+      "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "Additional properties are not allowed ('error', 'ok' were unexpected)",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'areas' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'years' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'measures' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'clarify' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'unsupported' is a required property",
+      "path": []
+    },
+    {
+      "code": "invalid_structured_output",
+      "message": "Model text is not JSON"
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'areas' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'years' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'measures' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'clarify' is a required property",
+      "path": []
+    },
+    {
+      "code": "output_schema_mismatch",
+      "message": "'unsupported' is a required property",
+      "path": []
+    }
+  ],
+  "meta": {
+    "name": "NL2Context_interpretation",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+      "catalog": {
+        "areas": [
+          {
+            "area_code": "10",
+            "area": "Australia"
+          },
+          {
+            "area_code": "100",
+            "area": "India"
+          },
+          {
+            "area_code": "101",
+            "area": "Indonesia"
+          },
+          {
+            "area_code": "102",
+            "area": "Iran (Islamic Republic of)"
+          },
+          {
+            "area_code": "103",
+            "area": "Iraq"
+          },
+          {
+            "area_code": "106",
+            "area": "Italy"
+          },
+          {
+            "area_code": "107",
+            "area": "C\u00f4te d'Ivoire"
+          },
+          {
+            "area_code": "108",
+            "area": "Kazakhstan"
+          },
+          {
+            "area_code": "109",
+            "area": "Jamaica"
+          },
+          {
+            "area_code": "110",
+            "area": "Japan"
+          },
+          {
+            "area_code": "113",
+            "area": "Kyrgyzstan"
+          },
+          {
+            "area_code": "114",
+            "area": "Kenya"
+          },
+          {
+            "area_code": "115",
+            "area": "Cambodia"
+          },
+          {
+            "area_code": "116",
+            "area": "Democratic People's Republic of Korea"
+          },
+          {
+            "area_code": "117",
+            "area": "Republic of Korea"
+          },
+          {
+            "area_code": "120",
+            "area": "Lao People's Democratic Republic"
+          },
+          {
+            "area_code": "123",
+            "area": "Liberia"
+          },
+          {
+            "area_code": "129",
+            "area": "Madagascar"
+          },
+          {
+            "area_code": "130",
+            "area": "Malawi"
+          },
+          {
+            "area_code": "131",
+            "area": "Malaysia"
+          },
+          {
+            "area_code": "133",
+            "area": "Mali"
+          },
+          {
+            "area_code": "136",
+            "area": "Mauritania"
+          },
+          {
+            "area_code": "137",
+            "area": "Mauritius"
+          },
+          {
+            "area_code": "138",
+            "area": "Mexico"
+          },
+          {
+            "area_code": "143",
+            "area": "Morocco"
+          },
+          {
+            "area_code": "144",
+            "area": "Mozambique"
+          },
+          {
+            "area_code": "145",
+            "area": "Micronesia (Federated States of)"
+          },
+          {
+            "area_code": "149",
+            "area": "Nepal"
+          },
+          {
+            "area_code": "154",
+            "area": "North Macedonia"
+          },
+          {
+            "area_code": "157",
+            "area": "Nicaragua"
+          },
+          {
+            "area_code": "158",
+            "area": "Niger"
+          },
+          {
+            "area_code": "159",
+            "area": "Nigeria"
+          },
+          {
+            "area_code": "16",
+            "area": "Bangladesh"
+          },
+          {
+            "area_code": "164",
+            "area": "Pacific Islands Trust Territory"
+          },
+          {
+            "area_code": "165",
+            "area": "Pakistan"
+          },
+          {
+            "area_code": "166",
+            "area": "Panama"
+          },
+          {
+            "area_code": "168",
+            "area": "Papua New Guinea"
+          },
+          {
+            "area_code": "169",
+            "area": "Paraguay"
+          },
+          {
+            "area_code": "170",
+            "area": "Peru"
+          },
+          {
+            "area_code": "171",
+            "area": "Philippines"
+          },
+          {
+            "area_code": "174",
+            "area": "Portugal"
+          },
+          {
+            "area_code": "175",
+            "area": "Guinea-Bissau"
+          },
+          {
+            "area_code": "176",
+            "area": "Timor-Leste"
+          },
+          {
+            "area_code": "177",
+            "area": "Puerto Rico"
+          },
+          {
+            "area_code": "18",
+            "area": "Bhutan"
+          },
+          {
+            "area_code": "181",
+            "area": "Zimbabwe"
+          },
+          {
+            "area_code": "182",
+            "area": "R\u00e9union"
+          },
+          {
+            "area_code": "183",
+            "area": "Romania"
+          },
+          {
+            "area_code": "184",
+            "area": "Rwanda"
+          },
+          {
+            "area_code": "185",
+            "area": "Russian Federation"
+          },
+          {
+            "area_code": "19",
+            "area": "Bolivia (Plurinational State of)"
+          },
+          {
+            "area_code": "194",
+            "area": "Saudi Arabia"
+          },
+          {
+            "area_code": "195",
+            "area": "Senegal"
+          },
+          {
+            "area_code": "197",
+            "area": "Sierra Leone"
+          },
+          {
+            "area_code": "2",
+            "area": "Afghanistan"
+          },
+          {
+            "area_code": "201",
+            "area": "Somalia"
+          },
+          {
+            "area_code": "202",
+            "area": "South Africa"
+          },
+          {
+            "area_code": "203",
+            "area": "Spain"
+          },
+          {
+            "area_code": "206",
+            "area": "Sudan (former)"
+          },
+          {
+            "area_code": "207",
+            "area": "Suriname"
+          },
+          {
+            "area_code": "208",
+            "area": "Tajikistan"
+          },
+          {
+            "area_code": "209",
+            "area": "Eswatini"
+          },
+          {
+            "area_code": "21",
+            "area": "Brazil"
+          },
+          {
+            "area_code": "212",
+            "area": "Syrian Arab Republic"
+          },
+          {
+            "area_code": "213",
+            "area": "Turkmenistan"
+          },
+          {
+            "area_code": "214",
+            "area": "China, Taiwan Province of"
+          },
+          {
+            "area_code": "215",
+            "area": "United Republic of Tanzania"
+          },
+          {
+            "area_code": "216",
+            "area": "Thailand"
+          },
+          {
+            "area_code": "217",
+            "area": "Togo"
+          },
+          {
+            "area_code": "220",
+            "area": "Trinidad and Tobago"
+          },
+          {
+            "area_code": "223",
+            "area": "T\u00fcrkiye"
+          },
+          {
+            "area_code": "226",
+            "area": "Uganda"
+          },
+          {
+            "area_code": "228",
+            "area": "USSR"
+          },
+          {
+            "area_code": "23",
+            "area": "Belize"
+          },
+          {
+            "area_code": "230",
+            "area": "Ukraine"
+          },
+          {
+            "area_code": "231",
+            "area": "United States of America"
+          },
+          {
+            "area_code": "233",
+            "area": "Burkina Faso"
+          },
+          {
+            "area_code": "234",
+            "area": "Uruguay"
+          },
+          {
+            "area_code": "235",
+            "area": "Uzbekistan"
+          },
+          {
+            "area_code": "236",
+            "area": "Venezuela (Bolivarian Republic of)"
+          },
+          {
+            "area_code": "237",
+            "area": "Viet Nam"
+          },
+          {
+            "area_code": "238",
+            "area": "Ethiopia"
+          },
+          {
+            "area_code": "248",
+            "area": "Yugoslav SFR"
+          },
+          {
+            "area_code": "25",
+            "area": "Solomon Islands"
+          },
+          {
+            "area_code": "250",
+            "area": "Democratic Republic of the Congo"
+          },
+          {
+            "area_code": "251",
+            "area": "Zambia"
+          },
+          {
+            "area_code": "26",
+            "area": "Brunei Darussalam"
+          },
+          {
+            "area_code": "27",
+            "area": "Bulgaria"
+          },
+          {
+            "area_code": "276",
+            "area": "Sudan"
+          },
+          {
+            "area_code": "277",
+            "area": "South Sudan"
+          },
+          {
+            "area_code": "28",
+            "area": "Myanmar"
+          },
+          {
+            "area_code": "29",
+            "area": "Burundi"
+          },
+          {
+            "area_code": "3",
+            "area": "Albania"
+          },
+          {
+            "area_code": "32",
+            "area": "Cameroon"
+          },
+          {
+            "area_code": "351",
+            "area": "China"
+          },
+          {
+            "area_code": "37",
+            "area": "Central African Republic"
+          },
+          {
+            "area_code": "38",
+            "area": "Sri Lanka"
+          },
+          {
+            "area_code": "39",
+            "area": "Chad"
+          },
+          {
+            "area_code": "4",
+            "area": "Algeria"
+          },
+          {
+            "area_code": "40",
+            "area": "Chile"
+          },
+          {
+            "area_code": "41",
+            "area": "China, mainland"
+          },
+          {
+            "area_code": "44",
+            "area": "Colombia"
+          },
+          {
+            "area_code": "45",
+            "area": "Comoros"
+          },
+          {
+            "area_code": "46",
+            "area": "Congo"
+          },
+          {
+            "area_code": "48",
+            "area": "Costa Rica"
+          },
+          {
+            "area_code": "49",
+            "area": "Cuba"
+          },
+          {
+            "area_code": "5000",
+            "area": "World"
+          },
+          {
+            "area_code": "5100",
+            "area": "Africa"
+          },
+          {
+            "area_code": "5101",
+            "area": "Eastern Africa"
+          },
+          {
+            "area_code": "5102",
+            "area": "Middle Africa"
+          },
+          {
+            "area_code": "5103",
+            "area": "Northern Africa"
+          },
+          {
+            "area_code": "5104",
+            "area": "Southern Africa"
+          },
+          {
+            "area_code": "5105",
+            "area": "Western Africa"
+          },
+          {
+            "area_code": "52",
+            "area": "Azerbaijan"
+          },
+          {
+            "area_code": "5200",
+            "area": "Americas"
+          },
+          {
+            "area_code": "5203",
+            "area": "Northern America"
+          },
+          {
+            "area_code": "5204",
+            "area": "Central America"
+          },
+          {
+            "area_code": "5206",
+            "area": "Caribbean"
+          },
+          {
+            "area_code": "5207",
+            "area": "South America"
+          },
+          {
+            "area_code": "53",
+            "area": "Benin"
+          },
+          {
+            "area_code": "5300",
+            "area": "Asia"
+          },
+          {
+            "area_code": "5301",
+            "area": "Central Asia"
+          },
+          {
+            "area_code": "5302",
+            "area": "Eastern Asia"
+          },
+          {
+            "area_code": "5303",
+            "area": "Southern Asia"
+          },
+          {
+            "area_code": "5304",
+            "area": "South-eastern Asia"
+          },
+          {
+            "area_code": "5305",
+            "area": "Western Asia"
+          },
+          {
+            "area_code": "5400",
+            "area": "Europe"
+          },
+          {
+            "area_code": "5401",
+            "area": "Eastern Europe"
+          },
+          {
+            "area_code": "5403",
+            "area": "Southern Europe"
+          },
+          {
+            "area_code": "5404",
+            "area": "Western Europe"
+          },
+          {
+            "area_code": "5500",
+            "area": "Oceania"
+          },
+          {
+            "area_code": "5501",
+            "area": "Australia and New Zealand"
+          },
+          {
+            "area_code": "5502",
+            "area": "Melanesia"
+          },
+          {
+            "area_code": "5503",
+            "area": "Micronesia"
+          },
+          {
+            "area_code": "56",
+            "area": "Dominican Republic"
+          },
+          {
+            "area_code": "5707",
+            "area": "European Union (27)"
+          },
+          {
+            "area_code": "58",
+            "area": "Ecuador"
+          },
+          {
+            "area_code": "5801",
+            "area": "Least Developed Countries (LDCs)"
+          },
+          {
+            "area_code": "5802",
+            "area": "Land Locked Developing Countries (LLDCs)"
+          },
+          {
+            "area_code": "5803",
+            "area": "Small Island Developing States (SIDS)"
+          },
+          {
+            "area_code": "5815",
+            "area": "Low Income Food Deficit Countries (LIFDCs)"
+          },
+          {
+            "area_code": "5817",
+            "area": "Net Food Importing Developing Countries (NFIDCs)"
+          },
+          {
+            "area_code": "5848",
+            "area": "Annex I countries"
+          },
+          {
+            "area_code": "5849",
+            "area": "Non-Annex I countries"
+          },
+          {
+            "area_code": "5873",
+            "area": "OECD"
+          },
+          {
+            "area_code": "59",
+            "area": "Egypt"
+          },
+          {
+            "area_code": "60",
+            "area": "El Salvador"
+          },
+          {
+            "area_code": "66",
+            "area": "Fiji"
+          },
+          {
+            "area_code": "68",
+            "area": "France"
+          },
+          {
+            "area_code": "69",
+            "area": "French Guiana"
+          },
+          {
+            "area_code": "7",
+            "area": "Angola"
+          },
+          {
+            "area_code": "74",
+            "area": "Gabon"
+          },
+          {
+            "area_code": "75",
+            "area": "Gambia"
+          },
+          {
+            "area_code": "81",
+            "area": "Ghana"
+          },
+          {
+            "area_code": "84",
+            "area": "Greece"
+          },
+          {
+            "area_code": "89",
+            "area": "Guatemala"
+          },
+          {
+            "area_code": "9",
+            "area": "Argentina"
+          },
+          {
+            "area_code": "90",
+            "area": "Guinea"
+          },
+          {
+            "area_code": "91",
+            "area": "Guyana"
+          },
+          {
+            "area_code": "93",
+            "area": "Haiti"
+          },
+          {
+            "area_code": "95",
+            "area": "Honduras"
+          },
+          {
+            "area_code": "96",
+            "area": "China, Hong Kong SAR"
+          },
+          {
+            "area_code": "97",
+            "area": "Hungary"
+          }
+        ],
+        "measures": [
+          {
+            "table_code": "GT",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1"
+          },
+          {
+            "table_code": "GT",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3051",
+            "source": "UNFCCC"
+          },
+          {
+            "table_code": "GT",
+            "item": "Rice Cultivation",
+            "element_code": "723113",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1"
+          },
+          {
+            "table_code": "GT",
+            "item": "Rice Cultivation",
+            "element_code": "723113",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source_code": "3051",
+            "source": "UNFCCC"
+          },
+          {
+            "table_code": "GT",
+            "item": "Rice Cultivation",
+            "element_code": "724413",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1"
+          },
+          {
+            "table_code": "GT",
+            "item": "Rice Cultivation",
+            "element_code": "724413",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source_code": "3051",
+            "source": "UNFCCC"
+          },
+          {
+            "table_code": "QI",
+            "item": "Rice",
+            "element_code": "432",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source_code": "",
+            "source": ""
+          },
+          {
+            "table_code": "QI",
+            "item": "Rice",
+            "element_code": "434",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source_code": "",
+            "source": ""
+          }
+        ]
+      }
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-3cb4ff2f0c0f4d7a822a853d54138319"
+    ],
+    "writes": [],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 0,
+      "max_bytes": 0,
+      "max_lineage_refs": 0
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-45cee10aef0d41fd8f8ee30c5e511af2",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}",
+      "final": {
+        "ok": false,
+        "error": {
+          "code": "BadRequestError",
+          "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+        }
+      },
+      "data": {
+        "output": {
+          "ok": false,
+          "error": {
+            "code": "BadRequestError",
+            "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+          }
+        },
+        "result_ref": "run-d59ddce1cac8418c9c690ec8448735d2"
+      },
+      "ok": false,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "inference_requests": 0,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [
+        {
+          "code": "run_failed",
+          "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+        },
+        {
+          "code": "output_schema_mismatch",
+          "message": "Additional properties are not allowed ('error', 'ok' were unexpected)",
+          "path": []
+        },
+        {
+          "code": "output_schema_mismatch",
+          "message": "'areas' is a required property",
+          "path": []
+        },
+        {
+          "code": "output_schema_mismatch",
+          "message": "'years' is a required property",
+          "path": []
+        },
+        {
+          "code": "output_schema_mismatch",
+          "message": "'measures' is a required property",
+          "path": []
+        },
+        {
+          "code": "output_schema_mismatch",
+          "message": "'clarify' is a required property",
+          "path": []
+        },
+        {
+          "code": "output_schema_mismatch",
+          "message": "'unsupported' is a required property",
+          "path": []
+        }
+      ],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_interpretation"
+      },
+      "execution_id": "run-3cb4ff2f0c0f4d7a822a853d54138319",
+      "parent_execution_id": "run-45cee10aef0d41fd8f8ee30c5e511af2",
+      "children": [
+        {
+          "text": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}",
+          "final": {
+            "ok": false,
+            "error": {
+              "code": "BadRequestError",
+              "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+            }
+          },
+          "data": {
+            "ok": false,
+            "error": {
+              "code": "BadRequestError",
+              "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+            }
+          },
+          "ok": false,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "inference_requests": 0,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [
+            {
+              "code": "run_failed",
+              "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+            },
+            {
+              "code": "output_schema_mismatch",
+              "message": "Additional properties are not allowed ('error', 'ok' were unexpected)",
+              "path": []
+            },
+            {
+              "code": "output_schema_mismatch",
+              "message": "'areas' is a required property",
+              "path": []
+            },
+            {
+              "code": "output_schema_mismatch",
+              "message": "'years' is a required property",
+              "path": []
+            },
+            {
+              "code": "output_schema_mismatch",
+              "message": "'measures' is a required property",
+              "path": []
+            },
+            {
+              "code": "output_schema_mismatch",
+              "message": "'clarify' is a required property",
+              "path": []
+            },
+            {
+              "code": "output_schema_mismatch",
+              "message": "'unsupported' is a required property",
+              "path": []
+            }
+          ],
+          "meta": {
+            "name": "NL2Context_interpretation",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-d59ddce1cac8418c9c690ec8448735d2",
+          "parent_execution_id": "run-3cb4ff2f0c0f4d7a822a853d54138319",
+          "children": [
+            {
+              "text": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}",
+              "final": {
+                "ok": false,
+                "error": {
+                  "code": "BadRequestError",
+                  "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+                }
+              },
+              "data": {
+                "ok": false,
+                "error": {
+                  "code": "BadRequestError",
+                  "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+                }
+              },
+              "ok": false,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": null
+                },
+                "inference_requests": 0,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": false,
+                "issues": [
+                  {
+                    "code": "output_schema_mismatch",
+                    "message": "Additional properties are not allowed ('error', 'ok' were unexpected)",
+                    "path": []
+                  },
+                  {
+                    "code": "output_schema_mismatch",
+                    "message": "'areas' is a required property",
+                    "path": []
+                  },
+                  {
+                    "code": "output_schema_mismatch",
+                    "message": "'years' is a required property",
+                    "path": []
+                  },
+                  {
+                    "code": "output_schema_mismatch",
+                    "message": "'measures' is a required property",
+                    "path": []
+                  },
+                  {
+                    "code": "output_schema_mismatch",
+                    "message": "'clarify' is a required property",
+                    "path": []
+                  },
+                  {
+                    "code": "output_schema_mismatch",
+                    "message": "'unsupported' is a required property",
+                    "path": []
+                  }
+                ]
+              },
+              "errors": [
+                {
+                  "code": "run_failed",
+                  "message": "Error code: 400 - {'error': {'message': 'request (4878 tokens) exceeds the available context size (4096 tokens), try increasing it', 'type': 'invalid_request_error', 'param': None, 'code': None}}"
+                },
+                {
+                  "code": "output_schema_mismatch",
+                  "message": "Additional properties are not allowed ('error', 'ok' were unexpected)",
+                  "path": []
+                },
+                {
+                  "code": "output_schema_mismatch",
+                  "message": "'areas' is a required property",
+                  "path": []
+                },
+                {
+                  "code": "output_schema_mismatch",
+                  "message": "'years' is a required property",
+                  "path": []
+                },
+                {
+                  "code": "output_schema_mismatch",
+                  "message": "'measures' is a required property",
+                  "path": []
+                },
+                {
+                  "code": "output_schema_mismatch",
+                  "message": "'clarify' is a required property",
+                  "path": []
+                },
+                {
+                  "code": "output_schema_mismatch",
+                  "message": "'unsupported' is a required property",
+                  "path": []
+                }
+              ],
+              "meta": {
+                "input": {
+                  "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+                  "catalog": {
+                    "areas": [
+                      {
+                        "area_code": "10",
+                        "area": "Australia"
+                      },
+                      {
+                        "area_code": "100",
+                        "area": "India"
+                      },
+                      {
+                        "area_code": "101",
+                        "area": "Indonesia"
+                      },
+                      {
+                        "area_code": "102",
+                        "area": "Iran (Islamic Republic of)"
+                      },
+                      {
+                        "area_code": "103",
+                        "area": "Iraq"
+                      },
+                      {
+                        "area_code": "106",
+                        "area": "Italy"
+                      },
+                      {
+                        "area_code": "107",
+                        "area": "C\u00f4te d'Ivoire"
+                      },
+                      {
+                        "area_code": "108",
+                        "area": "Kazakhstan"
+                      },
+                      {
+                        "area_code": "109",
+                        "area": "Jamaica"
+                      },
+                      {
+                        "area_code": "110",
+                        "area": "Japan"
+                      },
+                      {
+                        "area_code": "113",
+                        "area": "Kyrgyzstan"
+                      },
+                      {
+                        "area_code": "114",
+                        "area": "Kenya"
+                      },
+                      {
+                        "area_code": "115",
+                        "area": "Cambodia"
+                      },
+                      {
+                        "area_code": "116",
+                        "area": "Democratic People's Republic of Korea"
+                      },
+                      {
+                        "area_code": "117",
+                        "area": "Republic of Korea"
+                      },
+                      {
+                        "area_code": "120",
+                        "area": "Lao People's Democratic Republic"
+                      },
+                      {
+                        "area_code": "123",
+                        "area": "Liberia"
+                      },
+                      {
+                        "area_code": "129",
+                        "area": "Madagascar"
+                      },
+                      {
+                        "area_code": "130",
+                        "area": "Malawi"
+                      },
+                      {
+                        "area_code": "131",
+                        "area": "Malaysia"
+                      },
+                      {
+                        "area_code": "133",
+                        "area": "Mali"
+                      },
+                      {
+                        "area_code": "136",
+                        "area": "Mauritania"
+                      },
+                      {
+                        "area_code": "137",
+                        "area": "Mauritius"
+                      },
+                      {
+                        "area_code": "138",
+                        "area": "Mexico"
+                      },
+                      {
+                        "area_code": "143",
+                        "area": "Morocco"
+                      },
+                      {
+                        "area_code": "144",
+                        "area": "Mozambique"
+                      },
+                      {
+                        "area_code": "145",
+                        "area": "Micronesia (Federated States of)"
+                      },
+                      {
+                        "area_code": "149",
+                        "area": "Nepal"
+                      },
+                      {
+                        "area_code": "154",
+                        "area": "North Macedonia"
+                      },
+                      {
+                        "area_code": "157",
+                        "area": "Nicaragua"
+                      },
+                      {
+                        "area_code": "158",
+                        "area": "Niger"
+                      },
+                      {
+                        "area_code": "159",
+                        "area": "Nigeria"
+                      },
+                      {
+                        "area_code": "16",
+                        "area": "Bangladesh"
+                      },
+                      {
+                        "area_code": "164",
+                        "area": "Pacific Islands Trust Territory"
+                      },
+                      {
+                        "area_code": "165",
+                        "area": "Pakistan"
+                      },
+                      {
+                        "area_code": "166",
+                        "area": "Panama"
+                      },
+                      {
+                        "area_code": "168",
+                        "area": "Papua New Guinea"
+                      },
+                      {
+                        "area_code": "169",
+                        "area": "Paraguay"
+                      },
+                      {
+                        "area_code": "170",
+                        "area": "Peru"
+                      },
+                      {
+                        "area_code": "171",
+                        "area": "Philippines"
+                      },
+                      {
+                        "area_code": "174",
+                        "area": "Portugal"
+                      },
+                      {
+                        "area_code": "175",
+                        "area": "Guinea-Bissau"
+                      },
+                      {
+                        "area_code": "176",
+                        "area": "Timor-Leste"
+                      },
+                      {
+                        "area_code": "177",
+                        "area": "Puerto Rico"
+                      },
+                      {
+                        "area_code": "18",
+                        "area": "Bhutan"
+                      },
+                      {
+                        "area_code": "181",
+                        "area": "Zimbabwe"
+                      },
+                      {
+                        "area_code": "182",
+                        "area": "R\u00e9union"
+                      },
+                      {
+                        "area_code": "183",
+                        "area": "Romania"
+                      },
+                      {
+                        "area_code": "184",
+                        "area": "Rwanda"
+                      },
+                      {
+                        "area_code": "185",
+                        "area": "Russian Federation"
+                      },
+                      {
+                        "area_code": "19",
+                        "area": "Bolivia (Plurinational State of)"
+                      },
+                      {
+                        "area_code": "194",
+                        "area": "Saudi Arabia"
+                      },
+                      {
+                        "area_code": "195",
+                        "area": "Senegal"
+                      },
+                      {
+                        "area_code": "197",
+                        "area": "Sierra Leone"
+                      },
+                      {
+                        "area_code": "2",
+                        "area": "Afghanistan"
+                      },
+                      {
+                        "area_code": "201",
+                        "area": "Somalia"
+                      },
+                      {
+                        "area_code": "202",
+                        "area": "South Africa"
+                      },
+                      {
+                        "area_code": "203",
+                        "area": "Spain"
+                      },
+                      {
+                        "area_code": "206",
+                        "area": "Sudan (former)"
+                      },
+                      {
+                        "area_code": "207",
+                        "area": "Suriname"
+                      },
+                      {
+                        "area_code": "208",
+                        "area": "Tajikistan"
+                      },
+                      {
+                        "area_code": "209",
+                        "area": "Eswatini"
+                      },
+                      {
+                        "area_code": "21",
+                        "area": "Brazil"
+                      },
+                      {
+                        "area_code": "212",
+                        "area": "Syrian Arab Republic"
+                      },
+                      {
+                        "area_code": "213",
+                        "area": "Turkmenistan"
+                      },
+                      {
+                        "area_code": "214",
+                        "area": "China, Taiwan Province of"
+                      },
+                      {
+                        "area_code": "215",
+                        "area": "United Republic of Tanzania"
+                      },
+                      {
+                        "area_code": "216",
+                        "area": "Thailand"
+                      },
+                      {
+                        "area_code": "217",
+                        "area": "Togo"
+                      },
+                      {
+                        "area_code": "220",
+                        "area": "Trinidad and Tobago"
+                      },
+                      {
+                        "area_code": "223",
+                        "area": "T\u00fcrkiye"
+                      },
+                      {
+                        "area_code": "226",
+                        "area": "Uganda"
+                      },
+                      {
+                        "area_code": "228",
+                        "area": "USSR"
+                      },
+                      {
+                        "area_code": "23",
+                        "area": "Belize"
+                      },
+                      {
+                        "area_code": "230",
+                        "area": "Ukraine"
+                      },
+                      {
+                        "area_code": "231",
+                        "area": "United States of America"
+                      },
+                      {
+                        "area_code": "233",
+                        "area": "Burkina Faso"
+                      },
+                      {
+                        "area_code": "234",
+                        "area": "Uruguay"
+                      },
+                      {
+                        "area_code": "235",
+                        "area": "Uzbekistan"
+                      },
+                      {
+                        "area_code": "236",
+                        "area": "Venezuela (Bolivarian Republic of)"
+                      },
+                      {
+                        "area_code": "237",
+                        "area": "Viet Nam"
+                      },
+                      {
+                        "area_code": "238",
+                        "area": "Ethiopia"
+                      },
+                      {
+                        "area_code": "248",
+                        "area": "Yugoslav SFR"
+                      },
+                      {
+                        "area_code": "25",
+                        "area": "Solomon Islands"
+                      },
+                      {
+                        "area_code": "250",
+                        "area": "Democratic Republic of the Congo"
+                      },
+                      {
+                        "area_code": "251",
+                        "area": "Zambia"
+                      },
+                      {
+                        "area_code": "26",
+                        "area": "Brunei Darussalam"
+                      },
+                      {
+                        "area_code": "27",
+                        "area": "Bulgaria"
+                      },
+                      {
+                        "area_code": "276",
+                        "area": "Sudan"
+                      },
+                      {
+                        "area_code": "277",
+                        "area": "South Sudan"
+                      },
+                      {
+                        "area_code": "28",
+                        "area": "Myanmar"
+                      },
+                      {
+                        "area_code": "29",
+                        "area": "Burundi"
+                      },
+                      {
+                        "area_code": "3",
+                        "area": "Albania"
+                      },
+                      {
+                        "area_code": "32",
+                        "area": "Cameroon"
+                      },
+                      {
+                        "area_code": "351",
+                        "area": "China"
+                      },
+                      {
+                        "area_code": "37",
+                        "area": "Central African Republic"
+                      },
+                      {
+                        "area_code": "38",
+                        "area": "Sri Lanka"
+                      },
+                      {
+                        "area_code": "39",
+                        "area": "Chad"
+                      },
+                      {
+                        "area_code": "4",
+                        "area": "Algeria"
+                      },
+                      {
+                        "area_code": "40",
+                        "area": "Chile"
+                      },
+                      {
+                        "area_code": "41",
+                        "area": "China, mainland"
+                      },
+                      {
+                        "area_code": "44",
+                        "area": "Colombia"
+                      },
+                      {
+                        "area_code": "45",
+                        "area": "Comoros"
+                      },
+                      {
+                        "area_code": "46",
+                        "area": "Congo"
+                      },
+                      {
+                        "area_code": "48",
+                        "area": "Costa Rica"
+                      },
+                      {
+                        "area_code": "49",
+                        "area": "Cuba"
+                      },
+                      {
+                        "area_code": "5000",
+                        "area": "World"
+                      },
+                      {
+                        "area_code": "5100",
+                        "area": "Africa"
+                      },
+                      {
+                        "area_code": "5101",
+                        "area": "Eastern Africa"
+                      },
+                      {
+                        "area_code": "5102",
+                        "area": "Middle Africa"
+                      },
+                      {
+                        "area_code": "5103",
+                        "area": "Northern Africa"
+                      },
+                      {
+                        "area_code": "5104",
+                        "area": "Southern Africa"
+                      },
+                      {
+                        "area_code": "5105",
+                        "area": "Western Africa"
+                      },
+                      {
+                        "area_code": "52",
+                        "area": "Azerbaijan"
+                      },
+                      {
+                        "area_code": "5200",
+                        "area": "Americas"
+                      },
+                      {
+                        "area_code": "5203",
+                        "area": "Northern America"
+                      },
+                      {
+                        "area_code": "5204",
+                        "area": "Central America"
+                      },
+                      {
+                        "area_code": "5206",
+                        "area": "Caribbean"
+                      },
+                      {
+                        "area_code": "5207",
+                        "area": "South America"
+                      },
+                      {
+                        "area_code": "53",
+                        "area": "Benin"
+                      },
+                      {
+                        "area_code": "5300",
+                        "area": "Asia"
+                      },
+                      {
+                        "area_code": "5301",
+                        "area": "Central Asia"
+                      },
+                      {
+                        "area_code": "5302",
+                        "area": "Eastern Asia"
+                      },
+                      {
+                        "area_code": "5303",
+                        "area": "Southern Asia"
+                      },
+                      {
+                        "area_code": "5304",
+                        "area": "South-eastern Asia"
+                      },
+                      {
+                        "area_code": "5305",
+                        "area": "Western Asia"
+                      },
+                      {
+                        "area_code": "5400",
+                        "area": "Europe"
+                      },
+                      {
+                        "area_code": "5401",
+                        "area": "Eastern Europe"
+                      },
+                      {
+                        "area_code": "5403",
+                        "area": "Southern Europe"
+                      },
+                      {
+                        "area_code": "5404",
+                        "area": "Western Europe"
+                      },
+                      {
+                        "area_code": "5500",
+                        "area": "Oceania"
+                      },
+                      {
+                        "area_code": "5501",
+                        "area": "Australia and New Zealand"
+                      },
+                      {
+                        "area_code": "5502",
+                        "area": "Melanesia"
+                      },
+                      {
+                        "area_code": "5503",
+                        "area": "Micronesia"
+                      },
+                      {
+                        "area_code": "56",
+                        "area": "Dominican Republic"
+                      },
+                      {
+                        "area_code": "5707",
+                        "area": "European Union (27)"
+                      },
+                      {
+                        "area_code": "58",
+                        "area": "Ecuador"
+                      },
+                      {
+                        "area_code": "5801",
+                        "area": "Least Developed Countries (LDCs)"
+                      },
+                      {
+                        "area_code": "5802",
+                        "area": "Land Locked Developing Countries (LLDCs)"
+                      },
+                      {
+                        "area_code": "5803",
+                        "area": "Small Island Developing States (SIDS)"
+                      },
+                      {
+                        "area_code": "5815",
+                        "area": "Low Income Food Deficit Countries (LIFDCs)"
+                      },
+                      {
+                        "area_code": "5817",
+                        "area": "Net Food Importing Developing Countries (NFIDCs)"
+                      },
+                      {
+                        "area_code": "5848",
+                        "area": "Annex I countries"
+                      },
+                      {
+                        "area_code": "5849",
+                        "area": "Non-Annex I countries"
+                      },
+                      {
+                        "area_code": "5873",
+                        "area": "OECD"
+                      },
+                      {
+                        "area_code": "59",
+                        "area": "Egypt"
+                      },
+                      {
+                        "area_code": "60",
+                        "area": "El Salvador"
+                      },
+                      {
+                        "area_code": "66",
+                        "area": "Fiji"
+                      },
+                      {
+                        "area_code": "68",
+                        "area": "France"
+                      },
+                      {
+                        "area_code": "69",
+                        "area": "French Guiana"
+                      },
+                      {
+                        "area_code": "7",
+                        "area": "Angola"
+                      },
+                      {
+                        "area_code": "74",
+                        "area": "Gabon"
+                      },
+                      {
+                        "area_code": "75",
+                        "area": "Gambia"
+                      },
+                      {
+                        "area_code": "81",
+                        "area": "Ghana"
+                      },
+                      {
+                        "area_code": "84",
+                        "area": "Greece"
+                      },
+                      {
+                        "area_code": "89",
+                        "area": "Guatemala"
+                      },
+                      {
+                        "area_code": "9",
+                        "area": "Argentina"
+                      },
+                      {
+                        "area_code": "90",
+                        "area": "Guinea"
+                      },
+                      {
+                        "area_code": "91",
+                        "area": "Guyana"
+                      },
+                      {
+                        "area_code": "93",
+                        "area": "Haiti"
+                      },
+                      {
+                        "area_code": "95",
+                        "area": "Honduras"
+                      },
+                      {
+                        "area_code": "96",
+                        "area": "China, Hong Kong SAR"
+                      },
+                      {
+                        "area_code": "97",
+                        "area": "Hungary"
+                      }
+                    ],
+                    "measures": [
+                      {
+                        "table_code": "GT",
+                        "item": "Rice Cultivation",
+                        "element_code": "7225",
+                        "element": "Emissions (CH4)",
+                        "unit": "kt",
+                        "source_code": "3050",
+                        "source": "FAO TIER 1"
+                      },
+                      {
+                        "table_code": "GT",
+                        "item": "Rice Cultivation",
+                        "element_code": "7225",
+                        "element": "Emissions (CH4)",
+                        "unit": "kt",
+                        "source_code": "3051",
+                        "source": "UNFCCC"
+                      },
+                      {
+                        "table_code": "GT",
+                        "item": "Rice Cultivation",
+                        "element_code": "723113",
+                        "element": "Emissions (CO2eq) (AR5)",
+                        "unit": "kt",
+                        "source_code": "3050",
+                        "source": "FAO TIER 1"
+                      },
+                      {
+                        "table_code": "GT",
+                        "item": "Rice Cultivation",
+                        "element_code": "723113",
+                        "element": "Emissions (CO2eq) (AR5)",
+                        "unit": "kt",
+                        "source_code": "3051",
+                        "source": "UNFCCC"
+                      },
+                      {
+                        "table_code": "GT",
+                        "item": "Rice Cultivation",
+                        "element_code": "724413",
+                        "element": "Emissions (CO2eq) from CH4 (AR5)",
+                        "unit": "kt",
+                        "source_code": "3050",
+                        "source": "FAO TIER 1"
+                      },
+                      {
+                        "table_code": "GT",
+                        "item": "Rice Cultivation",
+                        "element_code": "724413",
+                        "element": "Emissions (CO2eq) from CH4 (AR5)",
+                        "unit": "kt",
+                        "source_code": "3051",
+                        "source": "UNFCCC"
+                      },
+                      {
+                        "table_code": "QI",
+                        "item": "Rice",
+                        "element_code": "432",
+                        "element": "Gross Production Index Number (2014-2016 = 100)",
+                        "unit": "",
+                        "source_code": "",
+                        "source": ""
+                      },
+                      {
+                        "table_code": "QI",
+                        "item": "Rice",
+                        "element_code": "434",
+                        "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+                        "unit": "",
+                        "source_code": "",
+                        "source": ""
+                      }
+                    ]
+                  }
+                },
+                "source_result_type": "SchedulerFailure",
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2Context_interpretation",
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-e8022518dfaa4d698af37df5119b173d",
+              "parent_execution_id": "run-d59ddce1cac8418c9c690ec8448735d2",
+              "children": [],
+              "status": "failed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "failed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "failed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "failed",
+  "interrupts": [],
+  "continuation": null
+}

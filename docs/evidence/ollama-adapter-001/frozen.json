@@ -1,0 +1,38 @@
+{
+  "sdk": "2.1.9",
+  "provider": "ollama-runtime",
+  "framework": "native",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "request_cap": 2,
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "item": {
+        "title": "Item",
+        "type": "string"
+      },
+      "element": {
+        "title": "Element",
+        "type": "string"
+      },
+      "unit": {
+        "title": "Unit",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "item",
+      "element",
+      "unit",
+      "year"
+    ],
+    "title": "StructuredQuery",
+    "type": "object"
+  }
+}

@@ -1,0 +1,312 @@
+[
+  {
+    "file": "exact-methane.flat.run.json",
+    "original_sha256": "5c28f4b1caac3efa4cd749ad87f27743fd62ec1776b1b7703b7080b5bab9a56b",
+    "actor_decision": {
+      "action": "incomplete",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": [
+      "'incomplete' is not one of ['select']",
+      "[] should be non-empty"
+    ]
+  },
+  {
+    "file": "exact-methane.hkb.run.json",
+    "original_sha256": "afe99d64e55a54e9c33f43fea00f1094cc769a76f1975312e19346354a16b156",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "exact-index.flat.run.json",
+    "original_sha256": "88eac463228683feee5a391e2600f25d49734c8976b59f7c676b2a9d79951516",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "exact-index.hkb.run.json",
+    "original_sha256": "32ca672e9ac4e961863b6f97b4dded37a8f95718bed9e086e071d02b18f19383",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "multi-country.flat.run.json",
+    "original_sha256": "a7c1e8b823e2b553a85e9fcc5017c4edd0be308289e0198b7e426c53f36f2aa3",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "multi-country.hkb.run.json",
+    "original_sha256": "96d70c1a0e7fc6724002f6bbc2c0c148d7591bf91a16db7c737358b68bd979e2",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "multi-year.flat.run.json",
+    "original_sha256": "05e6134f70b5f3bf189b91a8dd06a03a8d743d9a05f6723f8a454aad3dddfb82",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "multi-year.hkb.run.json",
+    "original_sha256": "7941022c338a8263221f366ee15b55fcd344fabaef109eb3150c5b2b86f68899",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "multi-context.flat.run.json",
+    "original_sha256": "a4dd6d0534a5c276d4deb492759f119c8d849f252c43bb1ea24ebaf5c74516f5",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "multi-context.hkb.run.json",
+    "original_sha256": "b5c2fe352d7e16556aae5339f64606e61f7ed521a8af9db96c1b8aec2276de5b",
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "ambiguous-emissions.flat.run.json",
+    "original_sha256": "4e1ea0095edf96cdce5fa981d3387d38fde219ca65cc1108d326c7990636fe5d",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "contract_violations": [
+      "'unresolved' is not one of ['clarify']",
+      "[] is too short",
+      "['c0', 'c1', 'c2'] is expected to be empty"
+    ]
+  },
+  {
+    "file": "ambiguous-emissions.hkb.run.json",
+    "original_sha256": "c0ff499fc76ce51f46503844c1eba182338810f273d4d922e21078eb60b86c79",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    },
+    "contract_violations": [
+      "'unresolved' is not one of ['clarify']",
+      "[] is too short",
+      "['c0', 'c1', 'c2'] is expected to be empty"
+    ]
+  },
+  {
+    "file": "ambiguous-index.flat.run.json",
+    "original_sha256": "ea4e49882b72f1d98edcfe4783a1339b80e881fa299ad26cb8f52663fde11dec",
+    "actor_decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "ambiguous-index.hkb.run.json",
+    "original_sha256": "dd001ca77501b8e4105bc5d04b031682105ed1d27193d2cdb4b38132d5dcc582",
+    "actor_decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": []
+    },
+    "contract_violations": []
+  },
+  {
+    "file": "missing-year.flat.run.json",
+    "original_sha256": "f94835b9971c503c35ddfbf783f0e245721754d745578eca981712ecabd1ff77",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": []
+    },
+    "contract_violations": [
+      "'unresolved' is not one of ['select']",
+      "[] should be non-empty"
+    ]
+  },
+  {
+    "file": "missing-year.hkb.run.json",
+    "original_sha256": "3c597832681e071985d1db848cad9e900f7b5c4441c78dd4ef4fc68d932cbf53",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ]
+    },
+    "contract_violations": [
+      "'unresolved' is not one of ['select']",
+      "[] should be non-empty",
+      "['ch4'] is expected to be empty"
+    ]
+  },
+  {
+    "file": "unavailable-unit.flat.run.json",
+    "original_sha256": "878606e5d7ffb259ec4b3fea830588ba5a89df2aa0e3fdb55eca592c9080507b",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4",
+        "USD",
+        "FAO TIER 1",
+        "2020"
+      ]
+    },
+    "contract_violations": [
+      "'USD' is not one of ['ch4']",
+      "'FAO TIER 1' is not one of ['ch4']",
+      "'2020' is not one of ['ch4']",
+      "['ch4', 'USD', 'FAO TIER 1', '2020'] is too long"
+    ]
+  },
+  {
+    "file": "unavailable-unit.hkb.run.json",
+    "original_sha256": "004b15bf7f062fe55236547991e223f7c09763126e92514d61c35b5f3a21d38b",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4",
+        "USD",
+        "FAO TIER 1",
+        "2020",
+        "rice cultivation"
+      ]
+    },
+    "contract_violations": [
+      "'USD' is not one of ['ch4']",
+      "'FAO TIER 1' is not one of ['ch4']",
+      "'2020' is not one of ['ch4']",
+      "'rice cultivation' is not one of ['ch4']",
+      "['ch4', 'USD', 'FAO TIER 1', '2020', 'rice cultivation'] is too long"
+    ]
+  },
+  {
+    "file": "unavailable-measure.flat.run.json",
+    "original_sha256": "86b369a5d02d944b656293559de24c1ab2c5a02067dd09e05e9b412554ac67ed",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "production_volume",
+        "production_value"
+      ]
+    },
+    "contract_violations": [
+      "'unresolved' is not one of ['incomplete']",
+      "[] should be non-empty"
+    ]
+  },
+  {
+    "file": "unavailable-measure.hkb.run.json",
+    "original_sha256": "ae7a616c5b8fd5e15fb280d66ef6d4ae5aa7001f70a3eecbfb2fbd4ffec4c423",
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "production_volume",
+        "production_value"
+      ]
+    },
+    "contract_violations": [
+      "'unresolved' is not one of ['incomplete']",
+      "[] should be non-empty"
+    ]
+  }
+]

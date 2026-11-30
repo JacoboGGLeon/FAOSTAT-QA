@@ -1,0 +1,1760 @@
+{
+  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+    "retrieval": {
+      "handle": "00659d6e73f64bd8a81b84ed9176d634",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1"
+              ]
+            },
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Viet Nam",
+            "measure": "ch4",
+            "options": [
+              "c1"
+            ]
+          },
+          {
+            "area": "Viet Nam",
+            "measure": "index_gross",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+        "c1": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f"
+      },
+      "input_bytes_upper_bound": 2533,
+      "input_budget_bytes": 3300,
+      "candidates_included": 2,
+      "schema_sha256": "f80aa6ad240e9c902128d2a1b34342c067899963ae6f2a98e58dd4a9392003bb",
+      "temporal_scope": {
+        "years": [
+          2021
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2021
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 755,
+        "completion_tokens": 41,
+        "prompt_tokens": 714,
+        "input_tokens": 714,
+        "output_tokens": 41,
+        "requests": 1,
+        "client_duration_ms": 3685.509,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Viet Nam",
+                "measure": "ch4",
+                "options": [
+                  "c1"
+                ]
+              },
+              {
+                "area": "Viet Nam",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-9246b53c305746be8260886f71ab3e03"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "00fe2a8740822afb4e8265ecc7e7776670e8208675aeb7789da029a151c83919",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-cf44000440414f6fab5eda2933292769",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "select",
+              "selected_ids": [
+                "c0",
+                "c1"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": []
+            },
+            "result_ref": "run-1e24b120b2dc40b4bf9060fc6045cfd3"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 755,
+            "completion_tokens": 41,
+            "prompt_tokens": 714,
+            "input_tokens": 714,
+            "output_tokens": 41,
+            "requests": 1,
+            "client_duration_ms": 3685.509,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-9246b53c305746be8260886f71ab3e03",
+          "parent_execution_id": "run-cf44000440414f6fab5eda2933292769",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "select",
+                "selected_ids": [
+                  "c0",
+                  "c1"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 755,
+                "completion_tokens": 41,
+                "prompt_tokens": 714,
+                "input_tokens": 714,
+                "output_tokens": 41,
+                "requests": 1,
+                "client_duration_ms": 3685.509,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-1e24b120b2dc40b4bf9060fc6045cfd3",
+              "parent_execution_id": "run-9246b53c305746be8260886f71ab3e03",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 755,
+                    "completion_tokens": 41,
+                    "prompt_tokens": 714,
+                    "input_tokens": 714,
+                    "output_tokens": 41,
+                    "requests": 1,
+                    "client_duration_ms": 3685.509,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 5148.768
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 5148.768
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                          "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Viet Nam",
+                            "measure": "ch4",
+                            "options": [
+                              "c1"
+                            ]
+                          },
+                          {
+                            "area": "Viet Nam",
+                            "measure": "index_gross",
+                            "options": [
+                              "c0"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-30783750dce74a0493bbd0c1c96616aa",
+                  "parent_execution_id": "run-1e24b120b2dc40b4bf9060fc6045cfd3",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+      "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+          "table_code": "QI",
+          "area_code": "237",
+          "area": "Viet Nam",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -11.76815424119039
+        },
+        {
+          "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+          "table_code": "GT",
+          "area_code": "237",
+          "area": "Viet Nam",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -9.377751790704703
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "237",
+          "area": "Viet Nam"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2021\" OR \"alongside\" OR \"fao\" OR \"gross\" OR \"index\" OR \"its\" OR \"kt\" OR \"methane\" OR \"nam\" OR \"production\" OR \"s\" OR \"show\" OR \"tier\" OR \"viet\"",
+        "area_codes": [
+          "237"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 2
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2021
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 755,
+    "completion_tokens": 41,
+    "prompt_tokens": 714,
+    "input_tokens": 714,
+    "output_tokens": 41,
+    "client_duration_ms": 3685.509
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-afaab48b066d4450b4e95aa1e1275b4f",
+      "run-326b64d0a14b4de0b5434e2ccaa10df5",
+      "run-8507859cadf4404d909992cc08382835"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 10820,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-6021b0c472c1458290cb198e6019d3b5",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "00659d6e73f64bd8a81b84ed9176d634",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "00659d6e73f64bd8a81b84ed9176d634",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-afaab48b066d4450b4e95aa1e1275b4f",
+      "parent_execution_id": "run-6021b0c472c1458290cb198e6019d3b5",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "00659d6e73f64bd8a81b84ed9176d634",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "00659d6e73f64bd8a81b84ed9176d634",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-ed07d1a9f44e4047915923240594467c",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "00659d6e73f64bd8a81b84ed9176d634",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index."
+            },
+            "tool_input": {
+              "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-9e1b80622c5b43c39847a073cffb1b3f",
+          "parent_execution_id": "run-afaab48b066d4450b4e95aa1e1275b4f",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "c38fc4f17ae0407382c4ebf69c7c268f",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "c38fc4f17ae0407382c4ebf69c7c268f",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-326b64d0a14b4de0b5434e2ccaa10df5",
+      "parent_execution_id": "run-6021b0c472c1458290cb198e6019d3b5",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "c38fc4f17ae0407382c4ebf69c7c268f",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "c38fc4f17ae0407382c4ebf69c7c268f",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-248c2d2f9a8a437ba847ec1313a43fdc",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+                "retrieval": {
+                  "handle": "00659d6e73f64bd8a81b84ed9176d634",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "c38fc4f17ae0407382c4ebf69c7c268f",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+              "retrieval": {
+                "handle": "00659d6e73f64bd8a81b84ed9176d634",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+              "retrieval": {
+                "handle": "00659d6e73f64bd8a81b84ed9176d634",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-e9c6903161d040dc90089d5569fc5268",
+          "parent_execution_id": "run-326b64d0a14b4de0b5434e2ccaa10df5",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1"
+                  ]
+                },
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Viet Nam",
+                "measure": "ch4",
+                "options": [
+                  "c1"
+                ]
+              },
+              {
+                "area": "Viet Nam",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+            "c1": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f"
+          },
+          "input_bytes_upper_bound": 2533,
+          "input_budget_bytes": 3300,
+          "candidates_included": 2,
+          "schema_sha256": "f80aa6ad240e9c902128d2a1b34342c067899963ae6f2a98e58dd4a9392003bb",
+          "temporal_scope": {
+            "years": [
+              2021
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+              "table_code": "QI",
+              "area_code": "237",
+              "area": "Viet Nam",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -11.76815424119039
+            },
+            {
+              "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+              "table_code": "GT",
+              "area_code": "237",
+              "area": "Viet Nam",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -9.377751790704703
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "237",
+              "area": "Viet Nam"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2021\" OR \"alongside\" OR \"fao\" OR \"gross\" OR \"index\" OR \"its\" OR \"kt\" OR \"methane\" OR \"nam\" OR \"production\" OR \"s\" OR \"show\" OR \"tier\" OR \"viet\"",
+            "area_codes": [
+              "237"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 2
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2021
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2021
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0",
+              "c1"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 755,
+            "completion_tokens": 41,
+            "prompt_tokens": 714,
+            "input_tokens": 714,
+            "output_tokens": 41,
+            "requests": 1,
+            "client_duration_ms": 3685.509,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Viet Nam",
+                    "measure": "ch4",
+                    "options": [
+                      "c1"
+                    ]
+                  },
+                  {
+                    "area": "Viet Nam",
+                    "measure": "index_gross",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-9246b53c305746be8260886f71ab3e03"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "00fe2a8740822afb4e8265ecc7e7776670e8208675aeb7789da029a151c83919",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-cf44000440414f6fab5eda2933292769",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-1e24b120b2dc40b4bf9060fc6045cfd3"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 755,
+                "completion_tokens": 41,
+                "prompt_tokens": 714,
+                "input_tokens": 714,
+                "output_tokens": 41,
+                "requests": 1,
+                "client_duration_ms": 3685.509,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-9246b53c305746be8260886f71ab3e03",
+              "parent_execution_id": "run-cf44000440414f6fab5eda2933292769",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 755,
+                    "completion_tokens": 41,
+                    "prompt_tokens": 714,
+                    "input_tokens": 714,
+                    "output_tokens": 41,
+                    "requests": 1,
+                    "client_duration_ms": 3685.509,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-1e24b120b2dc40b4bf9060fc6045cfd3",
+                  "parent_execution_id": "run-9246b53c305746be8260886f71ab3e03",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0",
+                          "c1"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 755,
+                        "completion_tokens": 41,
+                        "prompt_tokens": 714,
+                        "input_tokens": 714,
+                        "output_tokens": 41,
+                        "requests": 1,
+                        "client_duration_ms": 3685.509,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 5148.768
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 5148.768
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Viet Nam",
+                                "measure": "ch4",
+                                "options": [
+                                  "c1"
+                                ]
+                              },
+                              {
+                                "area": "Viet Nam",
+                                "measure": "index_gross",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-30783750dce74a0493bbd0c1c96616aa",
+                      "parent_execution_id": "run-1e24b120b2dc40b4bf9060fc6045cfd3",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+          "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 755,
+        "completion_tokens": 41,
+        "prompt_tokens": 714,
+        "input_tokens": 714,
+        "output_tokens": 41,
+        "requests": 1,
+        "client_duration_ms": 3685.509,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-8507859cadf4404d909992cc08382835",
+      "parent_execution_id": "run-6021b0c472c1458290cb198e6019d3b5",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0",
+              "c1"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 755,
+            "completion_tokens": 41,
+            "prompt_tokens": 714,
+            "input_tokens": 714,
+            "output_tokens": 41,
+            "requests": 1,
+            "client_duration_ms": 3685.509,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Viet Nam",
+                    "measure": "ch4",
+                    "options": [
+                      "c1"
+                    ]
+                  },
+                  {
+                    "area": "Viet Nam",
+                    "measure": "index_gross",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-9246b53c305746be8260886f71ab3e03"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "00fe2a8740822afb4e8265ecc7e7776670e8208675aeb7789da029a151c83919",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-cf44000440414f6fab5eda2933292769",
+          "parent_execution_id": "run-8507859cadf4404d909992cc08382835",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-1e24b120b2dc40b4bf9060fc6045cfd3"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 755,
+                "completion_tokens": 41,
+                "prompt_tokens": 714,
+                "input_tokens": 714,
+                "output_tokens": 41,
+                "requests": 1,
+                "client_duration_ms": 3685.509,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-9246b53c305746be8260886f71ab3e03",
+              "parent_execution_id": "run-cf44000440414f6fab5eda2933292769",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 755,
+                    "completion_tokens": 41,
+                    "prompt_tokens": 714,
+                    "input_tokens": 714,
+                    "output_tokens": 41,
+                    "requests": 1,
+                    "client_duration_ms": 3685.509,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-1e24b120b2dc40b4bf9060fc6045cfd3",
+                  "parent_execution_id": "run-9246b53c305746be8260886f71ab3e03",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0",
+                          "c1"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 755,
+                        "completion_tokens": 41,
+                        "prompt_tokens": 714,
+                        "input_tokens": 714,
+                        "output_tokens": 41,
+                        "requests": 1,
+                        "client_duration_ms": 3685.509,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 5148.768
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 5148.768
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Viet Nam\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c1\",\"GT\",\"Viet Nam\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Viet Nam",
+                                "measure": "ch4",
+                                "options": [
+                                  "c1"
+                                ]
+                              },
+                              {
+                                "area": "Viet Nam",
+                                "measure": "index_gross",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-30783750dce74a0493bbd0c1c96616aa",
+                      "parent_execution_id": "run-1e24b120b2dc40b4bf9060fc6045cfd3",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

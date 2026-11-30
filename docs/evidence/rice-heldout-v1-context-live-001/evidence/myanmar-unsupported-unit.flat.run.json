@@ -1,0 +1,1580 @@
+{
+  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+  },
+  "data": {
+    "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+    "retrieval": {
+      "handle": "025cf7191ce347a2a8dbfe2459c27137",
+      "count": 0,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "unresolved"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ch4"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Myanmar",
+            "measure": "ch4",
+            "options": []
+          }
+        ]
+      },
+      "mapping": {},
+      "input_bytes_upper_bound": 2048,
+      "input_budget_bytes": 3300,
+      "candidates_included": 0,
+      "schema_sha256": "2775216bc8b7166df9e0e2fc012b7c3bf018ee5394c387fd5237a4663e157895",
+      "temporal_scope": {
+        "years": [
+          2021
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ],
+      "years": [
+        2021
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+      },
+      "data": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 618,
+        "completion_tokens": 33,
+        "prompt_tokens": 585,
+        "input_tokens": 585,
+        "output_tokens": 33,
+        "requests": 1,
+        "client_duration_ms": 2027.353,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Myanmar",
+                "measure": "ch4",
+                "options": []
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-14b439aa15074683bff40ceb312b85aa"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "89515761f9d1c961f207d8769acedcde894cc7298b3c85086b096591db8afe72",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-b97a6515fbae4b82888161ec07e45c28",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+          },
+          "data": {
+            "output": {
+              "action": "unresolved",
+              "selected_ids": [],
+              "ambiguity_ids": [],
+              "unsupported": [
+                "ch4"
+              ]
+            },
+            "result_ref": "run-e715b4e561904d76b4632ac906f3be09"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 618,
+            "completion_tokens": 33,
+            "prompt_tokens": 585,
+            "input_tokens": 585,
+            "output_tokens": 33,
+            "requests": 1,
+            "client_duration_ms": 2027.353,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-14b439aa15074683bff40ceb312b85aa",
+          "parent_execution_id": "run-b97a6515fbae4b82888161ec07e45c28",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+              },
+              "data": {
+                "action": "unresolved",
+                "selected_ids": [],
+                "ambiguity_ids": [],
+                "unsupported": [
+                  "ch4"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 618,
+                "completion_tokens": 33,
+                "prompt_tokens": 585,
+                "input_tokens": 585,
+                "output_tokens": 33,
+                "requests": 1,
+                "client_duration_ms": 2027.353,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-e715b4e561904d76b4632ac906f3be09",
+              "parent_execution_id": "run-14b439aa15074683bff40ceb312b85aa",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 618,
+                    "completion_tokens": 33,
+                    "prompt_tokens": 585,
+                    "input_tokens": 585,
+                    "output_tokens": 33,
+                    "requests": 1,
+                    "client_duration_ms": 2027.353,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2275.027
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2275.027
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Myanmar",
+                            "measure": "ch4",
+                            "options": []
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-b338bd7356ca479a9a3586c0270f7f39",
+                  "parent_execution_id": "run-e715b4e561904d76b4632ac906f3be09",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [],
+      "entities": [
+        {
+          "area_code": "28",
+          "area": "Myanmar"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2021\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"kg\" OR \"myanmar\" OR \"s\" OR \"show\" OR \"tier\"",
+        "area_codes": [
+          "28"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 0
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2021
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 618,
+    "completion_tokens": 33,
+    "prompt_tokens": 585,
+    "input_tokens": 585,
+    "output_tokens": 33,
+    "client_duration_ms": 2027.353
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-ecf26e18f39143ddba0358970f55c1ef",
+      "run-fae2d4877abb4ef1b3e097929fb61d36",
+      "run-2188f19ca5db42d6a5c9f45a7e67fc0e"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 8788,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-73170224968d453c96f2f428522b5715",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "025cf7191ce347a2a8dbfe2459c27137",
+          "count": 0,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "025cf7191ce347a2a8dbfe2459c27137",
+          "count": 0,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-ecf26e18f39143ddba0358970f55c1ef",
+      "parent_execution_id": "run-73170224968d453c96f2f428522b5715",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "025cf7191ce347a2a8dbfe2459c27137",
+              "count": 0,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "025cf7191ce347a2a8dbfe2459c27137",
+              "count": 0,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-c9c7e83b94814ea48517b2e21513e993",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "025cf7191ce347a2a8dbfe2459c27137",
+                    "count": 0,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1."
+            },
+            "tool_input": {
+              "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-21960ac04ef946abbaf7c61bc0b9b769",
+          "parent_execution_id": "run-ecf26e18f39143ddba0358970f55c1ef",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "c61e0f547570406ba568ed67d56568af",
+          "count": 0
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "c61e0f547570406ba568ed67d56568af",
+          "count": 0
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-fae2d4877abb4ef1b3e097929fb61d36",
+      "parent_execution_id": "run-73170224968d453c96f2f428522b5715",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "c61e0f547570406ba568ed67d56568af",
+              "count": 0
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "c61e0f547570406ba568ed67d56568af",
+              "count": 0
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-43e51aae7e14412dad6691518c9855ef",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+                "retrieval": {
+                  "handle": "025cf7191ce347a2a8dbfe2459c27137",
+                  "count": 0,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "c61e0f547570406ba568ed67d56568af",
+                    "count": 0
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+              "retrieval": {
+                "handle": "025cf7191ce347a2a8dbfe2459c27137",
+                "count": 0,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+              "retrieval": {
+                "handle": "025cf7191ce347a2a8dbfe2459c27137",
+                "count": 0,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-9c3758e1af39494689df18a384c5d7e3",
+          "parent_execution_id": "run-fae2d4877abb4ef1b3e097929fb61d36",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "unresolved"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ch4"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Myanmar",
+                "measure": "ch4",
+                "options": []
+              }
+            ]
+          },
+          "mapping": {},
+          "input_bytes_upper_bound": 2048,
+          "input_budget_bytes": 3300,
+          "candidates_included": 0,
+          "schema_sha256": "2775216bc8b7166df9e0e2fc012b7c3bf018ee5394c387fd5237a4663e157895",
+          "temporal_scope": {
+            "years": [
+              2021
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [],
+          "entities": [
+            {
+              "area_code": "28",
+              "area": "Myanmar"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2021\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"kg\" OR \"myanmar\" OR \"s\" OR \"show\" OR \"tier\"",
+            "area_codes": [
+              "28"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 0
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ],
+          "years": [
+            2021
+          ]
+        },
+        "actor_decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ]
+        },
+        "temporal_scope": {
+          "years": [
+            2021
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "ch4"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 618,
+            "completion_tokens": 33,
+            "prompt_tokens": 585,
+            "input_tokens": 585,
+            "output_tokens": 33,
+            "requests": 1,
+            "client_duration_ms": 2027.353,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Myanmar",
+                    "measure": "ch4",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-14b439aa15074683bff40ceb312b85aa"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "89515761f9d1c961f207d8769acedcde894cc7298b3c85086b096591db8afe72",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-b97a6515fbae4b82888161ec07e45c28",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "ch4"
+                  ]
+                },
+                "result_ref": "run-e715b4e561904d76b4632ac906f3be09"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 618,
+                "completion_tokens": 33,
+                "prompt_tokens": 585,
+                "input_tokens": 585,
+                "output_tokens": 33,
+                "requests": 1,
+                "client_duration_ms": 2027.353,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-14b439aa15074683bff40ceb312b85aa",
+              "parent_execution_id": "run-b97a6515fbae4b82888161ec07e45c28",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 618,
+                    "completion_tokens": 33,
+                    "prompt_tokens": 585,
+                    "input_tokens": 585,
+                    "output_tokens": 33,
+                    "requests": 1,
+                    "client_duration_ms": 2027.353,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-e715b4e561904d76b4632ac906f3be09",
+                  "parent_execution_id": "run-14b439aa15074683bff40ceb312b85aa",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "ch4"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 618,
+                        "completion_tokens": 33,
+                        "prompt_tokens": 585,
+                        "input_tokens": 585,
+                        "output_tokens": 33,
+                        "requests": 1,
+                        "client_duration_ms": 2027.353,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2275.027
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2275.027
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Myanmar",
+                                "measure": "ch4",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-b338bd7356ca479a9a3586c0270f7f39",
+                      "parent_execution_id": "run-e715b4e561904d76b4632ac906f3be09",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 618,
+        "completion_tokens": 33,
+        "prompt_tokens": 585,
+        "input_tokens": 585,
+        "output_tokens": 33,
+        "requests": 1,
+        "client_duration_ms": 2027.353,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-2188f19ca5db42d6a5c9f45a7e67fc0e",
+      "parent_execution_id": "run-73170224968d453c96f2f428522b5715",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "ch4"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 618,
+            "completion_tokens": 33,
+            "prompt_tokens": 585,
+            "input_tokens": 585,
+            "output_tokens": 33,
+            "requests": 1,
+            "client_duration_ms": 2027.353,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Myanmar",
+                    "measure": "ch4",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-14b439aa15074683bff40ceb312b85aa"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "89515761f9d1c961f207d8769acedcde894cc7298b3c85086b096591db8afe72",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-b97a6515fbae4b82888161ec07e45c28",
+          "parent_execution_id": "run-2188f19ca5db42d6a5c9f45a7e67fc0e",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "ch4"
+                  ]
+                },
+                "result_ref": "run-e715b4e561904d76b4632ac906f3be09"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 618,
+                "completion_tokens": 33,
+                "prompt_tokens": 585,
+                "input_tokens": 585,
+                "output_tokens": 33,
+                "requests": 1,
+                "client_duration_ms": 2027.353,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-14b439aa15074683bff40ceb312b85aa",
+              "parent_execution_id": "run-b97a6515fbae4b82888161ec07e45c28",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 618,
+                    "completion_tokens": 33,
+                    "prompt_tokens": 585,
+                    "input_tokens": 585,
+                    "output_tokens": 33,
+                    "requests": 1,
+                    "client_duration_ms": 2027.353,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-e715b4e561904d76b4632ac906f3be09",
+                  "parent_execution_id": "run-14b439aa15074683bff40ceb312b85aa",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\"ch4\"]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "ch4"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 618,
+                        "completion_tokens": 33,
+                        "prompt_tokens": 585,
+                        "input_tokens": 585,
+                        "output_tokens": 33,
+                        "requests": 1,
+                        "client_duration_ms": 2027.353,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2275.027
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2275.027
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Myanmar",
+                                "measure": "ch4",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-b338bd7356ca479a9a3586c0270f7f39",
+                      "parent_execution_id": "run-e715b4e561904d76b4632ac906f3be09",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

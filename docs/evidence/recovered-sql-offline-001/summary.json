@@ -1,0 +1,316 @@
+{
+  "live_inference_requests": 0,
+  "fixture_not_model_accuracy": true,
+  "offline_tests": 73,
+  "identical_input_pairs": 10,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "input_sha256": "8d328d9d7b8ddf58c88ee1fd8ab42cc962bf40fbfe31dab0ddbd044253db5802",
+      "context_sha256": "fd6073ba8d64fcb98b8a0d9fd102fd1189789fde3bade25853f8cb403ba77d94",
+      "bytes": 1855,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "input_sha256": "8d328d9d7b8ddf58c88ee1fd8ab42cc962bf40fbfe31dab0ddbd044253db5802",
+      "context_sha256": "c22db0ac99a18e0043aa37037d4a012ef890913ffb2e6d04145b4d7eaff3664d",
+      "bytes": 1855,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "input_sha256": "f84963243f82b066d1159e56d35b5b2fb899edcfc8053d878a81d980416942d3",
+      "context_sha256": "3a18cf1efd1259124a532dab0ada0305b2f4f0c006a8d7e56618cc25e051b3ca",
+      "bytes": 1864,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "input_sha256": "f84963243f82b066d1159e56d35b5b2fb899edcfc8053d878a81d980416942d3",
+      "context_sha256": "11376f3e0391715642992403cf8b65a852860b8e58c958c191286120f26fdb84",
+      "bytes": 1864,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "input_sha256": "c6a30d3fab360dcd4ce04c667bf2a959ed3e08b3edf88921525d4f1076e65bea",
+      "context_sha256": "881a20dafa0722343a25b77906db3f490a6043818ed788b42fff97490273fad6",
+      "bytes": 2099,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?,?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "input_sha256": "c6a30d3fab360dcd4ce04c667bf2a959ed3e08b3edf88921525d4f1076e65bea",
+      "context_sha256": "6dd408d79c29669016bea6636eaf651a82b7bf4a453618c50aea56e8271968ef",
+      "bytes": 2099,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?,?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "input_sha256": "b82a4a0da065117303cc41ab563e7c95c40d2b17719230390710f557f625ef5b",
+      "context_sha256": "818c3e000f814cfb61584d82013f1390089afeb2a176448b30ee1f0e9e4f42b9",
+      "bytes": 1873,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2019,
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "input_sha256": "b82a4a0da065117303cc41ab563e7c95c40d2b17719230390710f557f625ef5b",
+      "context_sha256": "4d2438e75a97c577db1ee8afb6e44fa0239a2932f10c4a157fdc235fbc6623fd",
+      "bytes": 1873,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?,?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2019,
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "input_sha256": "42481705dabaa24258330c7b7a3f7b43f04e478bb59f7b81746b85ef4c8dd6d0",
+      "context_sha256": "e656d22ff692d1d8556998aa16c8e2b9ea239337a45bbb93d53b7ee51d929f81",
+      "bytes": 2175,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?,?) AND year IN (?)",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "input_sha256": "42481705dabaa24258330c7b7a3f7b43f04e478bb59f7b81746b85ef4c8dd6d0",
+      "context_sha256": "5b43a377af1ece7279bedaad6316ef22e092804369bacf3aae5b08a8b89f6245",
+      "bytes": 2175,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?,?) AND year IN (?)",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "input_sha256": "e64a1a47875e54c687a256ba46192eb9f1960153741c8a36901cd80a4b63c569",
+      "context_sha256": "55cdd68fa929c771f75f9314e9ab27494a8246ae00351ce98278b846399fd901",
+      "bytes": 2337,
+      "fixture_draft": {
+        "action": "clarify",
+        "sql": "",
+        "parameters": []
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "input_sha256": "e64a1a47875e54c687a256ba46192eb9f1960153741c8a36901cd80a4b63c569",
+      "context_sha256": "01d27b7e52dfc27e190fcff62f3c9c40b5415b3c5dd78aaf42d3563cead42351",
+      "bytes": 2337,
+      "fixture_draft": {
+        "action": "clarify",
+        "sql": "",
+        "parameters": []
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "input_sha256": "551717b56099a56629bcbd92f3bd8cfe667c15e89c56bd69ce29e4ac818c8662",
+      "context_sha256": "f07d355e5f628ac0a833aa64b39b39e56ee914d12a65679de43dbff7e5a66a8b",
+      "bytes": 2108,
+      "fixture_draft": {
+        "action": "clarify",
+        "sql": "",
+        "parameters": []
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "input_sha256": "551717b56099a56629bcbd92f3bd8cfe667c15e89c56bd69ce29e4ac818c8662",
+      "context_sha256": "7a6348b27270fd0859d8d5a5af51fb45c264da8d4b4fdb2bcabebd43b4336f3f",
+      "bytes": 2108,
+      "fixture_draft": {
+        "action": "clarify",
+        "sql": "",
+        "parameters": []
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "input_sha256": "661b29af3d6e012ca450e01da3b4bb116fdbb8abe2c0dbbcce1e2381cd904437",
+      "context_sha256": "99394c8c184e049f18f86db4e2a72ee06b15744af5267173b027359762b23e53",
+      "bytes": 1855,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          1800
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "input_sha256": "661b29af3d6e012ca450e01da3b4bb116fdbb8abe2c0dbbcce1e2381cd904437",
+      "context_sha256": "e825dd4e4a8f5701741ba5d7087ad81a3c1a3266c4c9efc5c913964816945e46",
+      "bytes": 1855,
+      "fixture_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          1800
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "input_sha256": "4c50e317a5af203b68db3ed25ae76e6c08e1bc5ecf66b9107c7dae9621469c08",
+      "context_sha256": "8126b0a7dbefe94bcaf93bb1549b8b9094c4a7674cf63cbb184159d7f8e9e984",
+      "bytes": 1637,
+      "fixture_draft": {
+        "action": "unresolved",
+        "sql": "",
+        "parameters": []
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "input_sha256": "4c50e317a5af203b68db3ed25ae76e6c08e1bc5ecf66b9107c7dae9621469c08",
+      "context_sha256": "280bd12ab796cd803b40ec9ef0a3c1c9d078f0ea8fe1b80542eaec76023b3fe4",
+      "bytes": 1637,
+      "fixture_draft": {
+        "action": "unresolved",
+        "sql": "",
+        "parameters": []
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "input_sha256": "2cd6505d566fde1e727874ea81e2603e03b8c3a95fb0300a0a40e071cac36155",
+      "context_sha256": "aca4a08bce523984db45e2a5b6364eb34abd98fe6ced83d90e838453a04c02b5",
+      "bytes": 1966,
+      "fixture_draft": {
+        "action": "incomplete",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "input_sha256": "2cd6505d566fde1e727874ea81e2603e03b8c3a95fb0300a0a40e071cac36155",
+      "context_sha256": "4fed55b1262a0093de291819c2b34cc81e50670688090fb2d8606caa51fbe639",
+      "bytes": 1966,
+      "fixture_draft": {
+        "action": "incomplete",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "fixture_rows_exact": true
+    }
+  ]
+}

@@ -1,0 +1,1688 @@
+{
+  "composition": "recovered-context-sql-v3-compiled-selection",
+  "sdk": "2.1.9",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runtime": {
+    "max_turns": 1,
+    "max_tool_calls": 1,
+    "timeout_s": 150,
+    "max_concurrency": 1,
+    "max_retries": 0,
+    "backoff_s": 0.0,
+    "provider": "ollama-runtime",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "region": null,
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "max_tokens": 512
+  },
+  "request_cap": 20,
+  "input_budget_bytes": 3300,
+  "instructions": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.",
+  "schema_template": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "query",
+          "clarify",
+          "unresolved",
+          "incomplete"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "parameter_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Parameter Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "action",
+      "parameter_refs"
+    ],
+    "title": "SQLSelectionPlan",
+    "type": "object"
+  },
+  "binding_implementation_sha256": "f73cd6dbb37aad9e893e7eefba017a9863951bdbce97a8ed5771994ef8c70def",
+  "reference_sha256": "253daab9d5a99c96e410bdc05a11fb78c90eeb22ed79a9ef6180f2be15644a85",
+  "source_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "parent_context_frozen_sha256": "c0125bd340ee6124164c5c24aff30f66047eb47a0a9bf3a6726b0c25f8985192",
+  "generator_implementation_sha256": "b86612d78e3aa47e0cf774a8f0ecf01ae2eaeaae3808738d9a9932201c069fec",
+  "inputs": [
+    {
+      "case_id": "viet-nam-cross-table",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Viet Nam",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Viet Nam",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2021
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+        "resolution": "select",
+        "years": [
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+            "area": "Viet Nam",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+            "area": "Viet Nam",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "s1": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+        "y0": 2021
+      },
+      "context_sha256": "533e8729bfa2acd8c5e47b8fc5490d6f9ecaf68d760b44e654d1e45b6ac54a89",
+      "input_sha256": "a03d215c052242d947a13acb4fb724b5fc347b880857188f9b1a518cf6f6bb7a"
+    },
+    {
+      "case_id": "viet-nam-cross-table",
+      "method": "flat",
+      "payload": {
+        "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Viet Nam",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Viet Nam",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2021
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+        "resolution": "select",
+        "years": [
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+            "area": "Viet Nam",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+            "area": "Viet Nam",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "s1": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+        "y0": 2021
+      },
+      "context_sha256": "ec2b51e0a8711d69713f54ae26e3f230120f326b8f640e947c5fd60cbf2f6660",
+      "input_sha256": "a03d215c052242d947a13acb4fb724b5fc347b880857188f9b1a518cf6f6bb7a"
+    },
+    {
+      "case_id": "bangladesh-two-years",
+      "method": "flat",
+      "payload": {
+        "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Bangladesh",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2017,
+          "y1": 2021
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0",
+                "y1"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2017,
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+            "area": "Bangladesh",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+        "y0": 2017,
+        "y1": 2021
+      },
+      "context_sha256": "61691f315fca05d649f6bc1aa403c08c8148ae0527122f19d8779e2f642b9175",
+      "input_sha256": "4830f34511b5139cd787be41f57971864563bcd7901c74b530e4b0999034503d"
+    },
+    {
+      "case_id": "bangladesh-two-years",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Bangladesh",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2017,
+          "y1": 2021
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0",
+                "y1"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+        "resolution": "select",
+        "years": [
+          2017,
+          2021
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+            "area": "Bangladesh",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+        "y0": 2017,
+        "y1": 2021
+      },
+      "context_sha256": "ed99843ee67a349efc6addba5ffdd5744e646fddc0adc18b4337af40ff642e66",
+      "input_sha256": "4830f34511b5139cd787be41f57971864563bcd7901c74b530e4b0999034503d"
+    },
+    {
+      "case_id": "philippines-index",
+      "method": "hkb",
+      "payload": {
+        "question": "What was the Philippines rice per capita production index in 2018?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Philippines",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2018
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What was the Philippines rice per capita production index in 2018?",
+        "resolution": "select",
+        "years": [
+          2018
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+            "area": "Philippines",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+        "y0": 2018
+      },
+      "context_sha256": "7caf9ff911e05487fa35e117f3c85f286eb3f78a37f380e4d7642d82096f341d",
+      "input_sha256": "ea4bde4301b08e53c1315cbfcdb5b165d0a2d698a765ba270c7356771df8dd48"
+    },
+    {
+      "case_id": "philippines-index",
+      "method": "flat",
+      "payload": {
+        "question": "What was the Philippines rice per capita production index in 2018?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Philippines",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2018
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What was the Philippines rice per capita production index in 2018?",
+        "resolution": "select",
+        "years": [
+          2018
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+            "area": "Philippines",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+        "y0": 2018
+      },
+      "context_sha256": "34db140d5df453d0eb854e0d722997cff76f5eca9908b3d6247150401931cf31",
+      "input_sha256": "ea4bde4301b08e53c1315cbfcdb5b165d0a2d698a765ba270c7356771df8dd48"
+    },
+    {
+      "case_id": "australia-source",
+      "method": "flat",
+      "payload": {
+        "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Australia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          }
+        ],
+        "year_refs": {
+          "y0": 2017
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+        "resolution": "select",
+        "years": [
+          2017
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+            "area": "Australia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+        "y0": 2017
+      },
+      "context_sha256": "addaea858257bb7fa16a07dc95019a6074e649ee267923403851f27d176767a6",
+      "input_sha256": "ac32e34eb5da3d134df591b58b59025a888f1664b541dc0829932ffd7fe6c4e1"
+    },
+    {
+      "case_id": "australia-source",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Australia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          }
+        ],
+        "year_refs": {
+          "y0": 2017
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+        "resolution": "select",
+        "years": [
+          2017
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+            "area": "Australia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+        "y0": 2017
+      },
+      "context_sha256": "07b5e97f53f095e6813e52571b9803ffe4520112da12c2f306cd3fc25d6a805a",
+      "input_sha256": "ac32e34eb5da3d134df591b58b59025a888f1664b541dc0829932ffd7fe6c4e1"
+    },
+    {
+      "case_id": "pakistan-unspecified-emissions",
+      "method": "hkb",
+      "payload": {
+        "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Pakistan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s2",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2022
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+            "area": "Pakistan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+        "s1": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+        "s2": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+        "y0": 2022
+      },
+      "context_sha256": "a94f4b686afdcfafb9a3441693be51e81289d914405fad1f6c73890c43935e9f",
+      "input_sha256": "e9ec96c88e618a6139018687195dc1af019da740f47ce4ae944e6132feda89a2"
+    },
+    {
+      "case_id": "pakistan-unspecified-emissions",
+      "method": "flat",
+      "payload": {
+        "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Pakistan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s2",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2022
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+            "area": "Pakistan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+            "area": "Pakistan",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+        "s1": "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+        "s2": "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c",
+        "y0": 2022
+      },
+      "context_sha256": "075e7c2cd752fc69f4a2bcb02fae177769fdaed506a13d7881a1555365322e84",
+      "input_sha256": "e9ec96c88e618a6139018687195dc1af019da740f47ce4ae944e6132feda89a2"
+    },
+    {
+      "case_id": "korea-unspecified-index",
+      "method": "flat",
+      "payload": {
+        "question": "For 2022, what was the Republic of Korea rice production index?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Republic of Korea",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Republic of Korea",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2022
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2022, what was the Republic of Korea rice production index?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+            "area": "Republic of Korea",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+            "area": "Republic of Korea",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+        "s1": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+        "y0": 2022
+      },
+      "context_sha256": "2580f530a45468961c4aa114256ca644171a138414753b688e8e4deeaccd144d",
+      "input_sha256": "afe2eb2cbf108887089a58a323f69e8df27e7ea21235b29c579c8ad7cd3e95d8"
+    },
+    {
+      "case_id": "korea-unspecified-index",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2022, what was the Republic of Korea rice production index?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Republic of Korea",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Republic of Korea",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2022
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2022, what was the Republic of Korea rice production index?",
+        "resolution": "clarify",
+        "years": [
+          2022
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+            "area": "Republic of Korea",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+            "area": "Republic of Korea",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+        "s1": "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a",
+        "y0": 2022
+      },
+      "context_sha256": "3d02d12c1120b6343e489face4ac4bb5e9ef17bdf4bf7cfd5ccbab8e28fa1fd7",
+      "input_sha256": "afe2eb2cbf108887089a58a323f69e8df27e7ea21235b29c579c8ad7cd3e95d8"
+    },
+    {
+      "case_id": "cambodia-co2eq-variants",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2016
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "years": [
+          2016
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+        "s1": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+        "y0": 2016
+      },
+      "context_sha256": "b8f6c2cae3698522f49d7b4b4ea15e1aba823323fc2cb736c39958d7095ec18a",
+      "input_sha256": "5cfcb46f5ccbd0af611d6a37a8bde91fbc5cb49c29f66c490b305e0f060e88b9"
+    },
+    {
+      "case_id": "cambodia-co2eq-variants",
+      "method": "flat",
+      "payload": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2016
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "years": [
+          2016
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+        "s1": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+        "y0": 2016
+      },
+      "context_sha256": "6f3b4ef6344b3d120f95a7d9f3c13c1ffac910844aa522ea06257c8dd0b37f5f",
+      "input_sha256": "5cfcb46f5ccbd0af611d6a37a8bde91fbc5cb49c29f66c490b305e0f060e88b9"
+    },
+    {
+      "case_id": "myanmar-unsupported-unit",
+      "method": "flat",
+      "payload": {
+        "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+        "resolution": "unresolved",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [],
+        "year_refs": {
+          "y0": 2021
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "unresolved"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+        "resolution": "unresolved",
+        "years": [
+          2021
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": []
+      },
+      "bindings": {
+        "y0": 2021
+      },
+      "context_sha256": "19f7325814e043768342ca71c31af3a964a9dfa2f82b8886d975042a19e9ed4b",
+      "input_sha256": "4148f750fe821c27373ab7a9f6018371cebc754e0670cfecfd326f2363079b7e"
+    },
+    {
+      "case_id": "myanmar-unsupported-unit",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+        "resolution": "unresolved",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [],
+        "year_refs": {
+          "y0": 2021
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "unresolved"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+        "resolution": "unresolved",
+        "years": [
+          2021
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": []
+      },
+      "bindings": {
+        "y0": 2021
+      },
+      "context_sha256": "da2489345a98b9c024809ee0122ac06bd7887e04a267d0175a7adb0c00447345",
+      "input_sha256": "4148f750fe821c27373ab7a9f6018371cebc754e0670cfecfd326f2363079b7e"
+    },
+    {
+      "case_id": "nepal-partial",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2015
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "years": [
+          2015
+        ],
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+        "y0": 2015
+      },
+      "context_sha256": "1ddcf000b23c3b9aed89613e2af9e50a522b695c0ea3c67e6744edd4a85e8141",
+      "input_sha256": "c41273892d88cb82aeca02ce68dbb91fba7e47fca75e8bb6490a7d989c068cd1"
+    },
+    {
+      "case_id": "nepal-partial",
+      "method": "flat",
+      "payload": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2015
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "years": [
+          2015
+        ],
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+        "y0": 2015
+      },
+      "context_sha256": "22da2ef212dbec2d909e30af7d42d420a5e4fd853124546fa5bea8e9dbfdafe3",
+      "input_sha256": "c41273892d88cb82aeca02ce68dbb91fba7e47fca75e8bb6490a7d989c068cd1"
+    },
+    {
+      "case_id": "egypt-missing-year",
+      "method": "flat",
+      "payload": {
+        "question": "What was Egypt's rice gross production index in 1801?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Egypt",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 1801
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What was Egypt's rice gross production index in 1801?",
+        "resolution": "select",
+        "years": [
+          1801
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+            "area": "Egypt",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+        "y0": 1801
+      },
+      "context_sha256": "dec55231d3183fd223bdc3de49633404e45fa9a3da6467405dd5029121523b2d",
+      "input_sha256": "0734663a5eceebe7119b09c3548e74668fbddeec169c74c2e8a8b87d5c589412"
+    },
+    {
+      "case_id": "egypt-missing-year",
+      "method": "hkb",
+      "payload": {
+        "question": "What was Egypt's rice gross production index in 1801?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Egypt",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 1801
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What was Egypt's rice gross production index in 1801?",
+        "resolution": "select",
+        "years": [
+          1801
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+            "area": "Egypt",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625",
+        "y0": 1801
+      },
+      "context_sha256": "5bc397f2e306344b7103761b0da0ae042083cc2b9017407e972cf1922fc33759",
+      "input_sha256": "0734663a5eceebe7119b09c3548e74668fbddeec169c74c2e8a8b87d5c589412"
+    }
+  ],
+  "scope": "Twenty independent common selection-plan actor calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers."
+}

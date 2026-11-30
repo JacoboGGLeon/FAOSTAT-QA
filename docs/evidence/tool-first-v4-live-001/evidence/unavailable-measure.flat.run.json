@@ -1,0 +1,1651 @@
+{
+  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+  },
+  "data": {
+    "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+    "retrieval": {
+      "handle": "daba8472589c4cd2909c181683bb6aeb",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Mexico",
+            "measure": "ch4",
+            "options": [
+              "c0"
+            ]
+          },
+          {
+            "area": "Mexico",
+            "measure": "production_volume",
+            "options": []
+          },
+          {
+            "area": "Mexico",
+            "measure": "production_value",
+            "options": []
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      },
+      "input_bytes_upper_bound": 2500,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "production_volume",
+        "production_value"
+      ],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": false,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+      },
+      "data": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "production_volume",
+          "production_value"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 704,
+        "completion_tokens": 42,
+        "prompt_tokens": 662,
+        "input_tokens": 662,
+        "output_tokens": 42,
+        "requests": 1,
+        "client_duration_ms": 2335.782,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Mexico",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Mexico",
+                "measure": "production_volume",
+                "options": []
+              },
+              {
+                "area": "Mexico",
+                "measure": "production_value",
+                "options": []
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-7db2b9e080d1414b8773d75813332efa"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "c3c069290e6e1f214d1f74b1722c17987a6d0bdf8f31cb27b32ec8bae4a5e717",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-1e5f97b446cf44788e939bc3f99b88af",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+          },
+          "data": {
+            "output": {
+              "action": "unresolved",
+              "selected_ids": [],
+              "ambiguity_ids": [],
+              "unsupported": [
+                "production_volume",
+                "production_value"
+              ]
+            },
+            "result_ref": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 704,
+            "completion_tokens": 42,
+            "prompt_tokens": 662,
+            "input_tokens": 662,
+            "output_tokens": 42,
+            "requests": 1,
+            "client_duration_ms": 2335.782,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-7db2b9e080d1414b8773d75813332efa",
+          "parent_execution_id": "run-1e5f97b446cf44788e939bc3f99b88af",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+              },
+              "data": {
+                "action": "unresolved",
+                "selected_ids": [],
+                "ambiguity_ids": [],
+                "unsupported": [
+                  "production_volume",
+                  "production_value"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 704,
+                "completion_tokens": 42,
+                "prompt_tokens": 662,
+                "input_tokens": 662,
+                "output_tokens": 42,
+                "requests": 1,
+                "client_duration_ms": 2335.782,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735",
+              "parent_execution_id": "run-7db2b9e080d1414b8773d75813332efa",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "production_volume",
+                      "production_value"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 704,
+                    "completion_tokens": 42,
+                    "prompt_tokens": 662,
+                    "input_tokens": 662,
+                    "output_tokens": 42,
+                    "requests": 1,
+                    "client_duration_ms": 2335.782,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2580.434
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2580.434
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Mexico",
+                            "measure": "ch4",
+                            "options": [
+                              "c0"
+                            ]
+                          },
+                          {
+                            "area": "Mexico",
+                            "measure": "production_volume",
+                            "options": []
+                          },
+                          {
+                            "area": "Mexico",
+                            "measure": "production_value",
+                            "options": []
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-d12eaf0095464bc1bf63a4cc736e3a4b",
+                  "parent_execution_id": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.525259487249677
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"kt\" OR \"mexico\" OR \"production\" OR \"s\" OR \"snapshot\" OR \"t\" OR \"this\" OR \"tier\" OR \"usd\" OR \"value\" OR \"volume\"",
+        "area_codes": [
+          "138"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "production_volume",
+        "production_value"
+      ]
+    },
+    "validation_errors": [
+      "Decision action contradicts metadata obligations"
+    ]
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 704,
+    "completion_tokens": 42,
+    "prompt_tokens": 662,
+    "input_tokens": 662,
+    "output_tokens": 42,
+    "client_duration_ms": 2335.782
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-cf69007db00f4734b736286248eaa29d",
+      "run-248dca3b931d4b3783cb4a59e67d57ca",
+      "run-ed09cf90998e4ecea348993dd4c009b0"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope",
+      "validation_errors"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 10245,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-62f329e502374f429067f6a836a3e5e1",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "daba8472589c4cd2909c181683bb6aeb",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "daba8472589c4cd2909c181683bb6aeb",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-cf69007db00f4734b736286248eaa29d",
+      "parent_execution_id": "run-62f329e502374f429067f6a836a3e5e1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "daba8472589c4cd2909c181683bb6aeb",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "daba8472589c4cd2909c181683bb6aeb",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-85c4f51c101746caac2bdaf732ff67f4",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "daba8472589c4cd2909c181683bb6aeb",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+            },
+            "tool_input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-961a3f92117c45f381a17891db32f7c9",
+          "parent_execution_id": "run-cf69007db00f4734b736286248eaa29d",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "fb68dd5265f547c3b1cc399f6bed00df",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "fb68dd5265f547c3b1cc399f6bed00df",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-248dca3b931d4b3783cb4a59e67d57ca",
+      "parent_execution_id": "run-62f329e502374f429067f6a836a3e5e1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "fb68dd5265f547c3b1cc399f6bed00df",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "fb68dd5265f547c3b1cc399f6bed00df",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-1bd6f8cf5f7c4cd8ab7060a820dfde7c",
+              "name": "compact_candidates",
+              "input": {
+                "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                "retrieval": {
+                  "handle": "daba8472589c4cd2909c181683bb6aeb",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "fb68dd5265f547c3b1cc399f6bed00df",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "retrieval": {
+                "handle": "daba8472589c4cd2909c181683bb6aeb",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "retrieval": {
+                "handle": "daba8472589c4cd2909c181683bb6aeb",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-bbe891ae4ac346b9af9179d0b1a9366d",
+          "parent_execution_id": "run-248dca3b931d4b3783cb4a59e67d57ca",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+      },
+      "data": {
+        "model_ok": false,
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "production_volume",
+            "production_value"
+          ],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "production_volume",
+            "production_value"
+          ]
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Mexico",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Mexico",
+                "measure": "production_volume",
+                "options": []
+              },
+              {
+                "area": "Mexico",
+                "measure": "production_value",
+                "options": []
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+          },
+          "input_bytes_upper_bound": 2500,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.525259487249677
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"kt\" OR \"mexico\" OR \"production\" OR \"s\" OR \"snapshot\" OR \"t\" OR \"this\" OR \"tier\" OR \"usd\" OR \"value\" OR \"volume\"",
+            "area_codes": [
+              "138"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "model_evidence": {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "production_volume",
+              "production_value"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 704,
+            "completion_tokens": 42,
+            "prompt_tokens": 662,
+            "input_tokens": 662,
+            "output_tokens": 42,
+            "requests": 1,
+            "client_duration_ms": 2335.782,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Mexico",
+                    "measure": "ch4",
+                    "options": [
+                      "c0"
+                    ]
+                  },
+                  {
+                    "area": "Mexico",
+                    "measure": "production_volume",
+                    "options": []
+                  },
+                  {
+                    "area": "Mexico",
+                    "measure": "production_value",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-7db2b9e080d1414b8773d75813332efa"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "c3c069290e6e1f214d1f74b1722c17987a6d0bdf8f31cb27b32ec8bae4a5e717",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-1e5f97b446cf44788e939bc3f99b88af",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "production_volume",
+                    "production_value"
+                  ]
+                },
+                "result_ref": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 704,
+                "completion_tokens": 42,
+                "prompt_tokens": 662,
+                "input_tokens": 662,
+                "output_tokens": 42,
+                "requests": 1,
+                "client_duration_ms": 2335.782,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-7db2b9e080d1414b8773d75813332efa",
+              "parent_execution_id": "run-1e5f97b446cf44788e939bc3f99b88af",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "production_volume",
+                      "production_value"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 704,
+                    "completion_tokens": 42,
+                    "prompt_tokens": 662,
+                    "input_tokens": 662,
+                    "output_tokens": 42,
+                    "requests": 1,
+                    "client_duration_ms": 2335.782,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735",
+                  "parent_execution_id": "run-7db2b9e080d1414b8773d75813332efa",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "production_volume",
+                          "production_value"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 704,
+                        "completion_tokens": 42,
+                        "prompt_tokens": 662,
+                        "input_tokens": 662,
+                        "output_tokens": 42,
+                        "requests": 1,
+                        "client_duration_ms": 2335.782,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2580.434
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2580.434
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Mexico",
+                                "measure": "ch4",
+                                "options": [
+                                  "c0"
+                                ]
+                              },
+                              {
+                                "area": "Mexico",
+                                "measure": "production_volume",
+                                "options": []
+                              },
+                              {
+                                "area": "Mexico",
+                                "measure": "production_value",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-d12eaf0095464bc1bf63a4cc736e3a4b",
+                      "parent_execution_id": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [],
+        "validation_errors": [
+          "Decision action contradicts metadata obligations"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 704,
+        "completion_tokens": 42,
+        "prompt_tokens": 662,
+        "input_tokens": 662,
+        "output_tokens": 42,
+        "requests": 1,
+        "client_duration_ms": 2335.782,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-ed09cf90998e4ecea348993dd4c009b0",
+      "parent_execution_id": "run-62f329e502374f429067f6a836a3e5e1",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+          },
+          "data": {
+            "action": "unresolved",
+            "selected_ids": [],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "production_volume",
+              "production_value"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 704,
+            "completion_tokens": 42,
+            "prompt_tokens": 662,
+            "input_tokens": 662,
+            "output_tokens": 42,
+            "requests": 1,
+            "client_duration_ms": 2335.782,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Mexico",
+                    "measure": "ch4",
+                    "options": [
+                      "c0"
+                    ]
+                  },
+                  {
+                    "area": "Mexico",
+                    "measure": "production_volume",
+                    "options": []
+                  },
+                  {
+                    "area": "Mexico",
+                    "measure": "production_value",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-7db2b9e080d1414b8773d75813332efa"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "c3c069290e6e1f214d1f74b1722c17987a6d0bdf8f31cb27b32ec8bae4a5e717",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-1e5f97b446cf44788e939bc3f99b88af",
+          "parent_execution_id": "run-ed09cf90998e4ecea348993dd4c009b0",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "unresolved",
+                  "selected_ids": [],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "production_volume",
+                    "production_value"
+                  ]
+                },
+                "result_ref": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 704,
+                "completion_tokens": 42,
+                "prompt_tokens": 662,
+                "input_tokens": 662,
+                "output_tokens": 42,
+                "requests": 1,
+                "client_duration_ms": 2335.782,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-7db2b9e080d1414b8773d75813332efa",
+              "parent_execution_id": "run-1e5f97b446cf44788e939bc3f99b88af",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "unresolved",
+                    "selected_ids": [],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "production_volume",
+                      "production_value"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 704,
+                    "completion_tokens": 42,
+                    "prompt_tokens": 662,
+                    "input_tokens": 662,
+                    "output_tokens": 42,
+                    "requests": 1,
+                    "client_duration_ms": 2335.782,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735",
+                  "parent_execution_id": "run-7db2b9e080d1414b8773d75813332efa",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"unresolved\",\n  \"selected_ids\": [],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\",\n    \"production_value\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "unresolved",
+                        "selected_ids": [],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "production_volume",
+                          "production_value"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 704,
+                        "completion_tokens": 42,
+                        "prompt_tokens": 662,
+                        "input_tokens": 662,
+                        "output_tokens": 42,
+                        "requests": 1,
+                        "client_duration_ms": 2335.782,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2580.434
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2580.434
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Mexico",
+                                "measure": "ch4",
+                                "options": [
+                                  "c0"
+                                ]
+                              },
+                              {
+                                "area": "Mexico",
+                                "measure": "production_volume",
+                                "options": []
+                              },
+                              {
+                                "area": "Mexico",
+                                "measure": "production_value",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-d12eaf0095464bc1bf63a4cc736e3a4b",
+                      "parent_execution_id": "run-0fcfe8de4a204f3aa8b6cf1f6bc01735",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

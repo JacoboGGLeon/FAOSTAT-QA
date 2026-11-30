@@ -1,0 +1,1760 @@
+{
+  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+    "retrieval": {
+      "handle": "c4a54348b62e4dfbb766b99be365b69d",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1"
+              ]
+            },
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Bangladesh",
+            "measure": "index_gross",
+            "options": [
+              "c0"
+            ]
+          },
+          {
+            "area": "Bangladesh",
+            "measure": "production_volume",
+            "options": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+        "c1": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+      },
+      "input_bytes_upper_bound": 2509,
+      "input_budget_bytes": null,
+      "candidates_included": 2,
+      "schema_sha256": "f80aa6ad240e9c902128d2a1b34342c067899963ae6f2a98e58dd4a9392003bb",
+      "temporal_scope": {
+        "years": [
+          2021
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2021
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 738,
+        "completion_tokens": 41,
+        "prompt_tokens": 697,
+        "input_tokens": 697,
+        "output_tokens": 41,
+        "requests": 1,
+        "client_duration_ms": 734.385,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Bangladesh",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Bangladesh",
+                "measure": "production_volume",
+                "options": [
+                  "c1"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-402dbb8ca4344678944d4a222d7850e3"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "9af3c78be201c03dc4a86a00d116df5625ebd5b359a3e1210316415c8247b0b2",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-3518da4d677c47ff845e64cdd10d16be",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "select",
+              "selected_ids": [
+                "c0",
+                "c1"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": []
+            },
+            "result_ref": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 738,
+            "completion_tokens": 41,
+            "prompt_tokens": 697,
+            "input_tokens": 697,
+            "output_tokens": 41,
+            "requests": 1,
+            "client_duration_ms": 734.385,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-402dbb8ca4344678944d4a222d7850e3",
+          "parent_execution_id": "run-3518da4d677c47ff845e64cdd10d16be",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "select",
+                "selected_ids": [
+                  "c0",
+                  "c1"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 738,
+                "completion_tokens": 41,
+                "prompt_tokens": 697,
+                "input_tokens": 697,
+                "output_tokens": 41,
+                "requests": 1,
+                "client_duration_ms": 734.385,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645",
+              "parent_execution_id": "run-402dbb8ca4344678944d4a222d7850e3",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 738,
+                    "completion_tokens": 41,
+                    "prompt_tokens": 697,
+                    "input_tokens": 697,
+                    "output_tokens": 41,
+                    "requests": 1,
+                    "client_duration_ms": 734.385,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 1023.407
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 1023.407
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                          "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Bangladesh",
+                            "measure": "index_gross",
+                            "options": [
+                              "c0"
+                            ]
+                          },
+                          {
+                            "area": "Bangladesh",
+                            "measure": "production_volume",
+                            "options": [
+                              "c1"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-6fe206ce5d194ded964276da3e9080ed",
+                  "parent_execution_id": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+      "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+          "table_code": "QI",
+          "area_code": "16",
+          "area": "Bangladesh",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -15.994070464199442
+        },
+        {
+          "series_id": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+          "table_code": "QCL",
+          "area_code": "16",
+          "area": "Bangladesh",
+          "item": "Rice",
+          "element_code": "5510",
+          "element": "Production",
+          "unit": "t",
+          "source_code": "",
+          "source": "",
+          "score": -10.77560165335208
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "16",
+          "area": "Bangladesh"
+        }
+      ],
+      "truncated": false,
+      "examined": 73,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2021\" OR \"bangladesh\" OR \"gross\" OR \"index\" OR \"its\" OR \"production\" OR \"show\" OR \"volume\"",
+        "area_codes": [
+          "16"
+        ],
+        "contexts": null,
+        "candidate_limit": null,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 2
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2021
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0",
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 738,
+    "completion_tokens": 41,
+    "prompt_tokens": 697,
+    "input_tokens": 697,
+    "output_tokens": 41,
+    "client_duration_ms": 734.385
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-3689b18d183c4476a3f3c14a9de70a90",
+      "run-06b411ad55084cf6a305460b198b5646",
+      "run-ba98bbef26b04f3c99b86934edb3ea3c"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 10646,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-0af199b8fac44cc6885fd0ed1ecc56dd",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "c4a54348b62e4dfbb766b99be365b69d",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "c4a54348b62e4dfbb766b99be365b69d",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-3689b18d183c4476a3f3c14a9de70a90",
+      "parent_execution_id": "run-0af199b8fac44cc6885fd0ed1ecc56dd",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "c4a54348b62e4dfbb766b99be365b69d",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "c4a54348b62e4dfbb766b99be365b69d",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-86a0989084f64aec938399fadd946048",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "c4a54348b62e4dfbb766b99be365b69d",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+            },
+            "tool_input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-4093ee4367bf41f1bbb854faeb9093b7",
+          "parent_execution_id": "run-3689b18d183c4476a3f3c14a9de70a90",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "239e2cb0aa4d4d889f138d22976c5d96",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "239e2cb0aa4d4d889f138d22976c5d96",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-06b411ad55084cf6a305460b198b5646",
+      "parent_execution_id": "run-0af199b8fac44cc6885fd0ed1ecc56dd",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "239e2cb0aa4d4d889f138d22976c5d96",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "239e2cb0aa4d4d889f138d22976c5d96",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-102ac867af7c48b49d7586eb53bf0f24",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+                "retrieval": {
+                  "handle": "c4a54348b62e4dfbb766b99be365b69d",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "239e2cb0aa4d4d889f138d22976c5d96",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+              "retrieval": {
+                "handle": "c4a54348b62e4dfbb766b99be365b69d",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+              "retrieval": {
+                "handle": "c4a54348b62e4dfbb766b99be365b69d",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-4c716571f1bf42a78f70e482a1068fcc",
+          "parent_execution_id": "run-06b411ad55084cf6a305460b198b5646",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1"
+                  ]
+                },
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Bangladesh",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Bangladesh",
+                "measure": "production_volume",
+                "options": [
+                  "c1"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+            "c1": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+          },
+          "input_bytes_upper_bound": 2509,
+          "input_budget_bytes": null,
+          "candidates_included": 2,
+          "schema_sha256": "f80aa6ad240e9c902128d2a1b34342c067899963ae6f2a98e58dd4a9392003bb",
+          "temporal_scope": {
+            "years": [
+              2021
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+              "table_code": "QI",
+              "area_code": "16",
+              "area": "Bangladesh",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -15.994070464199442
+            },
+            {
+              "series_id": "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+              "table_code": "QCL",
+              "area_code": "16",
+              "area": "Bangladesh",
+              "item": "Rice",
+              "element_code": "5510",
+              "element": "Production",
+              "unit": "t",
+              "source_code": "",
+              "source": "",
+              "score": -10.77560165335208
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "16",
+              "area": "Bangladesh"
+            }
+          ],
+          "truncated": false,
+          "examined": 73,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2021\" OR \"bangladesh\" OR \"gross\" OR \"index\" OR \"its\" OR \"production\" OR \"show\" OR \"volume\"",
+            "area_codes": [
+              "16"
+            ],
+            "contexts": null,
+            "candidate_limit": null,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 2
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2021
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0",
+            "c1"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2021
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0",
+              "c1"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 738,
+            "completion_tokens": 41,
+            "prompt_tokens": 697,
+            "input_tokens": 697,
+            "output_tokens": 41,
+            "requests": 1,
+            "client_duration_ms": 734.385,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Bangladesh",
+                    "measure": "index_gross",
+                    "options": [
+                      "c0"
+                    ]
+                  },
+                  {
+                    "area": "Bangladesh",
+                    "measure": "production_volume",
+                    "options": [
+                      "c1"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-402dbb8ca4344678944d4a222d7850e3"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "9af3c78be201c03dc4a86a00d116df5625ebd5b359a3e1210316415c8247b0b2",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-3518da4d677c47ff845e64cdd10d16be",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 738,
+                "completion_tokens": 41,
+                "prompt_tokens": 697,
+                "input_tokens": 697,
+                "output_tokens": 41,
+                "requests": 1,
+                "client_duration_ms": 734.385,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-402dbb8ca4344678944d4a222d7850e3",
+              "parent_execution_id": "run-3518da4d677c47ff845e64cdd10d16be",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 738,
+                    "completion_tokens": 41,
+                    "prompt_tokens": 697,
+                    "input_tokens": 697,
+                    "output_tokens": 41,
+                    "requests": 1,
+                    "client_duration_ms": 734.385,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645",
+                  "parent_execution_id": "run-402dbb8ca4344678944d4a222d7850e3",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0",
+                          "c1"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 738,
+                        "completion_tokens": 41,
+                        "prompt_tokens": 697,
+                        "input_tokens": 697,
+                        "output_tokens": 41,
+                        "requests": 1,
+                        "client_duration_ms": 734.385,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1023.407
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1023.407
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Bangladesh",
+                                "measure": "index_gross",
+                                "options": [
+                                  "c0"
+                                ]
+                              },
+                              {
+                                "area": "Bangladesh",
+                                "measure": "production_volume",
+                                "options": [
+                                  "c1"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-6fe206ce5d194ded964276da3e9080ed",
+                      "parent_execution_id": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+          "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 738,
+        "completion_tokens": 41,
+        "prompt_tokens": 697,
+        "input_tokens": 697,
+        "output_tokens": 41,
+        "requests": 1,
+        "client_duration_ms": 734.385,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-ba98bbef26b04f3c99b86934edb3ea3c",
+      "parent_execution_id": "run-0af199b8fac44cc6885fd0ed1ecc56dd",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0",
+              "c1"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 738,
+            "completion_tokens": 41,
+            "prompt_tokens": 697,
+            "input_tokens": 697,
+            "output_tokens": 41,
+            "requests": 1,
+            "client_duration_ms": 734.385,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Bangladesh",
+                    "measure": "index_gross",
+                    "options": [
+                      "c0"
+                    ]
+                  },
+                  {
+                    "area": "Bangladesh",
+                    "measure": "production_volume",
+                    "options": [
+                      "c1"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-402dbb8ca4344678944d4a222d7850e3"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "9af3c78be201c03dc4a86a00d116df5625ebd5b359a3e1210316415c8247b0b2",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-3518da4d677c47ff845e64cdd10d16be",
+          "parent_execution_id": "run-ba98bbef26b04f3c99b86934edb3ea3c",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0",
+                    "c1"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 738,
+                "completion_tokens": 41,
+                "prompt_tokens": 697,
+                "input_tokens": 697,
+                "output_tokens": 41,
+                "requests": 1,
+                "client_duration_ms": 734.385,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-402dbb8ca4344678944d4a222d7850e3",
+              "parent_execution_id": "run-3518da4d677c47ff845e64cdd10d16be",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0",
+                      "c1"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 738,
+                    "completion_tokens": 41,
+                    "prompt_tokens": 697,
+                    "input_tokens": 697,
+                    "output_tokens": 41,
+                    "requests": 1,
+                    "client_duration_ms": 734.385,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645",
+                  "parent_execution_id": "run-402dbb8ca4344678944d4a222d7850e3",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\",\n    \"c1\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0",
+                          "c1"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 738,
+                        "completion_tokens": 41,
+                        "prompt_tokens": 697,
+                        "input_tokens": 697,
+                        "output_tokens": 41,
+                        "requests": 1,
+                        "client_duration_ms": 734.385,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1023.407
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 1023.407
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2021, show Bangladesh rice production volume and its gross production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Bangladesh\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c1\",\"QCL\",\"Bangladesh\",\"Rice\",\"Production\",\"t\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Bangladesh",
+                                "measure": "index_gross",
+                                "options": [
+                                  "c0"
+                                ]
+                              },
+                              {
+                                "area": "Bangladesh",
+                                "measure": "production_volume",
+                                "options": [
+                                  "c1"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-6fe206ce5d194ded964276da3e9080ed",
+                      "parent_execution_id": "run-ce5f1e0dabb04a1e98fd3c6f4bae4645",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

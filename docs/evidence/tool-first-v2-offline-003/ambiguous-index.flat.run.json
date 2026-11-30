@@ -1,0 +1,603 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What was Mexico's rice production index in 2020?",
+    "retrieval": {
+      "handle": "3340fba8d828438a8022775ce735c732",
+      "count": 5,
+      "truncated": false
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c3\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": false
+      },
+      "mapping": {
+        "c0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "c1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "c2": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "c3": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "c4": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94"
+      },
+      "input_bytes_upper_bound": 2792,
+      "input_budget_bytes": 3300,
+      "candidates_included": 5,
+      "schema_sha256": "e7a6ec0e0907f333ab698ac7f7a193b12309980606df75128b34a893ec340e23"
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "years": [
+        2020
+      ],
+      "unsupported": []
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -6.896817437197597
+        },
+        {
+          "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -6.4994044638072985
+        },
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.2840789366075205
+        },
+        {
+          "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.1318375918895764
+        },
+        {
+          "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -4.852238686789379
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"index\" OR \"mexico\" OR \"production\" OR \"s\"",
+        "area_codes": [
+          "138"
+        ],
+        "contexts": null,
+        "candidate_limit": 8
+      }
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What was Mexico's rice production index in 2020?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-9a97e0d65be449ac92043a22f5a0f5e2",
+      "run-17cddc46b0f9478ea7e2d76387ac460f",
+      "run-de352755f31c4a9abe7a6eeb1e654e31"
+    ],
+    "writes": [
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 3666,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-b28cf1e526ca4b1e9bcc8176b82206b1",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "3340fba8d828438a8022775ce735c732",
+          "count": 5,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "3340fba8d828438a8022775ce735c732",
+          "count": 5,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-9a97e0d65be449ac92043a22f5a0f5e2",
+      "parent_execution_id": "run-b28cf1e526ca4b1e9bcc8176b82206b1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "3340fba8d828438a8022775ce735c732",
+              "count": 5,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "3340fba8d828438a8022775ce735c732",
+              "count": 5,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-7e849f764899475886027165e6eb17f8",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "What was Mexico's rice production index in 2020?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "3340fba8d828438a8022775ce735c732",
+                    "count": 5,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Mexico's rice production index in 2020?"
+            },
+            "tool_input": {
+              "question": "What was Mexico's rice production index in 2020?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-6664af2f1ee447cba17854b07c2f2ef6",
+          "parent_execution_id": "run-9a97e0d65be449ac92043a22f5a0f5e2",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "b4764784956f46328b02da880919d51e",
+          "count": 5
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "b4764784956f46328b02da880919d51e",
+          "count": 5
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-17cddc46b0f9478ea7e2d76387ac460f",
+      "parent_execution_id": "run-b28cf1e526ca4b1e9bcc8176b82206b1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "b4764784956f46328b02da880919d51e",
+              "count": 5
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "b4764784956f46328b02da880919d51e",
+              "count": 5
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-e70cf03cb15647faac2e3a8f36bc66e4",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What was Mexico's rice production index in 2020?",
+                "retrieval": {
+                  "handle": "3340fba8d828438a8022775ce735c732",
+                  "count": 5,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "b4764784956f46328b02da880919d51e",
+                    "count": 5
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Mexico's rice production index in 2020?",
+              "retrieval": {
+                "handle": "3340fba8d828438a8022775ce735c732",
+                "count": 5,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What was Mexico's rice production index in 2020?",
+              "retrieval": {
+                "handle": "3340fba8d828438a8022775ce735c732",
+                "count": 5,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-d9b1f7ebd0b748789632063556256739",
+          "parent_execution_id": "run-17cddc46b0f9478ea7e2d76387ac460f",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c3\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false
+          },
+          "mapping": {
+            "c0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "c1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+            "c2": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "c3": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+            "c4": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94"
+          },
+          "input_bytes_upper_bound": 2792,
+          "input_budget_bytes": 3300,
+          "candidates_included": 5,
+          "schema_sha256": "e7a6ec0e0907f333ab698ac7f7a193b12309980606df75128b34a893ec340e23"
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -6.896817437197597
+            },
+            {
+              "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -6.4994044638072985
+            },
+            {
+              "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.2840789366075205
+            },
+            {
+              "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.1318375918895764
+            },
+            {
+              "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "724413",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -4.852238686789379
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"index\" OR \"mexico\" OR \"production\" OR \"s\"",
+            "area_codes": [
+              "138"
+            ],
+            "contexts": null,
+            "candidate_limit": 8
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "years": [
+            2020
+          ],
+          "unsupported": []
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-de352755f31c4a9abe7a6eeb1e654e31",
+      "parent_execution_id": "run-b28cf1e526ca4b1e9bcc8176b82206b1",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

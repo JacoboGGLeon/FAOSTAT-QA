@@ -1,0 +1,39 @@
+{
+  "scope": "Offline analysis of preserved evidence; no new inference",
+  "tool_execution_verified": true,
+  "successful_events": [
+    {
+      "id": "tool-3397b80defcc444bad8fcbe0089cbfd8",
+      "name": "record_query",
+      "input": {
+        "item": "Rice Cultivation",
+        "element": "Emissions (CH4)",
+        "unit": "kt",
+        "year": 2005
+      },
+      "output": {
+        "item": "Rice Cultivation",
+        "element": "Emissions (CH4)",
+        "unit": "kt",
+        "year": 2005
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {
+        "tool_name": "record_query",
+        "serializer": "AgenticSystems.ToolEnvelope.v1",
+        "timestamp_utc": "2026-11-30T02:20:28.811879+00:00",
+        "validated_input": {
+          "item": "Rice Cultivation",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "year": 2005
+        },
+        "provider_tool_call_id": "wYbnVdwTRe9Zxc0FeenvEivqazmNCkKI"
+      }
+    }
+  ],
+  "overall_run_passed": false,
+  "failure_class": "configuration: max_turns=1 prevents finalization"
+}

@@ -1,0 +1,1738 @@
+{
+  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+    "retrieval": {
+      "handle": "e1310f297a724a9f92807547459ae769",
+      "count": 8,
+      "truncated": true
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": true
+      },
+      "mapping": {
+        "c0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "c1": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "c2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "c3": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "c4": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "c5": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "c6": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+        "c7": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f"
+      },
+      "input_bytes_upper_bound": 3020,
+      "input_budget_bytes": 3300,
+      "candidates_included": 8,
+      "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c5"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "select",
+        "selected_ids": [
+          "c5"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 879,
+        "completion_tokens": 36,
+        "prompt_tokens": 843,
+        "input_tokens": 843,
+        "output_tokens": 36,
+        "requests": 1,
+        "client_duration_ms": 2414.646,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": true
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-64eadf1a6e544f70bced73cac2d9b66b"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "fcacb79a49c16d11b1a268da5b92b6529ce87003f12bae2b502df057a1944f3b",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-fa61b0891806463886867c502675a069",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "select",
+              "selected_ids": [
+                "c5"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": []
+            },
+            "result_ref": "run-03a00c8c133b471989a34aae8dab5c4e"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 879,
+            "completion_tokens": 36,
+            "prompt_tokens": 843,
+            "input_tokens": 843,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 2414.646,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-64eadf1a6e544f70bced73cac2d9b66b",
+          "parent_execution_id": "run-fa61b0891806463886867c502675a069",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "select",
+                "selected_ids": [
+                  "c5"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 879,
+                "completion_tokens": 36,
+                "prompt_tokens": 843,
+                "input_tokens": 843,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 2414.646,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-03a00c8c133b471989a34aae8dab5c4e",
+              "parent_execution_id": "run-64eadf1a6e544f70bced73cac2d9b66b",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c5"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 879,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 843,
+                    "input_tokens": 843,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 2414.646,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2704.427
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2704.427
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                          "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                          "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                          "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                          "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                          "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                          "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                          "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                        ],
+                        "truncated": true
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-01512291da39466cb4a5999f10ba522c",
+                  "parent_execution_id": "run-03a00c8c133b471989a34aae8dab5c4e",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.525259487249677
+        },
+        {
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -5.445629239679142
+        },
+        {
+          "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.1318426403935
+        },
+        {
+          "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -5.1318375918895764
+        },
+        {
+          "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.073708807195712
+        },
+        {
+          "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          "table_code": "GT",
+          "area_code": "100",
+          "area": "India",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.069154788072763
+        },
+        {
+          "series_id": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+          "table_code": "QI",
+          "area_code": "100",
+          "area": "India",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -4.975580037918448
+        },
+        {
+          "series_id": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f",
+          "table_code": "GT",
+          "area_code": "100",
+          "area": "India",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -4.6888789244547056
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "100",
+          "area": "India"
+        },
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": true,
+      "examined": 10,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"india\" OR \"kt\" OR \"mexico\" OR \"tier\"",
+        "area_codes": [
+          "100",
+          "138"
+        ],
+        "contexts": null,
+        "candidate_limit": 8
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c5"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 879,
+    "completion_tokens": 36,
+    "prompt_tokens": 843,
+    "input_tokens": 843,
+    "output_tokens": 36,
+    "client_duration_ms": 2414.646
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-229b966aac714558871828c11fe63fba",
+      "run-03e82ef9feed4781b0c1ad7896251ee1",
+      "run-3c5c680466e04d1792ca6748a95a2106"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 13680,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-1f46d54474bd486da54a95ac1fd24249",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "e1310f297a724a9f92807547459ae769",
+          "count": 8,
+          "truncated": true
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "e1310f297a724a9f92807547459ae769",
+          "count": 8,
+          "truncated": true
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-229b966aac714558871828c11fe63fba",
+      "parent_execution_id": "run-1f46d54474bd486da54a95ac1fd24249",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "e1310f297a724a9f92807547459ae769",
+              "count": 8,
+              "truncated": true
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "e1310f297a724a9f92807547459ae769",
+              "count": 8,
+              "truncated": true
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-a623693af5b94ccb9591e6c1fa0a2873",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "e1310f297a724a9f92807547459ae769",
+                    "count": 8,
+                    "truncated": true
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+            },
+            "tool_input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-3bfe6888dc164d41888a25ab3951c408",
+          "parent_execution_id": "run-229b966aac714558871828c11fe63fba",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "8b6d1656f161406a8011eaedbe22ceb0",
+          "count": 8
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "8b6d1656f161406a8011eaedbe22ceb0",
+          "count": 8
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-03e82ef9feed4781b0c1ad7896251ee1",
+      "parent_execution_id": "run-1f46d54474bd486da54a95ac1fd24249",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "8b6d1656f161406a8011eaedbe22ceb0",
+              "count": 8
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "8b6d1656f161406a8011eaedbe22ceb0",
+              "count": 8
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-4dd42044daf34d4da6d9302520d35795",
+              "name": "compact_candidates",
+              "input": {
+                "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+                "retrieval": {
+                  "handle": "e1310f297a724a9f92807547459ae769",
+                  "count": 8,
+                  "truncated": true
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "8b6d1656f161406a8011eaedbe22ceb0",
+                    "count": 8
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+              "retrieval": {
+                "handle": "e1310f297a724a9f92807547459ae769",
+                "count": 8,
+                "truncated": true
+              }
+            },
+            "tool_input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+              "retrieval": {
+                "handle": "e1310f297a724a9f92807547459ae769",
+                "count": 8,
+                "truncated": true
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-91095e0103d7424ea43520fc90c34a9d",
+          "parent_execution_id": "run-03e82ef9feed4781b0c1ad7896251ee1",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": true
+          },
+          "mapping": {
+            "c0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "c1": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "c2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+            "c3": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+            "c4": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+            "c5": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+            "c6": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+            "c7": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f"
+          },
+          "input_bytes_upper_bound": 3020,
+          "input_budget_bytes": 3300,
+          "candidates_included": 8,
+          "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.525259487249677
+            },
+            {
+              "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -5.445629239679142
+            },
+            {
+              "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.1318426403935
+            },
+            {
+              "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -5.1318375918895764
+            },
+            {
+              "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "724413",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.073708807195712
+            },
+            {
+              "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+              "table_code": "GT",
+              "area_code": "100",
+              "area": "India",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.069154788072763
+            },
+            {
+              "series_id": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+              "table_code": "QI",
+              "area_code": "100",
+              "area": "India",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -4.975580037918448
+            },
+            {
+              "series_id": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f",
+              "table_code": "GT",
+              "area_code": "100",
+              "area": "India",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -4.6888789244547056
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "100",
+              "area": "India"
+            },
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": true,
+          "examined": 10,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"india\" OR \"kt\" OR \"mexico\" OR \"tier\"",
+            "area_codes": [
+              "100",
+              "138"
+            ],
+            "contexts": null,
+            "candidate_limit": 8
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c5"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c5"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c5"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 879,
+            "completion_tokens": 36,
+            "prompt_tokens": 843,
+            "input_tokens": 843,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 2414.646,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": true
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-64eadf1a6e544f70bced73cac2d9b66b"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "fcacb79a49c16d11b1a268da5b92b6529ce87003f12bae2b502df057a1944f3b",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-fa61b0891806463886867c502675a069",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c5"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-03a00c8c133b471989a34aae8dab5c4e"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 879,
+                "completion_tokens": 36,
+                "prompt_tokens": 843,
+                "input_tokens": 843,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 2414.646,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-64eadf1a6e544f70bced73cac2d9b66b",
+              "parent_execution_id": "run-fa61b0891806463886867c502675a069",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c5"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 879,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 843,
+                    "input_tokens": 843,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 2414.646,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-03a00c8c133b471989a34aae8dab5c4e",
+                  "parent_execution_id": "run-64eadf1a6e544f70bced73cac2d9b66b",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c5"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 879,
+                        "completion_tokens": 36,
+                        "prompt_tokens": 843,
+                        "input_tokens": 843,
+                        "output_tokens": 36,
+                        "requests": 1,
+                        "client_duration_ms": 2414.646,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2704.427
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2704.427
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": true
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-01512291da39466cb4a5999f10ba522c",
+                      "parent_execution_id": "run-03a00c8c133b471989a34aae8dab5c4e",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 879,
+        "completion_tokens": 36,
+        "prompt_tokens": 843,
+        "input_tokens": 843,
+        "output_tokens": 36,
+        "requests": 1,
+        "client_duration_ms": 2414.646,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-3c5c680466e04d1792ca6748a95a2106",
+      "parent_execution_id": "run-1f46d54474bd486da54a95ac1fd24249",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c5"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 879,
+            "completion_tokens": 36,
+            "prompt_tokens": 843,
+            "input_tokens": 843,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 2414.646,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                  "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                  "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": true
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-64eadf1a6e544f70bced73cac2d9b66b"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "fcacb79a49c16d11b1a268da5b92b6529ce87003f12bae2b502df057a1944f3b",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-fa61b0891806463886867c502675a069",
+          "parent_execution_id": "run-3c5c680466e04d1792ca6748a95a2106",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c5"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-03a00c8c133b471989a34aae8dab5c4e"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 879,
+                "completion_tokens": 36,
+                "prompt_tokens": 843,
+                "input_tokens": 843,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 2414.646,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-64eadf1a6e544f70bced73cac2d9b66b",
+              "parent_execution_id": "run-fa61b0891806463886867c502675a069",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c5"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 879,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 843,
+                    "input_tokens": 843,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 2414.646,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-03a00c8c133b471989a34aae8dab5c4e",
+                  "parent_execution_id": "run-64eadf1a6e544f70bced73cac2d9b66b",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c5\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c5"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 879,
+                        "completion_tokens": 36,
+                        "prompt_tokens": 843,
+                        "input_tokens": 843,
+                        "output_tokens": 36,
+                        "requests": 1,
+                        "client_duration_ms": 2414.646,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2704.427
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2704.427
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+                              "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+                              "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": true
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-01512291da39466cb4a5999f10ba522c",
+                      "parent_execution_id": "run-03a00c8c133b471989a34aae8dab5c4e",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -1,0 +1,655 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+    "retrieval": {
+      "handle": "19964fbf75624e729187023665fedc62",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Japan",
+            "measure": "ch4",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+      },
+      "input_bytes_upper_bound": 2196,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [
+      "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "table_code": "GT",
+          "area_code": "110",
+          "area": "Japan",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3051",
+          "source": "UNFCCC",
+          "score": -14.287700111051471
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "110",
+          "area": "Japan"
+        }
+      ],
+      "truncated": false,
+      "examined": 67,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"as\" OR \"by\" OR \"give\" OR \"japan\" OR \"kt\" OR \"methane\" OR \"reported\" OR \"s\" OR \"unfccc\"",
+        "area_codes": [
+          "110"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-1a7c70e8dc99469196a61070642a20b0",
+      "run-00d5351359ef4ba7bc5e3f5efe883d33",
+      "run-1dc2a9b588dd41ba841b8e7145f182af"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 2786,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-6d53bf85310e405baa2b15985a5ae465",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "19964fbf75624e729187023665fedc62",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "19964fbf75624e729187023665fedc62",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-1a7c70e8dc99469196a61070642a20b0",
+      "parent_execution_id": "run-6d53bf85310e405baa2b15985a5ae465",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "19964fbf75624e729187023665fedc62",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "19964fbf75624e729187023665fedc62",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-dc765e765b66482d9dff02e8ca65d56c",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "19964fbf75624e729187023665fedc62",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+            },
+            "tool_input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-656edd95a9e24265bf527b93d550e76f",
+          "parent_execution_id": "run-1a7c70e8dc99469196a61070642a20b0",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "7321a411b9ea46da85e42572d98bf274",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "7321a411b9ea46da85e42572d98bf274",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-00d5351359ef4ba7bc5e3f5efe883d33",
+      "parent_execution_id": "run-6d53bf85310e405baa2b15985a5ae465",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "7321a411b9ea46da85e42572d98bf274",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "7321a411b9ea46da85e42572d98bf274",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-d4ddd6aee84e4b408a12a1ffb29fb52d",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+                "retrieval": {
+                  "handle": "19964fbf75624e729187023665fedc62",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "7321a411b9ea46da85e42572d98bf274",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+              "retrieval": {
+                "handle": "19964fbf75624e729187023665fedc62",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+              "retrieval": {
+                "handle": "19964fbf75624e729187023665fedc62",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-fd261c3f19524381adefcbc4c07b08ae",
+          "parent_execution_id": "run-00d5351359ef4ba7bc5e3f5efe883d33",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Japan",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+          },
+          "input_bytes_upper_bound": 2196,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+              "table_code": "GT",
+              "area_code": "110",
+              "area": "Japan",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3051",
+              "source": "UNFCCC",
+              "score": -14.287700111051471
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "110",
+              "area": "Japan"
+            }
+          ],
+          "truncated": false,
+          "examined": 67,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"as\" OR \"by\" OR \"give\" OR \"japan\" OR \"kt\" OR \"methane\" OR \"reported\" OR \"s\" OR \"unfccc\"",
+            "area_codes": [
+              "110"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": [
+          "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-1dc2a9b588dd41ba841b8e7145f182af",
+      "parent_execution_id": "run-6d53bf85310e405baa2b15985a5ae465",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

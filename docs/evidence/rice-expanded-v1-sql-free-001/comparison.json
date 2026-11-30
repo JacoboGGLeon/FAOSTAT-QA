@@ -1,0 +1,985 @@
+{
+  "sdk": "2.1.9",
+  "requests": {
+    "context": {
+      "requests": 20,
+      "planned_first": {
+        "flat": 5,
+        "hkb": 5
+      },
+      "first_among_complete_schedule_pairs": {
+        "flat": 5,
+        "hkb": 5
+      }
+    },
+    "sql": {
+      "requests": 20,
+      "planned_first": {
+        "hkb": 5,
+        "flat": 5
+      },
+      "first_among_complete_schedule_pairs": {
+        "hkb": 5,
+        "flat": 5
+      }
+    }
+  },
+  "offline_scores": {
+    "flat": 10,
+    "hkb": 7
+  },
+  "live_chain_scores": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "common_success_cases": [
+    "brazil-three-tables",
+    "thailand-production",
+    "viet-nam-three-tables",
+    "japan-methane-source",
+    "india-three-tables-two-years",
+    "bangladesh-production-and-index",
+    "indonesia-methane-and-index",
+    "nepal-index-ambiguity",
+    "egypt-absent-year",
+    "australia-incompatible-unit"
+  ],
+  "common_pairs_identical_sql": true,
+  "hkb_upstream_rejections": [],
+  "hkb_rejection_elapsed_ms": null,
+  "live_common_pair_latency": {
+    "flat": {
+      "elapsed_ms": {
+        "context": {
+          "n": 10,
+          "median_ms": 1230.334,
+          "min_ms": 990.985,
+          "max_ms": 13168.747
+        },
+        "sql": {
+          "n": 10,
+          "median_ms": 861.742,
+          "min_ms": 627.998,
+          "max_ms": 939.647
+        }
+      },
+      "inference_ms": {
+        "context": {
+          "n": 10,
+          "median_ms": 738.616,
+          "min_ms": 597.14,
+          "max_ms": 12666.678
+        },
+        "sql": {
+          "n": 10,
+          "median_ms": 440.276,
+          "min_ms": 314.239,
+          "max_ms": 517.002
+        }
+      },
+      "paired_elapsed_ms": {
+        "n": 10,
+        "median_ms": 2119.524,
+        "min_ms": 1618.983,
+        "max_ms": 13934.833
+      }
+    },
+    "hkb": {
+      "elapsed_ms": {
+        "context": {
+          "n": 10,
+          "median_ms": 1280.565,
+          "min_ms": 1024.385,
+          "max_ms": 1638.913
+        },
+        "sql": {
+          "n": 10,
+          "median_ms": 835.29,
+          "min_ms": 551.09,
+          "max_ms": 3077.403
+        }
+      },
+      "inference_ms": {
+        "context": {
+          "n": 10,
+          "median_ms": 789.706,
+          "min_ms": 629.804,
+          "max_ms": 922.653
+        },
+        "sql": {
+          "n": 10,
+          "median_ms": 420.931,
+          "min_ms": 214.781,
+          "max_ms": 1479.931
+        }
+      },
+      "paired_elapsed_ms": {
+        "n": 10,
+        "median_ms": 2109.591,
+        "min_ms": 1575.475,
+        "max_ms": 4426.331
+      }
+    }
+  },
+  "latency_scope": "Wall time per stage on cases passed by both; paired sum over two separate passes",
+  "offline_catalog_timing_common_pairs": {
+    "flat": {
+      "cases": 7,
+      "median_of_case_medians_ms": 17.3943,
+      "sum_scope_series_one_round": 484
+    },
+    "hkb": {
+      "cases": 7,
+      "median_of_case_medians_ms": 17.28875,
+      "sum_scope_series_one_round": 21
+    }
+  },
+  "cases": [
+    {
+      "case_id": "brazil-three-tables",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 9001.076399930753,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 7388.697,
+            "attempt": 1,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 933.3769999211654,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 489.75,
+            "attempt": 2,
+            "status": "attempted",
+            "input_sha256": "649bbdde75ee23b1b41006694665d97ad510265b1be086c9c78e9091bd1994a2"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 9934.453399851918
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1348.9285999676213,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 806.997,
+            "attempt": 2,
+            "l3": {
+              "contexts": [
+                "GT",
+                "QCL",
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 1,
+                "QI": 1
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 3077.4026000872254,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 1479.931,
+            "attempt": 1,
+            "status": "attempted",
+            "input_sha256": "649bbdde75ee23b1b41006694665d97ad510265b1be086c9c78e9091bd1994a2"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 4426.331200054847
+        }
+      }
+    },
+    {
+      "case_id": "thailand-production",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1151.649900013581,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 670.864,
+            "attempt": 4,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 939.6469000494108,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 499.896,
+            "attempt": 3,
+            "status": "attempted",
+            "input_sha256": "7304d66454dc9c2bfd6b267e0445bc68cd962abb3fb55f015b483e91154b07a1"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2091.2968000629917
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1200.790600036271,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 722.955,
+            "attempt": 3,
+            "l3": {
+              "contexts": [
+                "QCL"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 1,
+                "QI": 0
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 827.9699999839067,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 378.533,
+            "attempt": 4,
+            "status": "attempted",
+            "input_sha256": "7304d66454dc9c2bfd6b267e0445bc68cd962abb3fb55f015b483e91154b07a1"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2028.7606000201777
+        }
+      }
+    },
+    {
+      "case_id": "viet-nam-three-tables",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1449.370399932377,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 865.812,
+            "attempt": 5,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 912.7123999642208,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 470.761,
+            "attempt": 6,
+            "status": "attempted",
+            "input_sha256": "4b172ac4afbc8754b10f20ca2cf6b60aef0e52be4701caa8434923004e16ce6d"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2362.082799896598
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1528.65299989935,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 922.653,
+            "attempt": 6,
+            "l3": {
+              "contexts": [
+                "GT",
+                "QCL",
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 1,
+                "QI": 1
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 991.4377999957651,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 558.805,
+            "attempt": 5,
+            "status": "attempted",
+            "input_sha256": "4b172ac4afbc8754b10f20ca2cf6b60aef0e52be4701caa8434923004e16ce6d"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2520.090799895115
+        }
+      }
+    },
+    {
+      "case_id": "japan-methane-source",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1171.049700002186,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 671.887,
+            "attempt": 8,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 829.1145999683067,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 430.43,
+            "attempt": 7,
+            "status": "attempted",
+            "input_sha256": "d7ddad38b99b046f33d2193606cd69b32313599983caeb6f73f3b20e53536775"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2000.1642999704927
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1194.5240000495687,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 727.355,
+            "attempt": 7,
+            "l3": {
+              "contexts": [
+                "GT"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 0,
+                "QI": 0
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 749.2022999795154,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 345.029,
+            "attempt": 8,
+            "status": "attempted",
+            "input_sha256": "d7ddad38b99b046f33d2193606cd69b32313599983caeb6f73f3b20e53536775"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 1943.726300029084
+        }
+      }
+    },
+    {
+      "case_id": "india-three-tables-two-years",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1512.4520999379456,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 813.944,
+            "attempt": 9,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 880.5331999901682,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 450.122,
+            "attempt": 10,
+            "status": "attempted",
+            "input_sha256": "9728c4ca6f2689bf2efff009dc484d050a3dd49da3a13cc874326cad42e2e5ab"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2392.985299928114
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1638.9133000047877,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 900.933,
+            "attempt": 10,
+            "l3": {
+              "contexts": [
+                "GT",
+                "QCL",
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 1,
+                "QI": 1
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 967.316500027664,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 532.386,
+            "attempt": 9,
+            "status": "attempted",
+            "input_sha256": "9728c4ca6f2689bf2efff009dc484d050a3dd49da3a13cc874326cad42e2e5ab"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2606.2298000324517
+        }
+      }
+    },
+    {
+      "case_id": "bangladesh-production-and-index",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1240.160100045614,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 734.385,
+            "attempt": 12,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 907.5919999741018,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 517.002,
+            "attempt": 11,
+            "status": "attempted",
+            "input_sha256": "c342e7dd0d64aec2468c9657dbf6a45d706f275339c70ed55f2e76021093f2e5"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2147.7521000197157
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1380.3288999479264,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 858.359,
+            "attempt": 11,
+            "l3": {
+              "contexts": [
+                "QCL",
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 1,
+                "QI": 1
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 810.0933999521658,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 409.903,
+            "attempt": 12,
+            "status": "attempted",
+            "input_sha256": "c342e7dd0d64aec2468c9657dbf6a45d706f275339c70ed55f2e76021093f2e5"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2190.422299900092
+        }
+      }
+    },
+    {
+      "case_id": "indonesia-methane-and-index",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1220.5071999924257,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 733.008,
+            "attempt": 13,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 842.950800084509,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 424.07,
+            "attempt": 14,
+            "status": "attempted",
+            "input_sha256": "3df9d28c7936d99b6f70a4a97916c0c2ad294753fd62b29ae742351557542f43"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2063.4580000769347
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1331.8808000767604,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 774.709,
+            "attempt": 14,
+            "l3": {
+              "contexts": [
+                "GT",
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 0,
+                "QI": 1
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 895.4884000122547,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 470.792,
+            "attempt": 13,
+            "status": "attempted",
+            "input_sha256": "3df9d28c7936d99b6f70a4a97916c0c2ad294753fd62b29ae742351557542f43"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 2227.369200089015
+        }
+      }
+    },
+    {
+      "case_id": "nepal-index-ambiguity",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1168.2707000290975,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 742.847,
+            "attempt": 16,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 680.2576000336558,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 335.565,
+            "attempt": 15,
+            "status": "attempted",
+            "input_sha256": "8eeb988308312a2201d28f004be8c6812ae651467caeacd29d65c7bbe9622049"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 1848.5283000627533
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1229.2492999695241,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 804.703,
+            "attempt": 15,
+            "l3": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 0,
+                "QI": 1
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 582.4749000603333,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 244.611,
+            "attempt": 16,
+            "status": "attempted",
+            "input_sha256": "8eeb988308312a2201d28f004be8c6812ae651467caeacd29d65c7bbe9622049"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 1811.7242000298575
+        }
+      }
+    },
+    {
+      "case_id": "egypt-absent-year",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 13168.746800045483,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 12666.678,
+            "attempt": 17,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 766.0866000223905,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 359.431,
+            "attempt": 18,
+            "status": "attempted",
+            "input_sha256": "92b3a32ec7ae982800d183db4bd9564af5de86e98a1790d83a48633cb05333ee"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 13934.833400067873
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1117.4818000290543,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 659.28,
+            "attempt": 18,
+            "l3": {
+              "contexts": [
+                "QCL"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 1,
+                "QI": 0
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 842.6091000437737,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 431.958,
+            "attempt": 17,
+            "status": "attempted",
+            "input_sha256": "92b3a32ec7ae982800d183db4bd9564af5de86e98a1790d83a48633cb05333ee"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 1960.090900072828
+        }
+      }
+    },
+    {
+      "case_id": "australia-incompatible-unit",
+      "methods": {
+        "flat": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 990.9846000373363,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 597.14,
+            "attempt": 20,
+            "l3": null,
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 627.9983000131324,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 314.239,
+            "attempt": 19,
+            "status": "attempted",
+            "input_sha256": "4393410f851365e619dcbed9120267e1dd86407d9ea94b6e36db1cb394433d6d"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 1618.9829000504687
+        },
+        "hkb": {
+          "context": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 1024.3846999946982,
+            "first_in_pair": true,
+            "attempts": 1,
+            "inference_ms": 629.804,
+            "attempt": 19,
+            "l3": {
+              "contexts": [],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 0,
+                "QI": 0
+              }
+            },
+            "errors": []
+          },
+          "sql": {
+            "passed": true,
+            "actor_ok": true,
+            "elapsed_ms": 551.090499968268,
+            "first_in_pair": false,
+            "attempts": 1,
+            "inference_ms": 214.781,
+            "attempt": 20,
+            "status": "attempted",
+            "input_sha256": "4393410f851365e619dcbed9120267e1dd86407d9ea94b6e36db1cb394433d6d"
+          },
+          "chain_passed": true,
+          "paired_elapsed_ms": 1575.4751999629661
+        }
+      }
+    }
+  ],
+  "prior_live_scores": {
+    "flat": 10,
+    "hkb": 7
+  },
+  "prior_common_pair_latency": {
+    "flat": {
+      "elapsed_ms": {
+        "context": {
+          "n": 7,
+          "median_ms": 1724.578,
+          "min_ms": 1481.138,
+          "max_ms": 1881.723
+        },
+        "sql": {
+          "n": 7,
+          "median_ms": 1308.591,
+          "min_ms": 1035.835,
+          "max_ms": 1466.339
+        }
+      },
+      "inference_ms": {
+        "context": {
+          "n": 7,
+          "median_ms": 930.831,
+          "min_ms": 799.423,
+          "max_ms": 1067.993
+        },
+        "sql": {
+          "n": 7,
+          "median_ms": 563.108,
+          "min_ms": 421.027,
+          "max_ms": 707.064
+        }
+      },
+      "paired_elapsed_ms": {
+        "n": 7,
+        "median_ms": 2943.012,
+        "min_ms": 2516.973,
+        "max_ms": 3348.062
+      }
+    },
+    "hkb": {
+      "elapsed_ms": {
+        "context": {
+          "n": 7,
+          "median_ms": 1771.538,
+          "min_ms": 1564.905,
+          "max_ms": 1932.15
+        },
+        "sql": {
+          "n": 7,
+          "median_ms": 1219.861,
+          "min_ms": 997.497,
+          "max_ms": 1345.031
+        }
+      },
+      "inference_ms": {
+        "context": {
+          "n": 7,
+          "median_ms": 942.764,
+          "min_ms": 838.728,
+          "max_ms": 1115.156
+        },
+        "sql": {
+          "n": 7,
+          "median_ms": 490.147,
+          "min_ms": 294.237,
+          "max_ms": 637.692
+        }
+      },
+      "paired_elapsed_ms": {
+        "n": 7,
+        "median_ms": 2980.371,
+        "min_ms": 2562.402,
+        "max_ms": 3259.26
+      }
+    }
+  },
+  "same_seven_current_latency": {
+    "flat": {
+      "context": {
+        "n": 7,
+        "median_ms": 1171.05,
+        "min_ms": 990.985,
+        "max_ms": 13168.747
+      },
+      "sql": {
+        "n": 7,
+        "median_ms": 829.115,
+        "min_ms": 627.998,
+        "max_ms": 939.647
+      },
+      "paired_elapsed_ms": {
+        "n": 7,
+        "median_ms": 2063.458,
+        "min_ms": 1618.983,
+        "max_ms": 13934.833
+      }
+    },
+    "hkb": {
+      "context": {
+        "n": 7,
+        "median_ms": 1200.791,
+        "min_ms": 1024.385,
+        "max_ms": 1380.329
+      },
+      "sql": {
+        "n": 7,
+        "median_ms": 810.093,
+        "min_ms": 551.09,
+        "max_ms": 895.488
+      },
+      "paired_elapsed_ms": {
+        "n": 7,
+        "median_ms": 1960.091,
+        "min_ms": 1575.475,
+        "max_ms": 2227.369
+      }
+    }
+  }
+}

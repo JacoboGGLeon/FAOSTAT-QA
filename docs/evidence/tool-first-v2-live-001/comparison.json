@@ -1,0 +1,462 @@
+{
+  "scope": "Original scores use different validation/prompt/payload; descriptive comparison, not isolated causal estimate. Old scores preserved. No NL2SQL generation.",
+  "old_original_scores": {
+    "flat": 1,
+    "hkb": 0
+  },
+  "new_scores": {
+    "flat": 2,
+    "hkb": 1
+  },
+  "old_semantically_valid": 0,
+  "new_semantically_valid": 5,
+  "validation_error_counts": {
+    "Decision years must exactly match requested observation years": 14,
+    "Inconsistent select fields": 1
+  },
+  "all_retrieved_retained": 20,
+  "required_retained": 20,
+  "max_input_bytes": 3237,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "CH4 emissions in 2020"
+        ]
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2827
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c1",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2800
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": true,
+      "validation_errors": [],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2816
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c1"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2661
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": true,
+      "validation_errors": [],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c5"
+        ],
+        "ambiguity_ids": [],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 3237
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": true,
+      "validation_errors": [],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c3",
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 3221
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2834
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c1",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2807
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": true,
+      "validation_errors": [],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c2"
+        ],
+        "ambiguity_ids": [],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2891
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c2"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "c1",
+          "c3",
+          "c4"
+        ]
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 3159
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2811
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2784
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": true,
+      "validation_errors": [],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2792
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Inconsistent select fields"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c1"
+        ],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2637
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2827
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c1",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2800
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2827
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2800
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "incomplete",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "production volume (t)",
+          "production value (USD)"
+        ]
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 2876
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "old_semantically_valid": false,
+      "new_semantically_valid": false,
+      "validation_errors": [
+        "Decision years must exactly match requested observation years"
+      ],
+      "decision": {
+        "action": "incomplete",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "years": [],
+        "unsupported": [
+          "production volume (t)",
+          "production value (USD)",
+          "CH4 emissions (kt, FAO TIER 1)"
+        ]
+      },
+      "all_retrieved_retained": true,
+      "required_retained": true,
+      "input_bytes": 3144
+    }
+  ]
+}

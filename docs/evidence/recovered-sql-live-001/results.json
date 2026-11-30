@@ -1,0 +1,390 @@
+[
+  {
+    "case_id": "exact-methane",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "8d328d9d7b8ddf58c88ee1fd8ab42cc962bf40fbfe31dab0ddbd044253db5802",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+    ]
+  },
+  {
+    "case_id": "exact-methane",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "8d328d9d7b8ddf58c88ee1fd8ab42cc962bf40fbfe31dab0ddbd044253db5802",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+    ]
+  },
+  {
+    "case_id": "exact-index",
+    "method": "flat",
+    "passed": false,
+    "model_ok": true,
+    "input_sha256": "f84963243f82b066d1159e56d35b5b2fb899edcfc8053d878a81d980416942d3",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f_6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        2020
+      ]
+    },
+    "error": "SQL bound filters must exactly cover recovered identities and years"
+  },
+  {
+    "case_id": "exact-index",
+    "method": "hkb",
+    "passed": false,
+    "model_ok": true,
+    "input_sha256": "f84963243f82b066d1159e56d35b5b2fb899edcfc8053d878a81d980416942d3",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f_6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        2020
+      ]
+    },
+    "error": "SQL bound filters must exactly cover recovered identities and years"
+  },
+  {
+    "case_id": "multi-country",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "c6a30d3fab360dcd4ce04c667bf2a959ed3e08b3edf88921525d4f1076e65bea",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+      "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+    ]
+  },
+  {
+    "case_id": "multi-country",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "c6a30d3fab360dcd4ce04c667bf2a959ed3e08b3edf88921525d4f1076e65bea",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+      "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+    ]
+  },
+  {
+    "case_id": "multi-year",
+    "method": "flat",
+    "passed": false,
+    "model_ok": true,
+    "input_sha256": "b82a4a0da065117303cc41ab563e7c95c40d2b17719230390710f557f625ef5b",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2019
+      ]
+    },
+    "error": "SQL bound filters must exactly cover recovered identities and years"
+  },
+  {
+    "case_id": "multi-year",
+    "method": "hkb",
+    "passed": false,
+    "model_ok": true,
+    "input_sha256": "b82a4a0da065117303cc41ab563e7c95c40d2b17719230390710f557f625ef5b",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2019
+      ]
+    },
+    "error": "SQL bound filters must exactly cover recovered identities and years"
+  },
+  {
+    "case_id": "multi-context",
+    "method": "flat",
+    "passed": false,
+    "model_ok": true,
+    "input_sha256": "42481705dabaa24258330c7b7a3f7b43f04e478bb59f7b81746b85ef4c8dd6d0",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f",
+        2020
+      ]
+    },
+    "error": "SQL bound filters must exactly cover recovered identities and years"
+  },
+  {
+    "case_id": "multi-context",
+    "method": "hkb",
+    "passed": false,
+    "model_ok": true,
+    "input_sha256": "42481705dabaa24258330c7b7a3f7b43f04e478bb59f7b81746b85ef4c8dd6d0",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f",
+        2020
+      ]
+    },
+    "error": "SQL bound filters must exactly cover recovered identities and years"
+  },
+  {
+    "case_id": "ambiguous-emissions",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "e64a1a47875e54c687a256ba46192eb9f1960153741c8a36901cd80a4b63c569",
+    "draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "ambiguous-emissions",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "e64a1a47875e54c687a256ba46192eb9f1960153741c8a36901cd80a4b63c569",
+    "draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "ambiguous-index",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "551717b56099a56629bcbd92f3bd8cfe667c15e89c56bd69ce29e4ac818c8662",
+    "draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "ambiguous-index",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "551717b56099a56629bcbd92f3bd8cfe667c15e89c56bd69ce29e4ac818c8662",
+    "draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "missing-year",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "661b29af3d6e012ca450e01da3b4bb116fdbb8abe2c0dbbcce1e2381cd904437",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        1800
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "missing-year",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "661b29af3d6e012ca450e01da3b4bb116fdbb8abe2c0dbbcce1e2381cd904437",
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        1800
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "unavailable-unit",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "4c50e317a5af203b68db3ed25ae76e6c08e1bc5ecf66b9107c7dae9621469c08",
+    "draft": {
+      "action": "unresolved",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "unavailable-unit",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "4c50e317a5af203b68db3ed25ae76e6c08e1bc5ecf66b9107c7dae9621469c08",
+    "draft": {
+      "action": "unresolved",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": []
+  },
+  {
+    "case_id": "unavailable-measure",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "2cd6505d566fde1e727874ea81e2603e03b8c3a95fb0300a0a40e071cac36155",
+    "draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+    ]
+  },
+  {
+    "case_id": "unavailable-measure",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "input_sha256": "2cd6505d566fde1e727874ea81e2603e03b8c3a95fb0300a0a40e071cac36155",
+    "draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+    ]
+  }
+]

@@ -1,0 +1,655 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What was Thailand's rice production volume in 2020?",
+    "retrieval": {
+      "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QCL\",\"Thailand\",\"Rice\",\"Production\",\"t\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Thailand",
+            "measure": "production_volume",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b"
+      },
+      "input_bytes_upper_bound": 2180,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [
+      "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b",
+          "table_code": "QCL",
+          "area_code": "216",
+          "area": "Thailand",
+          "item": "Rice",
+          "element_code": "5510",
+          "element": "Production",
+          "unit": "t",
+          "source_code": "",
+          "source": "",
+          "score": -10.842800412931217
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "216",
+          "area": "Thailand"
+        }
+      ],
+      "truncated": false,
+      "examined": 69,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"production\" OR \"s\" OR \"thailand\" OR \"volume\"",
+        "area_codes": [
+          "216"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What was Thailand's rice production volume in 2020?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-f3327dde740e46f98bb84a423717d845",
+      "run-7ee26d78844f445097325ca2092b5540",
+      "run-6e089412b3cc4ac091245367dbceae71"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 2697,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-829f78aa9c3242cab0f7f3abaa868335",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-f3327dde740e46f98bb84a423717d845",
+      "parent_execution_id": "run-829f78aa9c3242cab0f7f3abaa868335",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-7105db16f6484b19bd4b16e23477c97a",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "What was Thailand's rice production volume in 2020?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Thailand's rice production volume in 2020?"
+            },
+            "tool_input": {
+              "question": "What was Thailand's rice production volume in 2020?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-b5cce1d9ba4f48c6aa43ea2f25626a66",
+          "parent_execution_id": "run-f3327dde740e46f98bb84a423717d845",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "6aee9c929ebd43eda8d079bdac859f98",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "6aee9c929ebd43eda8d079bdac859f98",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-7ee26d78844f445097325ca2092b5540",
+      "parent_execution_id": "run-829f78aa9c3242cab0f7f3abaa868335",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "6aee9c929ebd43eda8d079bdac859f98",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "6aee9c929ebd43eda8d079bdac859f98",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-c52659106c5b4d0a847e485f615e9a17",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What was Thailand's rice production volume in 2020?",
+                "retrieval": {
+                  "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "6aee9c929ebd43eda8d079bdac859f98",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Thailand's rice production volume in 2020?",
+              "retrieval": {
+                "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What was Thailand's rice production volume in 2020?",
+              "retrieval": {
+                "handle": "9829c633380b4fa18f0d6ec2ad1f6fc4",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-74f8b0cf49394a139d68fec2c4415f1d",
+          "parent_execution_id": "run-7ee26d78844f445097325ca2092b5540",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QCL\",\"Thailand\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Thailand",
+                "measure": "production_volume",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b"
+          },
+          "input_bytes_upper_bound": 2180,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b",
+              "table_code": "QCL",
+              "area_code": "216",
+              "area": "Thailand",
+              "item": "Rice",
+              "element_code": "5510",
+              "element": "Production",
+              "unit": "t",
+              "source_code": "",
+              "source": "",
+              "score": -10.842800412931217
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "216",
+              "area": "Thailand"
+            }
+          ],
+          "truncated": false,
+          "examined": 69,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"production\" OR \"s\" OR \"thailand\" OR \"volume\"",
+            "area_codes": [
+              "216"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": [
+          "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-6e089412b3cc4ac091245367dbceae71",
+      "parent_execution_id": "run-829f78aa9c3242cab0f7f3abaa868335",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

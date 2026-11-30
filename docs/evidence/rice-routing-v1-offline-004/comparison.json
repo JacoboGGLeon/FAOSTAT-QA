@@ -1,0 +1,415 @@
+{
+  "offline_before": {
+    "flat": 10,
+    "hkb": 6
+  },
+  "offline_after": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "prior_live": {
+    "flat": 10,
+    "hkb": 6
+  },
+  "live_inference_requests": 0,
+  "installed_wheel_tests": 90,
+  "application_wheel_sha256": "fb73ddd9f8ab6d3b5b6eef7e543a48599b801b6234ebb2f38f2d4f47d6503902",
+  "l3_metadata_signatures": 5,
+  "catalog_series": 891,
+  "changed_sql_inputs": 4,
+  "baseline_summary_sha256": "4da0a55b5dfbae76d9aa3a64eac6139494d0d393fa52663f890416ce5c4f0cd7",
+  "runs": [
+    {
+      "case_id": "brazil-explicit",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "brazil-explicit",
+      "method": "hkb",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "brazil-synonym",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "brazil-synonym",
+      "method": "hkb",
+      "before_passed": false,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": true
+    },
+    {
+      "case_id": "thailand-explicit",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "thailand-explicit",
+      "method": "hkb",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 4
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "thailand-synonym",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "thailand-synonym",
+      "method": "hkb",
+      "before_passed": false,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 4
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": true
+    },
+    {
+      "case_id": "japan-explicit",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "japan-explicit",
+      "method": "hkb",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "japan-synonym",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "japan-synonym",
+      "method": "hkb",
+      "before_passed": false,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": true
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "method": "hkb",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "method": "hkb",
+      "before_passed": false,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": true
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "method": "hkb",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "GT"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 0
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "GT"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 0
+        }
+      },
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "method": "flat",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": null,
+      "after_l3": null,
+      "changed_sql_input": false
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "method": "hkb",
+      "before_passed": true,
+      "after_passed": true,
+      "before_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "after_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 1
+        }
+      },
+      "changed_sql_input": false
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+[
+  {
+    "case_id": "viet-nam-cross-table",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT",
+      "QI"
+    ],
+    "selected_series": [
+      "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+      "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f"
+    ],
+    "row_ids": [
+      "e9d7b719b8da253408abc03e9ef43316f5099c4dc7300daa0801422686d9ccdf",
+      "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295"
+    ],
+    "candidates_included": 2,
+    "truncated": false,
+    "input_bytes": 2533,
+    "elapsed_ms": 5506.178600015119
+  },
+  {
+    "case_id": "viet-nam-cross-table",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT",
+      "QI"
+    ],
+    "selected_series": [
+      "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+      "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f"
+    ],
+    "row_ids": [
+      "e9d7b719b8da253408abc03e9ef43316f5099c4dc7300daa0801422686d9ccdf",
+      "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295"
+    ],
+    "candidates_included": 2,
+    "truncated": false,
+    "input_bytes": 2801,
+    "elapsed_ms": 3041.7288000462577
+  },
+  {
+    "case_id": "bangladesh-two-years",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711"
+    ],
+    "row_ids": [
+      "37801dfd3c9cf1ad616d07483713a81f5ae4cc626d968c02435d51cf4b57488f",
+      "7cd062f0d1f5e0b7d5c01bd45357e6f2a698f9d8f175a496ac3127e0f7b9b7ee"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2487,
+    "elapsed_ms": 2703.744799946435
+  },
+  {
+    "case_id": "bangladesh-two-years",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711"
+    ],
+    "row_ids": [
+      "37801dfd3c9cf1ad616d07483713a81f5ae4cc626d968c02435d51cf4b57488f",
+      "7cd062f0d1f5e0b7d5c01bd45357e6f2a698f9d8f175a496ac3127e0f7b9b7ee"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2227,
+    "elapsed_ms": 2550.7657999405637
+  },
+  {
+    "case_id": "philippines-index",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "QI"
+    ],
+    "selected_series": [
+      "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003"
+    ],
+    "row_ids": [
+      "09b444c702b8f6c7223a855fe8cdac83a5235a637acc173f3af81024a0cab3ce"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2242,
+    "elapsed_ms": 2441.1198999732733
+  },
+  {
+    "case_id": "philippines-index",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "QI"
+    ],
+    "selected_series": [
+      "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003"
+    ],
+    "row_ids": [
+      "09b444c702b8f6c7223a855fe8cdac83a5235a637acc173f3af81024a0cab3ce"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2502,
+    "elapsed_ms": 2514.1855999827385
+  },
+  {
+    "case_id": "australia-source",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7"
+    ],
+    "row_ids": [
+      "6896a044f05ccea1b23af4d20db83ea5c6cb0d1a9e7f0db67750e963a5ebd80a"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2459,
+    "elapsed_ms": 2682.9975999426097
+  },
+  {
+    "case_id": "australia-source",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "answer",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7"
+    ],
+    "row_ids": [
+      "6896a044f05ccea1b23af4d20db83ea5c6cb0d1a9e7f0db67750e963a5ebd80a"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2199,
+    "elapsed_ms": 2549.5574000524357
+  },
+  {
+    "case_id": "pakistan-unspecified-emissions",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true,
+      "alternatives_exact": true
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": false,
+    "input_bytes": 2559,
+    "elapsed_ms": 2903.5980999469757
+  },
+  {
+    "case_id": "pakistan-unspecified-emissions",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true,
+      "alternatives_exact": true
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 3,
+    "truncated": false,
+    "input_bytes": 2819,
+    "elapsed_ms": 3054.9847000511363
+  },
+  {
+    "case_id": "korea-unspecified-index",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true,
+      "alternatives_exact": true
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 2,
+    "truncated": false,
+    "input_bytes": 2681,
+    "elapsed_ms": 2960.4288999689743
+  },
+  {
+    "case_id": "korea-unspecified-index",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true,
+      "alternatives_exact": true
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 2,
+    "truncated": false,
+    "input_bytes": 2421,
+    "elapsed_ms": 2926.6847000690177
+  },
+  {
+    "case_id": "cambodia-co2eq-variants",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true,
+      "alternatives_exact": true
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 2,
+    "truncated": false,
+    "input_bytes": 2415,
+    "elapsed_ms": 2675.9486999362707
+  },
+  {
+    "case_id": "cambodia-co2eq-variants",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true,
+      "alternatives_exact": true
+    },
+    "action": "clarify",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 2,
+    "truncated": false,
+    "input_bytes": 2675,
+    "elapsed_ms": 3082.181799924001
+  },
+  {
+    "case_id": "myanmar-unsupported-unit",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "unresolved_series",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 0,
+    "truncated": false,
+    "input_bytes": 2302,
+    "elapsed_ms": 2335.958300041966
+  },
+  {
+    "case_id": "myanmar-unsupported-unit",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "unresolved_series",
+    "contexts": [],
+    "selected_series": [],
+    "row_ids": [],
+    "candidates_included": 0,
+    "truncated": false,
+    "input_bytes": 2048,
+    "elapsed_ms": 2367.43830004707
+  },
+  {
+    "case_id": "nepal-partial",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "incomplete",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+    ],
+    "row_ids": [
+      "84f4d14cdeb66ce0f0277c3d03b3a74e9f6cc4a648cea9e4c70e7cc7061fde47"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2385,
+    "elapsed_ms": 3023.7204000586644
+  },
+  {
+    "case_id": "nepal-partial",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "incomplete",
+    "contexts": [
+      "GT"
+    ],
+    "selected_series": [
+      "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+    ],
+    "row_ids": [
+      "84f4d14cdeb66ce0f0277c3d03b3a74e9f6cc4a648cea9e4c70e7cc7061fde47"
+    ],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2645,
+    "elapsed_ms": 2958.8206000626087
+  },
+  {
+    "case_id": "egypt-missing-year",
+    "method": "hkb",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "missing_observation",
+    "contexts": [
+      "QI"
+    ],
+    "selected_series": [
+      "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+    ],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2465,
+    "elapsed_ms": 2529.9570000497624
+  },
+  {
+    "case_id": "egypt-missing-year",
+    "method": "flat",
+    "model_ok": true,
+    "passed": true,
+    "validation_errors": [],
+    "metrics": {
+      "years_exact": true,
+      "action_exact": true,
+      "series_exact": true,
+      "rows_exact": true,
+      "unsupported_exact": true
+    },
+    "action": "missing_observation",
+    "contexts": [
+      "QI"
+    ],
+    "selected_series": [
+      "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+    ],
+    "row_ids": [],
+    "candidates_included": 1,
+    "truncated": false,
+    "input_bytes": 2205,
+    "elapsed_ms": 2676.837999955751
+  }
+]

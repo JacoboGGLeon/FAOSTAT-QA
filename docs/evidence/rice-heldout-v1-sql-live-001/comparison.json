@@ -1,0 +1,832 @@
+{
+  "sdk": "2.1.9",
+  "telemetry": "monotonic per-case elapsed and SDK inference duration",
+  "frozen_design_commit": "0894f98",
+  "execution": {
+    "context": {
+      "requests": 20,
+      "order_first": {
+        "flat": 5,
+        "hkb": 5
+      }
+    },
+    "sql": {
+      "requests": 20,
+      "order_first": {
+        "hkb": 5,
+        "flat": 5
+      }
+    }
+  },
+  "by_method": {
+    "flat": {
+      "context": {
+        "passed": 10,
+        "actor_accepted": 10,
+        "elapsed": {
+          "n": 10,
+          "median_ms": 2676.393,
+          "min_ms": 2367.438,
+          "max_ms": 5506.179
+        },
+        "inference": {
+          "n": 10,
+          "median_ms": 2309.171,
+          "min_ms": 2027.353,
+          "max_ms": 3685.509
+        }
+      },
+      "sql": {
+        "passed": 10,
+        "actor_accepted": 10,
+        "elapsed": {
+          "n": 10,
+          "median_ms": 1628.705,
+          "min_ms": 1003.059,
+          "max_ms": 2281.93
+        },
+        "inference": {
+          "n": 10,
+          "median_ms": 1229.227,
+          "min_ms": 664.018,
+          "max_ms": 1597.709
+        }
+      },
+      "paired_stage_elapsed": {
+        "n": 10,
+        "median_ms": 4150.861,
+        "min_ms": 3699.778,
+        "max_ms": 7454.082
+      },
+      "paired_inference": {
+        "n": 10,
+        "median_ms": 3440.954,
+        "min_ms": 2990.578,
+        "max_ms": 5193.758
+      }
+    },
+    "hkb": {
+      "context": {
+        "passed": 10,
+        "actor_accepted": 10,
+        "elapsed": {
+          "n": 10,
+          "median_ms": 2831.283,
+          "min_ms": 2335.958,
+          "max_ms": 3082.182
+        },
+        "inference": {
+          "n": 10,
+          "median_ms": 2453.976,
+          "min_ms": 1995.424,
+          "max_ms": 2708.375
+        }
+      },
+      "sql": {
+        "passed": 10,
+        "actor_accepted": 10,
+        "elapsed": {
+          "n": 10,
+          "median_ms": 1753.669,
+          "min_ms": 1119.149,
+          "max_ms": 3838.962
+        },
+        "inference": {
+          "n": 10,
+          "median_ms": 1221.61,
+          "min_ms": 675.919,
+          "max_ms": 2517.718
+        }
+      },
+      "paired_stage_elapsed": {
+        "n": 10,
+        "median_ms": 4374.358,
+        "min_ms": 3455.107,
+        "max_ms": 6880.691
+      },
+      "paired_inference": {
+        "n": 10,
+        "median_ms": 3574.254,
+        "min_ms": 2671.343,
+        "max_ms": 5155.616
+      }
+    }
+  },
+  "identical_projected_input_pairs": 10,
+  "compiler_passed": 20,
+  "paired_elapsed_delta_hkb_minus_flat": {
+    "context": {
+      "hkb_first": {
+        "n": 5,
+        "median_ms": 33.744,
+        "min_ms": -146.881,
+        "max_ms": 152.979
+      },
+      "flat_first": {
+        "n": 5,
+        "median_ms": 73.066,
+        "min_ms": -2464.45,
+        "max_ms": 406.233
+      }
+    },
+    "sql": {
+      "hkb_first": {
+        "n": 5,
+        "median_ms": 188.373,
+        "min_ms": 110.075,
+        "max_ms": 1891.058
+      },
+      "flat_first": {
+        "n": 5,
+        "median_ms": -46.061,
+        "min_ms": -419.413,
+        "max_ms": 95.762
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "viet-nam-cross-table",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 1,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 3685.509,
+            "elapsed_ms": 5506.178600015119,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 2,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1508.249,
+            "elapsed_ms": 1947.9037000564858,
+            "compiler_ok": true,
+            "row_ids": [
+              "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295",
+              "e9d7b719b8da253408abc03e9ef43316f5099c4dc7300daa0801422686d9ccdf"
+            ],
+            "input_sha256": "a03d215c052242d947a13acb4fb724b5fc347b880857188f9b1a518cf6f6bb7a"
+          },
+          "paired_stage_elapsed_ms": 7454.082300071605,
+          "paired_inference_ms": 5193.758
+        },
+        "hkb": {
+          "context": {
+            "attempt": 2,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2637.898,
+            "elapsed_ms": 3041.7288000462577,
+            "l3": {
+              "contexts": [
+                "GT",
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 1,
+                "QI": 1
+              }
+            },
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 1,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2517.718,
+            "elapsed_ms": 3838.9617999782786,
+            "compiler_ok": true,
+            "row_ids": [
+              "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295",
+              "e9d7b719b8da253408abc03e9ef43316f5099c4dc7300daa0801422686d9ccdf"
+            ],
+            "input_sha256": "a03d215c052242d947a13acb4fb724b5fc347b880857188f9b1a518cf6f6bb7a"
+          },
+          "paired_stage_elapsed_ms": 6880.690600024536,
+          "paired_inference_ms": 5155.616
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "bangladesh-two-years",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 4,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2173.843,
+            "elapsed_ms": 2550.7657999405637,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 3,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1572.54,
+            "elapsed_ms": 1938.0462000845,
+            "compiler_ok": true,
+            "row_ids": [
+              "37801dfd3c9cf1ad616d07483713a81f5ae4cc626d968c02435d51cf4b57488f",
+              "7cd062f0d1f5e0b7d5c01bd45357e6f2a698f9d8f175a496ac3127e0f7b9b7ee"
+            ],
+            "input_sha256": "4830f34511b5139cd787be41f57971864563bcd7901c74b530e4b0999034503d"
+          },
+          "paired_stage_elapsed_ms": 4488.812000025064,
+          "paired_inference_ms": 3746.383
+        },
+        "hkb": {
+          "context": {
+            "attempt": 3,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2318.802,
+            "elapsed_ms": 2703.744799946435,
+            "l3": {
+              "contexts": [
+                "GT"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 1,
+                "QI": 0
+              }
+            },
+            "scoped_series_count": 3
+          },
+          "sql": {
+            "attempt": 4,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1565.181,
+            "elapsed_ms": 1946.0564000764862,
+            "compiler_ok": true,
+            "row_ids": [
+              "37801dfd3c9cf1ad616d07483713a81f5ae4cc626d968c02435d51cf4b57488f",
+              "7cd062f0d1f5e0b7d5c01bd45357e6f2a698f9d8f175a496ac3127e0f7b9b7ee"
+            ],
+            "input_sha256": "4830f34511b5139cd787be41f57971864563bcd7901c74b530e4b0999034503d"
+          },
+          "paired_stage_elapsed_ms": 4649.801200022921,
+          "paired_inference_ms": 3883.983
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "philippines-index",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 5,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2089.46,
+            "elapsed_ms": 2441.1198999732733,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 6,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1251.779,
+            "elapsed_ms": 1669.8511999566108,
+            "compiler_ok": true,
+            "row_ids": [
+              "09b444c702b8f6c7223a855fe8cdac83a5235a637acc173f3af81024a0cab3ce"
+            ],
+            "input_sha256": "ea4bde4301b08e53c1315cbfcdb5b165d0a2d698a765ba270c7356771df8dd48"
+          },
+          "paired_stage_elapsed_ms": 4110.971099929884,
+          "paired_inference_ms": 3341.239
+        },
+        "hkb": {
+          "context": {
+            "attempt": 6,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2148.408,
+            "elapsed_ms": 2514.1855999827385,
+            "l3": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 1
+              }
+            },
+            "scoped_series_count": 2
+          },
+          "sql": {
+            "attempt": 5,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1421.239,
+            "elapsed_ms": 1842.0555000193417,
+            "compiler_ok": true,
+            "row_ids": [
+              "09b444c702b8f6c7223a855fe8cdac83a5235a637acc173f3af81024a0cab3ce"
+            ],
+            "input_sha256": "ea4bde4301b08e53c1315cbfcdb5b165d0a2d698a765ba270c7356771df8dd48"
+          },
+          "paired_stage_elapsed_ms": 4356.24110000208,
+          "paired_inference_ms": 3569.647
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "australia-source",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 8,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2186.539,
+            "elapsed_ms": 2549.5574000524357,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 7,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1206.675,
+            "elapsed_ms": 1587.559700012207,
+            "compiler_ok": true,
+            "row_ids": [
+              "6896a044f05ccea1b23af4d20db83ea5c6cb0d1a9e7f0db67750e963a5ebd80a"
+            ],
+            "input_sha256": "ac32e34eb5da3d134df591b58b59025a888f1664b541dc0829932ffd7fe6c4e1"
+          },
+          "paired_stage_elapsed_ms": 4137.117100064643,
+          "paired_inference_ms": 3393.214
+        },
+        "hkb": {
+          "context": {
+            "attempt": 7,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2324.168,
+            "elapsed_ms": 2682.9975999426097,
+            "l3": {
+              "contexts": [
+                "GT"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 1,
+                "QI": 0
+              }
+            },
+            "scoped_series_count": 3
+          },
+          "sql": {
+            "attempt": 8,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1142.411,
+            "elapsed_ms": 1541.4986000396311,
+            "compiler_ok": true,
+            "row_ids": [
+              "6896a044f05ccea1b23af4d20db83ea5c6cb0d1a9e7f0db67750e963a5ebd80a"
+            ],
+            "input_sha256": "ac32e34eb5da3d134df591b58b59025a888f1664b541dc0829932ffd7fe6c4e1"
+          },
+          "paired_stage_elapsed_ms": 4224.496199982241,
+          "paired_inference_ms": 3466.579
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "pakistan-unspecified-emissions",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 9,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2563.441,
+            "elapsed_ms": 2903.5980999469757,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 10,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 664.018,
+            "elapsed_ms": 1003.0593000119552,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "e9ec96c88e618a6139018687195dc1af019da740f47ce4ae944e6132feda89a2"
+          },
+          "paired_stage_elapsed_ms": 3906.657399958931,
+          "paired_inference_ms": 3227.459
+        },
+        "hkb": {
+          "context": {
+            "attempt": 10,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2708.375,
+            "elapsed_ms": 3054.9847000511363,
+            "l3": {
+              "contexts": [
+                "GT"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 1,
+                "QI": 0
+              }
+            },
+            "scoped_series_count": 3
+          },
+          "sql": {
+            "attempt": 9,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1300.808,
+            "elapsed_ms": 1665.2818000875413,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "e9ec96c88e618a6139018687195dc1af019da740f47ce4ae944e6132feda89a2"
+          },
+          "paired_stage_elapsed_ms": 4720.266500138678,
+          "paired_inference_ms": 4009.183
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "korea-unspecified-index",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 12,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2596.346,
+            "elapsed_ms": 2926.6847000690177,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 11,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 892.347,
+            "elapsed_ms": 1237.9193999804556,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "afe2eb2cbf108887089a58a323f69e8df27e7ea21235b29c579c8ad7cd3e95d8"
+          },
+          "paired_stage_elapsed_ms": 4164.604100049473,
+          "paired_inference_ms": 3488.693
+        },
+        "hkb": {
+          "context": {
+            "attempt": 11,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2620.965,
+            "elapsed_ms": 2960.4288999689743,
+            "l3": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 1
+              }
+            },
+            "scoped_series_count": 2
+          },
+          "sql": {
+            "attempt": 12,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 957.896,
+            "elapsed_ms": 1333.681899937801,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "afe2eb2cbf108887089a58a323f69e8df27e7ea21235b29c579c8ad7cd3e95d8"
+          },
+          "paired_stage_elapsed_ms": 4294.110799906775,
+          "paired_inference_ms": 3578.861
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "cambodia-co2eq-variants",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 13,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2324.526,
+            "elapsed_ms": 2675.9486999362707,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 14,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 666.052,
+            "elapsed_ms": 1023.8297999603674,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "5cfcb46f5ccbd0af611d6a37a8bde91fbc5cb49c29f66c490b305e0f060e88b9"
+          },
+          "paired_stage_elapsed_ms": 3699.778499896638,
+          "paired_inference_ms": 2990.578
+        },
+        "hkb": {
+          "context": {
+            "attempt": 14,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2684.182,
+            "elapsed_ms": 3082.181799924001,
+            "l3": {
+              "contexts": [
+                "GT"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 1,
+                "QI": 0
+              }
+            },
+            "scoped_series_count": 3
+          },
+          "sql": {
+            "attempt": 13,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 852.554,
+            "elapsed_ms": 1212.202399969101,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "5cfcb46f5ccbd0af611d6a37a8bde91fbc5cb49c29f66c490b305e0f060e88b9"
+          },
+          "paired_stage_elapsed_ms": 4294.384199893102,
+          "paired_inference_ms": 3536.736
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "myanmar-unsupported-unit",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 16,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2027.353,
+            "elapsed_ms": 2367.43830004707,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 15,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1044.614,
+            "elapsed_ms": 1405.6959999725223,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "4148f750fe821c27373ab7a9f6018371cebc754e0670cfecfd326f2363079b7e"
+          },
+          "paired_stage_elapsed_ms": 3773.134300019592,
+          "paired_inference_ms": 3071.967
+        },
+        "hkb": {
+          "context": {
+            "attempt": 15,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1995.424,
+            "elapsed_ms": 2335.958300041966,
+            "l3": {
+              "contexts": [],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 0
+              }
+            },
+            "scoped_series_count": 0
+          },
+          "sql": {
+            "attempt": 16,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 675.919,
+            "elapsed_ms": 1119.1485000308603,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "4148f750fe821c27373ab7a9f6018371cebc754e0670cfecfd326f2363079b7e"
+          },
+          "paired_stage_elapsed_ms": 3455.1068000728264,
+          "paired_inference_ms": 2671.343
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "nepal-partial",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 17,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2661.594,
+            "elapsed_ms": 3023.7204000586644,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 18,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1280.948,
+            "elapsed_ms": 1961.5146999713033,
+            "compiler_ok": true,
+            "row_ids": [
+              "84f4d14cdeb66ce0f0277c3d03b3a74e9f6cc4a648cea9e4c70e7cc7061fde47"
+            ],
+            "input_sha256": "c41273892d88cb82aeca02ce68dbb91fba7e47fca75e8bb6490a7d989c068cd1"
+          },
+          "paired_stage_elapsed_ms": 4985.235100029968,
+          "paired_inference_ms": 3942.5420000000004
+        },
+        "hkb": {
+          "context": {
+            "attempt": 18,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2583.784,
+            "elapsed_ms": 2958.8206000626087,
+            "l3": {
+              "contexts": [
+                "GT"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 1,
+                "QI": 0
+              }
+            },
+            "scoped_series_count": 3
+          },
+          "sql": {
+            "attempt": 17,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1579.033,
+            "elapsed_ms": 2071.589899947867,
+            "compiler_ok": true,
+            "row_ids": [
+              "84f4d14cdeb66ce0f0277c3d03b3a74e9f6cc4a648cea9e4c70e7cc7061fde47"
+            ],
+            "input_sha256": "c41273892d88cb82aeca02ce68dbb91fba7e47fca75e8bb6490a7d989c068cd1"
+          },
+          "paired_stage_elapsed_ms": 5030.4105000104755,
+          "paired_inference_ms": 4162.817
+        }
+      },
+      "same_sql_input": true
+    },
+    {
+      "case_id": "egypt-missing-year",
+      "methods": {
+        "flat": {
+          "context": {
+            "attempt": 20,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2293.815,
+            "elapsed_ms": 2676.837999955751,
+            "l3": null,
+            "scoped_series_count": 5
+          },
+          "sql": {
+            "attempt": 19,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1597.709,
+            "elapsed_ms": 2281.9302999414504,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "0734663a5eceebe7119b09c3548e74668fbddeec169c74c2e8a8b87d5c589412"
+          },
+          "paired_stage_elapsed_ms": 4958.768299897201,
+          "paired_inference_ms": 3891.5240000000003
+        },
+        "hkb": {
+          "context": {
+            "attempt": 19,
+            "first_in_pair": true,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 2150.012,
+            "elapsed_ms": 2529.9570000497624,
+            "l3": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 1
+              }
+            },
+            "scoped_series_count": 2
+          },
+          "sql": {
+            "attempt": 20,
+            "first_in_pair": false,
+            "passed": true,
+            "actor_ok": true,
+            "actor_ms": 1112.005,
+            "elapsed_ms": 1862.5174999469891,
+            "compiler_ok": true,
+            "row_ids": [],
+            "input_sha256": "0734663a5eceebe7119b09c3548e74668fbddeec169c74c2e8a8b87d5c589412"
+          },
+          "paired_stage_elapsed_ms": 4392.474499996752,
+          "paired_inference_ms": 3262.0170000000003
+        }
+      },
+      "same_sql_input": true
+    }
+  ]
+}

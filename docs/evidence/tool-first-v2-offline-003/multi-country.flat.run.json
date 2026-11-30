@@ -1,0 +1,703 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+    "retrieval": {
+      "handle": "8af93614867942a5ad9a18e77411a3a2",
+      "count": 8,
+      "truncated": true
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+          "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": true
+      },
+      "mapping": {
+        "c0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "c1": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "c2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+        "c3": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "c4": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "c5": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "c6": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+        "c7": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f"
+      },
+      "input_bytes_upper_bound": 3237,
+      "input_budget_bytes": 3300,
+      "candidates_included": 8,
+      "schema_sha256": "e7a6ec0e0907f333ab698ac7f7a193b12309980606df75128b34a893ec340e23"
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "years": [
+        2020
+      ],
+      "unsupported": []
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.525259487249677
+        },
+        {
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -5.445629239679142
+        },
+        {
+          "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.1318426403935
+        },
+        {
+          "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -5.1318375918895764
+        },
+        {
+          "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.073708807195712
+        },
+        {
+          "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          "table_code": "GT",
+          "area_code": "100",
+          "area": "India",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.069154788072763
+        },
+        {
+          "series_id": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+          "table_code": "QI",
+          "area_code": "100",
+          "area": "India",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -4.975580037918448
+        },
+        {
+          "series_id": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f",
+          "table_code": "GT",
+          "area_code": "100",
+          "area": "India",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -4.6888789244547056
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "100",
+          "area": "India"
+        },
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": true,
+      "examined": 10,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"india\" OR \"kt\" OR \"mexico\" OR \"tier\"",
+        "area_codes": [
+          "100",
+          "138"
+        ],
+        "contexts": null,
+        "candidate_limit": 8
+      }
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-cdecc6a6ecea4b50960ccc5b0f701c66",
+      "run-21e0bf8b0e4f419cb2d4ac3398508ca4",
+      "run-04a9e326ea2c43bfb293611b73e5e686"
+    ],
+    "writes": [
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 5257,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-5002519733ed40f1ac36d492bb0bfa1d",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "8af93614867942a5ad9a18e77411a3a2",
+          "count": 8,
+          "truncated": true
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "8af93614867942a5ad9a18e77411a3a2",
+          "count": 8,
+          "truncated": true
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-cdecc6a6ecea4b50960ccc5b0f701c66",
+      "parent_execution_id": "run-5002519733ed40f1ac36d492bb0bfa1d",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "8af93614867942a5ad9a18e77411a3a2",
+              "count": 8,
+              "truncated": true
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "8af93614867942a5ad9a18e77411a3a2",
+              "count": 8,
+              "truncated": true
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-783683440f3f4e88b1892a1de8d47df6",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "8af93614867942a5ad9a18e77411a3a2",
+                    "count": 8,
+                    "truncated": true
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+            },
+            "tool_input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-4e85f3402c0941ffbad4b99629d95bc2",
+          "parent_execution_id": "run-cdecc6a6ecea4b50960ccc5b0f701c66",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "f2021199572f4b168a08b637752c6fc6",
+          "count": 8
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "f2021199572f4b168a08b637752c6fc6",
+          "count": 8
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-21e0bf8b0e4f419cb2d4ac3398508ca4",
+      "parent_execution_id": "run-5002519733ed40f1ac36d492bb0bfa1d",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "f2021199572f4b168a08b637752c6fc6",
+              "count": 8
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "f2021199572f4b168a08b637752c6fc6",
+              "count": 8
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-b0dcd5d0af794042912d78a38de4fa85",
+              "name": "compact_candidates",
+              "input": {
+                "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+                "retrieval": {
+                  "handle": "8af93614867942a5ad9a18e77411a3a2",
+                  "count": 8,
+                  "truncated": true
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "f2021199572f4b168a08b637752c6fc6",
+                    "count": 8
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+              "retrieval": {
+                "handle": "8af93614867942a5ad9a18e77411a3a2",
+                "count": 8,
+                "truncated": true
+              }
+            },
+            "tool_input": {
+              "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+              "retrieval": {
+                "handle": "8af93614867942a5ad9a18e77411a3a2",
+                "count": 8,
+                "truncated": true
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-37daeb3ed97b4a0bb74d8d0e11027b31",
+          "parent_execution_id": "run-21e0bf8b0e4f419cb2d4ac3398508ca4",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c2\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c3\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c4\",\"GT\",\"Mexico\",\"Rice Cultivation\",\"Emissions (CO2eq) from CH4 (AR5)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c5\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]",
+              "[\"c6\",\"QI\",\"India\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c7\",\"GT\",\"India\",\"Rice Cultivation\",\"Emissions (CO2eq) (AR5)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": true
+          },
+          "mapping": {
+            "c0": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "c1": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "c2": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+            "c3": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+            "c4": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+            "c5": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+            "c6": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+            "c7": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f"
+          },
+          "input_bytes_upper_bound": 3237,
+          "input_budget_bytes": 3300,
+          "candidates_included": 8,
+          "schema_sha256": "e7a6ec0e0907f333ab698ac7f7a193b12309980606df75128b34a893ec340e23"
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.525259487249677
+            },
+            {
+              "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -5.445629239679142
+            },
+            {
+              "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.1318426403935
+            },
+            {
+              "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -5.1318375918895764
+            },
+            {
+              "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+              "table_code": "GT",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice Cultivation",
+              "element_code": "724413",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.073708807195712
+            },
+            {
+              "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+              "table_code": "GT",
+              "area_code": "100",
+              "area": "India",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.069154788072763
+            },
+            {
+              "series_id": "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+              "table_code": "QI",
+              "area_code": "100",
+              "area": "India",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -4.975580037918448
+            },
+            {
+              "series_id": "ded5077339376bf4c2b0498590078ad6a486291e685690335736cbb666677b7f",
+              "table_code": "GT",
+              "area_code": "100",
+              "area": "India",
+              "item": "Rice Cultivation",
+              "element_code": "723113",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -4.6888789244547056
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "100",
+              "area": "India"
+            },
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": true,
+          "examined": 10,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"india\" OR \"kt\" OR \"mexico\" OR \"tier\"",
+            "area_codes": [
+              "100",
+              "138"
+            ],
+            "contexts": null,
+            "candidate_limit": 8
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "years": [
+            2020
+          ],
+          "unsupported": []
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-04a9e326ea2c43bfb293611b73e5e686",
+      "parent_execution_id": "run-5002519733ed40f1ac36d492bb0bfa1d",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

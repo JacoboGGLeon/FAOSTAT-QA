@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"clarify\"], \"title\": \"Action\", \"type\": \"string\"}, \"parameter_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Parameter Refs\", \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}}, \"required\": [\"action\", \"parameter_refs\"], \"title\": \"SQLSelectionPlan\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"For 2020, show Nepal's rice production index.\",\n  \"resolution\": \"clarify\",\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_ref\": \"s0\",\n      \"area\": \"Nepal\",\n      \"element\": \"Gross per capita Production Index Number (2014-2016 = 100)\",\n      \"unit\": \"\",\n      \"source\": \"\"\n    },\n    {\n      \"series_ref\": \"s1\",\n      \"area\": \"Nepal\",\n      \"element\": \"Gross Production Index Number (2014-2016 = 100)\",\n      \"unit\": \"\",\n      \"source\": \"\"\n    }\n  ],\n  \"year_refs\": {\n    \"y0\": 2020\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

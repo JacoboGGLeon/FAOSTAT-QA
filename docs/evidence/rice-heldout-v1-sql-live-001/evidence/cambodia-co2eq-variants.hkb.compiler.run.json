@@ -1,0 +1,166 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-d3cbeb8d892e4de195ae7fb3449f7dd3",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Cambodia",
+              "element": "Emissions (CO2eq) from CH4 (AR5)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Cambodia",
+              "element": "Emissions (CO2eq) (AR5)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2016
+          }
+        },
+        "bindings": {
+          "s0": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+          "s1": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+          "y0": 2016
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "clarify",
+            "sql": "",
+            "parameters": []
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2016
+        }
+      },
+      "bindings": {
+        "s0": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+        "s1": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+        "y0": 2016
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) from CH4 (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Cambodia",
+            "element": "Emissions (CO2eq) (AR5)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2016
+        }
+      },
+      "bindings": {
+        "s0": "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+        "s1": "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af",
+        "y0": 2016
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-c52274bfe9f94202b8953fb55d44b1c5",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

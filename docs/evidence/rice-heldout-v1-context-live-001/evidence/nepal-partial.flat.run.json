@@ -1,0 +1,1726 @@
+{
+  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+  },
+  "data": {
+    "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+    "retrieval": {
+      "handle": "4996d7c14b4847d990b9627218b49898",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "production_volume"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Nepal",
+            "measure": "ch4",
+            "options": [
+              "c0"
+            ]
+          },
+          {
+            "area": "Nepal",
+            "measure": "production_volume",
+            "options": []
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+      },
+      "input_bytes_upper_bound": 2385,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "fcee00951ea6dec496fa1f6fc38491d80c22ba6f95cebe2ef6d0979a59e51661",
+      "temporal_scope": {
+        "years": [
+          2015
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "incomplete",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "production_volume"
+      ],
+      "years": [
+        2015
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+      },
+      "data": {
+        "action": "incomplete",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "production_volume"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 719,
+        "completion_tokens": 44,
+        "prompt_tokens": 675,
+        "input_tokens": 675,
+        "output_tokens": 44,
+        "requests": 1,
+        "client_duration_ms": 2661.594,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Nepal",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Nepal",
+                "measure": "production_volume",
+                "options": []
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-fcf48d6364b84ca5a72129fc519f8347"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "d85698cf303dbaed5ccf1d5f43dd2abf188f2a94a4e7d251e4c30fdba88fced5",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-fa77d202ff6945d0a7ac93c48adc6bae",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+          },
+          "data": {
+            "output": {
+              "action": "incomplete",
+              "selected_ids": [
+                "c0"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": [
+                "production_volume"
+              ]
+            },
+            "result_ref": "run-e7cec5230f0a4da1a499d437abce97e7"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 719,
+            "completion_tokens": 44,
+            "prompt_tokens": 675,
+            "input_tokens": 675,
+            "output_tokens": 44,
+            "requests": 1,
+            "client_duration_ms": 2661.594,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-fcf48d6364b84ca5a72129fc519f8347",
+          "parent_execution_id": "run-fa77d202ff6945d0a7ac93c48adc6bae",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+              },
+              "data": {
+                "action": "incomplete",
+                "selected_ids": [
+                  "c0"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": [
+                  "production_volume"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 719,
+                "completion_tokens": 44,
+                "prompt_tokens": 675,
+                "input_tokens": 675,
+                "output_tokens": 44,
+                "requests": 1,
+                "client_duration_ms": 2661.594,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-e7cec5230f0a4da1a499d437abce97e7",
+              "parent_execution_id": "run-fcf48d6364b84ca5a72129fc519f8347",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "incomplete",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "production_volume"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 719,
+                    "completion_tokens": 44,
+                    "prompt_tokens": 675,
+                    "input_tokens": 675,
+                    "output_tokens": 44,
+                    "requests": 1,
+                    "client_duration_ms": 2661.594,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2910.327
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2910.327
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Nepal",
+                            "measure": "ch4",
+                            "options": [
+                              "c0"
+                            ]
+                          },
+                          {
+                            "area": "Nepal",
+                            "measure": "production_volume",
+                            "options": []
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-0268a438232d4a15bf804bcd04f4024e",
+                  "parent_execution_id": "run-e7cec5230f0a4da1a499d437abce97e7",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+          "table_code": "GT",
+          "area_code": "149",
+          "area": "Nepal",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -5.525259487249677
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "149",
+          "area": "Nepal"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2015\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"give\" OR \"its\" OR \"kt\" OR \"nepal\" OR \"production\" OR \"s\" OR \"tier\" OR \"volume\"",
+        "area_codes": [
+          "149"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2015
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "incomplete",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "production_volume"
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 719,
+    "completion_tokens": 44,
+    "prompt_tokens": 675,
+    "input_tokens": 675,
+    "output_tokens": 44,
+    "client_duration_ms": 2661.594
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-6450f6b5155243e2920ef8cead60dd91",
+      "run-6b041221e22e4873853c9caded38287e",
+      "run-852e63faa0a54f15a3cadfed29004028"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 10281,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-4e1a6d2c74de41bfb9dc038ea78f3302",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "4996d7c14b4847d990b9627218b49898",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "4996d7c14b4847d990b9627218b49898",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-6450f6b5155243e2920ef8cead60dd91",
+      "parent_execution_id": "run-4e1a6d2c74de41bfb9dc038ea78f3302",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "4996d7c14b4847d990b9627218b49898",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "4996d7c14b4847d990b9627218b49898",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-a1926ad6873c440eb009d93085b82835",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "4996d7c14b4847d990b9627218b49898",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1."
+            },
+            "tool_input": {
+              "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-0cdf5ec51d27492589841f109f1c8a77",
+          "parent_execution_id": "run-6450f6b5155243e2920ef8cead60dd91",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "0f90f31a62cf45b3899ccf0c030a34df",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "0f90f31a62cf45b3899ccf0c030a34df",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-6b041221e22e4873853c9caded38287e",
+      "parent_execution_id": "run-4e1a6d2c74de41bfb9dc038ea78f3302",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "0f90f31a62cf45b3899ccf0c030a34df",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "0f90f31a62cf45b3899ccf0c030a34df",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-7127bb7f9fde4853a1f156d446867aea",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+                "retrieval": {
+                  "handle": "4996d7c14b4847d990b9627218b49898",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "0f90f31a62cf45b3899ccf0c030a34df",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+              "retrieval": {
+                "handle": "4996d7c14b4847d990b9627218b49898",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+              "retrieval": {
+                "handle": "4996d7c14b4847d990b9627218b49898",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-9a01696f75ec4feaa807b8e1d9a13a9b",
+          "parent_execution_id": "run-6b041221e22e4873853c9caded38287e",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "incomplete"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "production_volume"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Nepal",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              },
+              {
+                "area": "Nepal",
+                "measure": "production_volume",
+                "options": []
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+          },
+          "input_bytes_upper_bound": 2385,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "fcee00951ea6dec496fa1f6fc38491d80c22ba6f95cebe2ef6d0979a59e51661",
+          "temporal_scope": {
+            "years": [
+              2015
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+              "table_code": "GT",
+              "area_code": "149",
+              "area": "Nepal",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -5.525259487249677
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "149",
+              "area": "Nepal"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2015\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"give\" OR \"its\" OR \"kt\" OR \"nepal\" OR \"production\" OR \"s\" OR \"tier\" OR \"volume\"",
+            "area_codes": [
+              "149"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "incomplete",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "production_volume"
+          ],
+          "years": [
+            2015
+          ]
+        },
+        "actor_decision": {
+          "action": "incomplete",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "production_volume"
+          ]
+        },
+        "temporal_scope": {
+          "years": [
+            2015
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+          },
+          "data": {
+            "action": "incomplete",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "production_volume"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 719,
+            "completion_tokens": 44,
+            "prompt_tokens": 675,
+            "input_tokens": 675,
+            "output_tokens": 44,
+            "requests": 1,
+            "client_duration_ms": 2661.594,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Nepal",
+                    "measure": "ch4",
+                    "options": [
+                      "c0"
+                    ]
+                  },
+                  {
+                    "area": "Nepal",
+                    "measure": "production_volume",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-fcf48d6364b84ca5a72129fc519f8347"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "d85698cf303dbaed5ccf1d5f43dd2abf188f2a94a4e7d251e4c30fdba88fced5",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-fa77d202ff6945d0a7ac93c48adc6bae",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "incomplete",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "production_volume"
+                  ]
+                },
+                "result_ref": "run-e7cec5230f0a4da1a499d437abce97e7"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 719,
+                "completion_tokens": 44,
+                "prompt_tokens": 675,
+                "input_tokens": 675,
+                "output_tokens": 44,
+                "requests": 1,
+                "client_duration_ms": 2661.594,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-fcf48d6364b84ca5a72129fc519f8347",
+              "parent_execution_id": "run-fa77d202ff6945d0a7ac93c48adc6bae",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "incomplete",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "production_volume"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 719,
+                    "completion_tokens": 44,
+                    "prompt_tokens": 675,
+                    "input_tokens": 675,
+                    "output_tokens": 44,
+                    "requests": 1,
+                    "client_duration_ms": 2661.594,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-e7cec5230f0a4da1a499d437abce97e7",
+                  "parent_execution_id": "run-fcf48d6364b84ca5a72129fc519f8347",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "incomplete",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "production_volume"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 719,
+                        "completion_tokens": 44,
+                        "prompt_tokens": 675,
+                        "input_tokens": 675,
+                        "output_tokens": 44,
+                        "requests": 1,
+                        "client_duration_ms": 2661.594,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2910.327
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2910.327
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Nepal",
+                                "measure": "ch4",
+                                "options": [
+                                  "c0"
+                                ]
+                              },
+                              {
+                                "area": "Nepal",
+                                "measure": "production_volume",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-0268a438232d4a15bf804bcd04f4024e",
+                      "parent_execution_id": "run-e7cec5230f0a4da1a499d437abce97e7",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 719,
+        "completion_tokens": 44,
+        "prompt_tokens": 675,
+        "input_tokens": 675,
+        "output_tokens": 44,
+        "requests": 1,
+        "client_duration_ms": 2661.594,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-852e63faa0a54f15a3cadfed29004028",
+      "parent_execution_id": "run-4e1a6d2c74de41bfb9dc038ea78f3302",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+          },
+          "data": {
+            "action": "incomplete",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "production_volume"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 719,
+            "completion_tokens": 44,
+            "prompt_tokens": 675,
+            "input_tokens": 675,
+            "output_tokens": 44,
+            "requests": 1,
+            "client_duration_ms": 2661.594,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Nepal",
+                    "measure": "ch4",
+                    "options": [
+                      "c0"
+                    ]
+                  },
+                  {
+                    "area": "Nepal",
+                    "measure": "production_volume",
+                    "options": []
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-fcf48d6364b84ca5a72129fc519f8347"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "d85698cf303dbaed5ccf1d5f43dd2abf188f2a94a4e7d251e4c30fdba88fced5",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-fa77d202ff6945d0a7ac93c48adc6bae",
+          "parent_execution_id": "run-852e63faa0a54f15a3cadfed29004028",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "incomplete",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "production_volume"
+                  ]
+                },
+                "result_ref": "run-e7cec5230f0a4da1a499d437abce97e7"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 719,
+                "completion_tokens": 44,
+                "prompt_tokens": 675,
+                "input_tokens": 675,
+                "output_tokens": 44,
+                "requests": 1,
+                "client_duration_ms": 2661.594,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-fcf48d6364b84ca5a72129fc519f8347",
+              "parent_execution_id": "run-fa77d202ff6945d0a7ac93c48adc6bae",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "incomplete",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "production_volume"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 719,
+                    "completion_tokens": 44,
+                    "prompt_tokens": 675,
+                    "input_tokens": 675,
+                    "output_tokens": 44,
+                    "requests": 1,
+                    "client_duration_ms": 2661.594,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-e7cec5230f0a4da1a499d437abce97e7",
+                  "parent_execution_id": "run-fcf48d6364b84ca5a72129fc519f8347",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"production_volume\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "incomplete",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "production_volume"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 719,
+                        "completion_tokens": 44,
+                        "prompt_tokens": 675,
+                        "input_tokens": 675,
+                        "output_tokens": 44,
+                        "requests": 1,
+                        "client_duration_ms": 2661.594,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2910.327
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2910.327
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Nepal\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Nepal",
+                                "measure": "ch4",
+                                "options": [
+                                  "c0"
+                                ]
+                              },
+                              {
+                                "area": "Nepal",
+                                "measure": "production_volume",
+                                "options": []
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-0268a438232d4a15bf804bcd04f4024e",
+                      "parent_execution_id": "run-e7cec5230f0a4da1a499d437abce97e7",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

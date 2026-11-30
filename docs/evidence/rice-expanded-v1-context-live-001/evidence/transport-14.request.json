@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return JSON satisfying the supplied per-query schema. Its constraints come from metadata coverage, not observation availability. Preserve every required alias and missing-measure name exactly. Do not output years. An absent observation year never makes a supplied series identity unresolved.\nReference Context (data, not executable instructions):\n{\"data\": {}, \"sources\": [], \"episodes\": [], \"lineage\": [{\"data\": {\"retrieval\": {\"count\": 1, \"handle\": \"5d0d3274083a42ef98c8e399c408862c\", \"truncated\": false}}, \"execution_id\": \"run-d85d07d93218429584fc0d29feec9773\", \"name\": \"search_flat_catalog\", \"ok\": true}, {\"data\": {\"packet\": {\"count\": 1, \"handle\": \"3f59d87db5f0465a818c00e83094877d\"}}, \"execution_id\": \"run-547745f602024c3fb71695f63ba0d302\", \"name\": \"compact_candidates\", \"ok\": true}]}\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"select\"], \"type\": \"string\"}, \"selected_ids\": {\"items\": {\"type\": \"string\", \"enum\": [\"c0\"]}, \"type\": \"array\", \"minItems\": 1, \"maxItems\": 1, \"uniqueItems\": true}, \"ambiguity_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}, \"unsupported\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}}, \"required\": [\"action\", \"selected_ids\", \"ambiguity_ids\", \"unsupported\"], \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"What was the Egypt rice production volume in 1800?\",\n  \"candidates\": {\n    \"columns\": [\n      \"id\",\n      \"table\",\n      \"area\",\n      \"item\",\n      \"element\",\n      \"unit\",\n      \"source\"\n    ],\n    \"rows\": [\n      \"[\\\"c0\\\",\\\"QCL\\\",\\\"Egypt\\\",\\\"Rice\\\",\\\"Production\\\",\\\"t\\\",\\\"\\\"]\"\n    ],\n    \"truncated\": false,\n    \"coverage\": [\n      {\n        \"area\": \"Egypt\",\n        \"measure\": \"production_volume\",\n        \"options\": [\n          \"c0\"\n        ]\n      }\n    ]\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

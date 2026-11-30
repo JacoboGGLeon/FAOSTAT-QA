@@ -1,0 +1,51 @@
+{
+  "design_commit": "9057346",
+  "application_commit": "6175711",
+  "sdk": "2.1.9",
+  "installed_wheel_sha256": "9a2f5faa16ebe95293132b9bdc92915b0397478f3255d0081bd8b2c6cc216e6b",
+  "installed_wheel_tests_passed": 90,
+  "snapshot": {
+    "tables": 7,
+    "observations": 93389,
+    "series": 17229,
+    "l3_signatures": 22
+  },
+  "scores": {
+    "flat": 10,
+    "hkb": 7
+  },
+  "blocked_hkb_cases": [
+    "brazil-three-tables",
+    "viet-nam-three-tables",
+    "india-three-tables-two-years"
+  ],
+  "matched_complete_pairs": [
+    "australia-incompatible-unit",
+    "bangladesh-production-and-index",
+    "egypt-absent-year",
+    "indonesia-methane-and-index",
+    "japan-methane-source",
+    "nepal-index-ambiguity",
+    "thailand-production"
+  ],
+  "timing": {
+    "samples": 400,
+    "repetitions_per_case_method": 20,
+    "starts_per_method_per_case": 10,
+    "local_catalog_common_pairs": {
+      "flat": {
+        "cases": 7,
+        "median_of_case_medians_ms": 17.3943,
+        "sum_scope_series_one_round": 484
+      },
+      "hkb": {
+        "cases": 7,
+        "median_of_case_medians_ms": 17.28875,
+        "sum_scope_series_one_round": 21
+      }
+    },
+    "scope_series_reduction_pct": 95.66115702479338
+  },
+  "live_inference_requests": 0,
+  "sql_fixture_requests": 17
+}

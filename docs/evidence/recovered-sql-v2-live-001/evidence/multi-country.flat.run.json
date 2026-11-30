@@ -1,0 +1,330 @@
+{
+  "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}"
+  },
+  "data": {
+    "action": "query",
+    "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?",
+    "parameter_refs": [
+      "s0",
+      "s1",
+      "y0"
+    ]
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 514,
+    "completion_tokens": 55,
+    "prompt_tokens": 459,
+    "input_tokens": 459,
+    "output_tokens": 55,
+    "requests": 1,
+    "client_duration_ms": 2104.118,
+    "inference_requests": 1,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2SQL_recovered_context",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+      "resolution": "select",
+      "unsupported": [],
+      "series_cards": [
+        {
+          "series_ref": "s0",
+          "area": "Mexico",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source": "FAO TIER 1"
+        },
+        {
+          "series_ref": "s1",
+          "area": "India",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source": "FAO TIER 1"
+        }
+      ],
+      "year_refs": {
+        "y0": 2020
+      }
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-354513897a3a4e7d9721d277918c7894"
+    ],
+    "writes": [
+      "action",
+      "parameter_refs",
+      "sql"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 680,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-92a1f195abee4af387b8b4ed2fd9abe7",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}"
+      },
+      "data": {
+        "output": {
+          "action": "query",
+          "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?",
+          "parameter_refs": [
+            "s0",
+            "s1",
+            "y0"
+          ]
+        },
+        "result_ref": "run-4955297522ac4aaabfbb711d004d6c29"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 514,
+        "completion_tokens": 55,
+        "prompt_tokens": 459,
+        "input_tokens": 459,
+        "output_tokens": 55,
+        "requests": 1,
+        "client_duration_ms": 2104.118,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2SQL_recovered_context"
+      },
+      "execution_id": "run-354513897a3a4e7d9721d277918c7894",
+      "parent_execution_id": "run-92a1f195abee4af387b8b4ed2fd9abe7",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}"
+          },
+          "data": {
+            "action": "query",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?",
+            "parameter_refs": [
+              "s0",
+              "s1",
+              "y0"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 514,
+            "completion_tokens": 55,
+            "prompt_tokens": 459,
+            "input_tokens": 459,
+            "output_tokens": 55,
+            "requests": 1,
+            "client_duration_ms": 2104.118,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "NL2SQL_recovered_context",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-4955297522ac4aaabfbb711d004d6c29",
+          "parent_execution_id": "run-354513897a3a4e7d9721d277918c7894",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"s1\",\n    \"y0\"\n  ]\n}"
+              },
+              "data": {
+                "action": "query",
+                "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year = ?",
+                "parameter_refs": [
+                  "s0",
+                  "s1",
+                  "y0"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 514,
+                "completion_tokens": 55,
+                "prompt_tokens": 459,
+                "input_tokens": 459,
+                "output_tokens": 55,
+                "requests": 1,
+                "client_duration_ms": 2104.118,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 2340.956
+                },
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 2340.956
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2SQL_recovered_context",
+                "input": {
+                  "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+                  "resolution": "select",
+                  "unsupported": [],
+                  "series_cards": [
+                    {
+                      "series_ref": "s0",
+                      "area": "Mexico",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source": "FAO TIER 1"
+                    },
+                    {
+                      "series_ref": "s1",
+                      "area": "India",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source": "FAO TIER 1"
+                    }
+                  ],
+                  "year_refs": {
+                    "y0": 2020
+                  }
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-b85340a98b09406f8fd0ec1f93a3935b",
+              "parent_execution_id": "run-4955297522ac4aaabfbb711d004d6c29",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

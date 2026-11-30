@@ -1,0 +1,107 @@
+{
+  "composition": "tool-first-v5-constrained-obligations",
+  "sdk": "2.1.9",
+  "provider": "ollama-runtime",
+  "framework": "native",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "reference_sha256": "d42fbe865d087ed50df3f45c7a3a5153f60430413b4b06a8ecdc83071898c2eb",
+  "source_sha256": "ed46e8c396746b98d43fdb1c6292a6d97be5e7d39fa5cb2359f71c5a95c19c4f",
+  "catalog_sha256": "742cff2ff8e064c6770122e91d5f251c8a1d60c266449a652f8ec29d32ab574f",
+  "request_cap": 20,
+  "case_order": {
+    "brazil-three-tables": [
+      "flat",
+      "hkb"
+    ],
+    "thailand-production": [
+      "hkb",
+      "flat"
+    ],
+    "viet-nam-three-tables": [
+      "flat",
+      "hkb"
+    ],
+    "japan-methane-source": [
+      "hkb",
+      "flat"
+    ],
+    "india-three-tables-two-years": [
+      "flat",
+      "hkb"
+    ],
+    "bangladesh-production-and-index": [
+      "hkb",
+      "flat"
+    ],
+    "indonesia-methane-and-index": [
+      "flat",
+      "hkb"
+    ],
+    "nepal-index-ambiguity": [
+      "hkb",
+      "flat"
+    ],
+    "egypt-absent-year": [
+      "flat",
+      "hkb"
+    ],
+    "australia-incompatible-unit": [
+      "hkb",
+      "flat"
+    ]
+  },
+  "max_candidates": null,
+  "input_budget_bytes": null,
+  "output_tokens": 512,
+  "turns": 1,
+  "retries": 0,
+  "concurrency": 1,
+  "instructions": "Return JSON satisfying the supplied per-query schema. Its constraints come from metadata coverage, not observation availability. Preserve every required alias and missing-measure name exactly. Do not output years. An absent observation year never makes a supplied series identity unresolved.",
+  "schema_template": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "select",
+          "clarify",
+          "unresolved",
+          "incomplete"
+        ],
+        "type": "string"
+      },
+      "selected_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "ambiguity_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "unsupported": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "action",
+      "selected_ids",
+      "ambiguity_ids",
+      "unsupported"
+    ],
+    "type": "object"
+  },
+  "schema_policy": "Per-query admissible action/ID/measure domains and cardinalities derived from metadata obligations; actual schema archived per packet",
+  "l3_routing_profile": "measure-compatible-all-tables-v2",
+  "catalog_implementation_sha256": "a332a8f99b6e7ee7eebe09f5a1045ec99d0eb268d75ba332d4ce3ec98094d9f9",
+  "coverage_profile": "rice-metadata-obligations-v1",
+  "coverage_implementation_sha256": "a924bb3bd5804de1827e47cc58d27b451d770b494662d49fe15eaace17bfba39",
+  "temporal_owner": "explicit-year-tool-v1; not model extraction",
+  "scope": "Independent question -> flat catalog Tool or L3/L2 Tools -> compact payload -> model selection. Metadata FTS5 profile; no embeddings or NL2SQL calls."
+}

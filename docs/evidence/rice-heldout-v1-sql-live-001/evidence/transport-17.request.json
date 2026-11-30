@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"incomplete\"], \"title\": \"Action\", \"type\": \"string\"}, \"parameter_refs\": {\"items\": {\"type\": \"string\", \"enum\": [\"s0\", \"y0\"]}, \"title\": \"Parameter Refs\", \"type\": \"array\", \"minItems\": 2, \"maxItems\": 2, \"uniqueItems\": true}}, \"required\": [\"action\", \"parameter_refs\"], \"title\": \"SQLSelectionPlan\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.\",\n  \"resolution\": \"incomplete\",\n  \"unsupported\": [\n    \"production_volume\"\n  ],\n  \"series_cards\": [\n    {\n      \"series_ref\": \"s0\",\n      \"area\": \"Nepal\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"FAO TIER 1\"\n    }\n  ],\n  \"year_refs\": {\n    \"y0\": 2015\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

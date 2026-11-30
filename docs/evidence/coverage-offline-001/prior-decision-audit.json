@@ -1,0 +1,259 @@
+[
+  {
+    "file": "exact-methane.flat.run.json",
+    "sha256": "389efd0161f86cdfb4a42cd5327da3f34fdd27f87f8e70e2adae3ed63ea67683",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "exact-methane.hkb.run.json",
+    "sha256": "e723a3141d672a97f134d06197b36c2d0318636a71fea9cc86f4946cb109b238",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "exact-index.flat.run.json",
+    "sha256": "87b85632cfe834f662e8286e5c784a4375c0426452e9e391a3618b5d9bafb3b9",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "exact-index.hkb.run.json",
+    "sha256": "72593915a0c6aaf6cc767e11873bc25bca4bbd5942edfc28592941e7bb3caa25",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [
+        "c1"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "multi-country.flat.run.json",
+    "sha256": "cbcdfe9fa0841ce9f39ddf8dacc26ae518639721cd723e1db3f15283d38adb08",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c5"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "multi-country.hkb.run.json",
+    "sha256": "f2f248503fb711ac8b34dda294897f690a39c0fc81a487fd3f30dbf0fc866d44",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c3",
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "multi-year.flat.run.json",
+    "sha256": "d548584c58d8b18529ab977e8d3efacd586eceb6659c8b7936ae177ce209469e",
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "multi-year.hkb.run.json",
+    "sha256": "3c382bce46c648153b278856670e2b4cdba6c2b31cacbda54675e8b1b56fd057",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "multi-context.flat.run.json",
+    "sha256": "90c8338e714797558c7a54762fc96c90ac357d44dc974fec165c1d2f0dc92058",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c2"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "multi-context.hkb.run.json",
+    "sha256": "2aba1197dd6fded36ae2d46f3ed349348e7ec477720df3ac7ce65a028ac83f8d",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c2"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "ambiguous-emissions.flat.run.json",
+    "sha256": "56a3ec07dced7f6208a2804ac1c0ad42b12a9c8c872d63958727ac41ddfddaab",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c1"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "ambiguous-emissions.hkb.run.json",
+    "sha256": "0e4397b4c63d9c5b3d22a059c7cd57eb39e60416ad389cc50e591d0d9ddc9470",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "ambiguous-index.flat.run.json",
+    "sha256": "b49dba31b068fa67f7cba68fc48c7a90497bc9218810e5b259845d69350d7fd9",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "ambiguous-index.hkb.run.json",
+    "sha256": "399889843d2409b04c31651d8e27f7714a794e0d1e3d7fb4b4a43df6e6c43ebf",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [
+        "c1"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "missing-year.flat.run.json",
+    "sha256": "da05d0648d53d50fdc51f773d0ab218ed335937d1abd7b2c18771a72c2db9ad1",
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "missing-year.hkb.run.json",
+    "sha256": "dedf1848e363580d3dd1ffb90da28e4bf70ee7c683222bfe583f73b3c5a8d808",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "unavailable-unit.flat.run.json",
+    "sha256": "f7a60336544b1d6f0be38def3a01a705963c1133e6dbeff9b982ecd34c1aafa9",
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "unavailable-unit.hkb.run.json",
+    "sha256": "164e92716606ba1f06710a98ade79599980309f103e95cc2de3071a2a5376c8b",
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [
+        "c1",
+        "c2"
+      ],
+      "unsupported": []
+    }
+  },
+  {
+    "file": "unavailable-measure.flat.run.json",
+    "sha256": "9dca8a38d05a1ff5458ec9d429115ec499bb4177e061bff80b5ed5abcebb95bb",
+    "decision": {
+      "action": "incomplete",
+      "selected_ids": [
+        "c2"
+      ],
+      "ambiguity_ids": [
+        "c0",
+        "c1",
+        "c3",
+        "c4"
+      ],
+      "unsupported": [
+        "c1",
+        "c3",
+        "c4"
+      ]
+    }
+  },
+  {
+    "file": "unavailable-measure.hkb.run.json",
+    "sha256": "c2fe0c06cedaf7db32d1d3d9dca5c0736aafb399a6516babf089fe72f9a0db52",
+    "decision": {
+      "action": "incomplete",
+      "selected_ids": [
+        "c2"
+      ],
+      "ambiguity_ids": [
+        "c3",
+        "c4"
+      ],
+      "unsupported": [
+        "c0",
+        "c1"
+      ]
+    }
+  }
+]

@@ -1,0 +1,160 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        2020
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        2020
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-0754a4efc2c24fd6ba8a2acf5c2a9b1f",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "query",
+          "parameter_refs": [
+            "s0",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+          "resolution": "select",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Mexico",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "query",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+            "parameters": [
+              "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              2020
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-47e71fcdaf674963a54fb4f1669bddb7",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

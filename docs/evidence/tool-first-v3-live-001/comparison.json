@@ -1,0 +1,313 @@
+{
+  "scope": "Descriptive profile comparison: temporal ownership, prompt and actor schema changed. Not model-year extraction accuracy or controlled method superiority.",
+  "v2_scores": {
+    "flat": 2,
+    "hkb": 1
+  },
+  "v3_scores": {
+    "flat": 3,
+    "hkb": 4
+  },
+  "tool_years_exact": 20,
+  "valid_selections": 15,
+  "required_retained": 20,
+  "all_retrieved_retained": 20,
+  "validation_error_counts": {
+    "Inconsistent select fields": 3,
+    "Incomplete decision requires available and unsupported measures": 2
+  },
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2610
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2583
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2599
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": false,
+      "errors": [
+        "Inconsistent select fields"
+      ],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2444
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 3020
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 3004
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "tool_years": [
+        2019,
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2617
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "tool_years": [
+        2019,
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2590
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2674
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2942
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2594
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2567
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2575
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": false,
+      "errors": [
+        "Inconsistent select fields"
+      ],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2420
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "tool_years": [
+        1800
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2610
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "tool_years": [
+        1800
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2583
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": true,
+      "errors": [],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2610
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": false,
+      "errors": [
+        "Inconsistent select fields"
+      ],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2583
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": false,
+      "errors": [
+        "Incomplete decision requires available and unsupported measures"
+      ],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2659
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "tool_years": [
+        2020
+      ],
+      "years_exact": true,
+      "raw_actor_has_years": false,
+      "model_ok": false,
+      "errors": [
+        "Incomplete decision requires available and unsupported measures"
+      ],
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "bytes": 2927
+    }
+  ]
+}

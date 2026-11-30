@@ -1,0 +1,252 @@
+[
+  {
+    "case_id": "exact-methane",
+    "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": true,
+      "action_exact": true,
+      "rows_exact": true,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2020
+        ]
+      },
+      "observed_row_ids": [
+        "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+      ],
+      "seconds": 5.734888500068337
+    }
+  },
+  {
+    "case_id": "exact-index",
+    "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": true,
+      "action_exact": true,
+      "rows_exact": true,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+        ]
+      },
+      "observed_row_ids": [
+        "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef"
+      ],
+      "seconds": 4.9876197999110445
+    }
+  },
+  {
+    "case_id": "multi-country",
+    "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": true,
+      "action_exact": true,
+      "rows_exact": true,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND element_code = '7225' AND unit = 'kt' AND source_code = '3050' AND year = 2020",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+        ]
+      },
+      "observed_row_ids": [
+        "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+        "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+      ],
+      "seconds": 8.946544699952938
+    }
+  },
+  {
+    "case_id": "multi-year",
+    "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": true,
+      "action_exact": true,
+      "rows_exact": true,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          2019,
+          2020
+        ]
+      },
+      "observed_row_ids": [
+        "e920f98fcc7541e52c031dd3197fd92bc2a6f2aa24850d407276b94710d8ec8d",
+        "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+      ],
+      "seconds": 6.386848599999212
+    }
+  },
+  {
+    "case_id": "multi-context",
+    "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": false,
+      "action_exact": true,
+      "rows_exact": false,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020 AND unit = 'kt'",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+        ]
+      },
+      "observed_row_ids": [
+        "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457"
+      ],
+      "seconds": 5.634034399990924
+    }
+  },
+  {
+    "case_id": "ambiguous-emissions",
+    "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": false,
+      "action_exact": false,
+      "rows_exact": false,
+      "abstention_exact": false,
+      "draft": {
+        "action": "incomplete",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020 AND unit = 'kt' AND source_code = '3050'",
+        "parameters": [
+          "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94"
+        ]
+      },
+      "observed_row_ids": [
+        "282a405623996a4a804d23b9330e32d621c758dfdc2deaacadc9888163ce8bc6"
+      ],
+      "seconds": 6.746436799992807
+    }
+  },
+  {
+    "case_id": "ambiguous-index",
+    "question": "What was Mexico's rice production index in 2020?",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": false,
+      "action_exact": false,
+      "rows_exact": false,
+      "abstention_exact": false,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+        ]
+      },
+      "observed_row_ids": [
+        "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef"
+      ],
+      "seconds": 5.65101379994303
+    }
+  },
+  {
+    "case_id": "missing-year",
+    "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": true,
+      "action_exact": true,
+      "rows_exact": true,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          1800
+        ]
+      },
+      "observed_row_ids": [],
+      "seconds": 5.422906799940392
+    }
+  },
+  {
+    "case_id": "unavailable-unit",
+    "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": false,
+      "action_exact": false,
+      "rows_exact": true,
+      "abstention_exact": false,
+      "draft": {
+        "action": "incomplete",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND element_code = '7225' AND unit = 'kt' AND source_code = '3050' AND year = ?",
+        "parameters": [
+          "GT",
+          2020
+        ]
+      },
+      "observed_row_ids": [],
+      "seconds": 4.089462700067088
+    }
+  },
+  {
+    "case_id": "unavailable-measure",
+    "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+    "nl2context": {
+      "error": "Interpretation actor failed",
+      "passed": false
+    },
+    "nl2sql": {
+      "passed": false,
+      "action_exact": true,
+      "rows_exact": false,
+      "abstention_exact": false,
+      "draft": {
+        "action": "incomplete",
+        "sql": "",
+        "parameters": []
+      },
+      "observed_row_ids": [],
+      "seconds": 2.1099605000345036
+    }
+  }
+]

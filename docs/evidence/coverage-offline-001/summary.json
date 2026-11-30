@@ -1,0 +1,267 @@
+{
+  "profile": "rice-metadata-obligations-v1",
+  "live_inference_requests": 0,
+  "fixture_not_model_accuracy": true,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2212,
+      "candidate_count": 1
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2472,
+      "candidate_count": 1
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "checks": {
+        "action_exact": false,
+        "series_exact": false,
+        "rows_exact": false,
+        "alternatives_exact": false,
+        "unsupported_exact": true
+      },
+      "bytes": 2385,
+      "candidate_count": 2
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "checks": {
+        "action_exact": false,
+        "series_exact": false,
+        "rows_exact": false,
+        "alternatives_exact": false,
+        "unsupported_exact": true
+      },
+      "bytes": 2645,
+      "candidate_count": 2
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2483,
+      "candidate_count": 2
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2743,
+      "candidate_count": 2
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2219,
+      "candidate_count": 1
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2479,
+      "candidate_count": 1
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "checks": {
+        "action_exact": false,
+        "series_exact": false,
+        "rows_exact": false,
+        "alternatives_exact": false,
+        "unsupported_exact": true
+      },
+      "bytes": 2724,
+      "candidate_count": 3
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "checks": {
+        "action_exact": false,
+        "series_exact": false,
+        "rows_exact": false,
+        "alternatives_exact": false,
+        "unsupported_exact": true
+      },
+      "bytes": 2992,
+      "candidate_count": 3
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2525,
+      "candidate_count": 3
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2785,
+      "candidate_count": 3
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2355,
+      "candidate_count": 2
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2615,
+      "candidate_count": 2
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2212,
+      "candidate_count": 1
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2472,
+      "candidate_count": 1
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2049,
+      "candidate_count": 0
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2309,
+      "candidate_count": 0
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2500,
+      "candidate_count": 1
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "checks": {
+        "action_exact": true,
+        "series_exact": true,
+        "rows_exact": true,
+        "alternatives_exact": true,
+        "unsupported_exact": true
+      },
+      "bytes": 2768,
+      "candidate_count": 1
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+[
+  {
+    "case_id": "brazil-three-tables",
+    "method": "hkb",
+    "passed": false,
+    "sql_status": "upstream_rejected",
+    "elapsed_ms": null,
+    "model_ok": null,
+    "context_sha256": "c7f579c225b2c4d4c62769fa5faba025c56b18cfa56b737e114ce0c02418b022",
+    "upstream_errors": [
+      {
+        "code": "_NodeFailure",
+        "message": "Required node failed: compact_candidates"
+      },
+      {
+        "code": "run_failed",
+        "message": "Incomplete retrieval scope cannot establish coverage or ambiguity"
+      },
+      {
+        "code": "tool_failed",
+        "tool": "compact_candidates",
+        "tool_event_id": "tool-3505873a899e46c99c100e734afbec14",
+        "error": {
+          "category": "provider",
+          "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+          "provider": "python-runtime",
+          "framework": "native",
+          "code": "ValueError",
+          "retryable": false,
+          "cause_type": "ValueError",
+          "details": {},
+          "error_type": "ValueError"
+        },
+        "resolved": false
+      }
+    ],
+    "upstream_validation_errors": []
+  },
+  {
+    "case_id": "brazil-three-tables",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "649bbdde75ee23b1b41006694665d97ad510265b1be086c9c78e9091bd1994a2",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "s2",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?, ?) AND year IN (?)",
+      "parameters": [
+        "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "b4759744e26fd09e015c02ee9a212bad595c8fa2eaa68b42005d7af0af0eb2f3",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "33bfad796156e2eccf21564f7503ce49d553ae686a7fe31bdf779379e9a0baa6",
+      "4249c105de78776caa93294debbc836f7e8f323d63c4fdf0a619fca79b4cbe46",
+      "99903f94242f73e3fece9d7fe9e736dbc6c21f2161887251361964f7f8dd029b"
+    ],
+    "elapsed_ms": 3857.3828999651596
+  },
+  {
+    "case_id": "thailand-production",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "7304d66454dc9c2bfd6b267e0445bc68cd962abb3fb55f015b483e91154b07a1",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "c1b383e802dd678a8611b1b0792e4f08e53ea74acee71c29d34a2481c56717a8"
+    ],
+    "elapsed_ms": 1308.590899920091
+  },
+  {
+    "case_id": "thailand-production",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "7304d66454dc9c2bfd6b267e0445bc68cd962abb3fb55f015b483e91154b07a1",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "f97dd4b9a1236e2774a05dbf6a2e125be53acf3dd69abeb283290adf26e2273b",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "c1b383e802dd678a8611b1b0792e4f08e53ea74acee71c29d34a2481c56717a8"
+    ],
+    "elapsed_ms": 1176.9192999927327
+  },
+  {
+    "case_id": "viet-nam-three-tables",
+    "method": "hkb",
+    "passed": false,
+    "sql_status": "upstream_rejected",
+    "elapsed_ms": null,
+    "model_ok": null,
+    "context_sha256": "3f4c5e40561b80f41e06bee0e89723cf92eb87c1228f03e6aa714488976dd55e",
+    "upstream_errors": [
+      {
+        "code": "_NodeFailure",
+        "message": "Required node failed: compact_candidates"
+      },
+      {
+        "code": "run_failed",
+        "message": "Incomplete retrieval scope cannot establish coverage or ambiguity"
+      },
+      {
+        "code": "tool_failed",
+        "tool": "compact_candidates",
+        "tool_event_id": "tool-f85ba55e381f4769bf294b99f413523b",
+        "error": {
+          "category": "provider",
+          "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+          "provider": "python-runtime",
+          "framework": "native",
+          "code": "ValueError",
+          "retryable": false,
+          "cause_type": "ValueError",
+          "details": {},
+          "error_type": "ValueError"
+        },
+        "resolved": false
+      }
+    ],
+    "upstream_validation_errors": []
+  },
+  {
+    "case_id": "viet-nam-three-tables",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "4b172ac4afbc8754b10f20ca2cf6b60aef0e52be4701caa8434923004e16ce6d",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "s2",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?, ?) AND year IN (?)",
+      "parameters": [
+        "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "41e9bd2b7b6265d556fd2aa2f1ec031833424420a98fc844e75a29be2e330fcd",
+        "57f371941fa4f7159b71f4dd443f0f09f8986f5fdfb442d549849af1e6c5b49e",
+        2021
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295",
+      "af2aa8c049afbfdaebaec4a5bf781254acb825bb00780fbc9cd0daabf183cb31",
+      "8484ef80c382fdcb4a08536627b9f861a141d19c99f08897a9ed7701c8393e31"
+    ],
+    "elapsed_ms": 1476.3751000864431
+  },
+  {
+    "case_id": "japan-methane-source",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "d7ddad38b99b046f33d2193606cd69b32313599983caeb6f73f3b20e53536775",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "f1e2f6f4e84f063ccdda3b4d80527d059d87f52bc7b760eb6d69e7beb532105f"
+    ],
+    "elapsed_ms": 1327.1387999411672
+  },
+  {
+    "case_id": "japan-methane-source",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "d7ddad38b99b046f33d2193606cd69b32313599983caeb6f73f3b20e53536775",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "f1e2f6f4e84f063ccdda3b4d80527d059d87f52bc7b760eb6d69e7beb532105f"
+    ],
+    "elapsed_ms": 1219.861499965191
+  },
+  {
+    "case_id": "india-three-tables-two-years",
+    "method": "hkb",
+    "passed": false,
+    "sql_status": "upstream_rejected",
+    "elapsed_ms": null,
+    "model_ok": null,
+    "context_sha256": "80f705607847b1683a4f2adc6dcd7a7d87f45647dc210eabe081db25a17488b6",
+    "upstream_errors": [
+      {
+        "code": "_NodeFailure",
+        "message": "Required node failed: compact_candidates"
+      },
+      {
+        "code": "run_failed",
+        "message": "Incomplete retrieval scope cannot establish coverage or ambiguity"
+      },
+      {
+        "code": "tool_failed",
+        "tool": "compact_candidates",
+        "tool_event_id": "tool-97c3c55a6bf544ce8496f93c3ce8097b",
+        "error": {
+          "category": "provider",
+          "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+          "provider": "python-runtime",
+          "framework": "native",
+          "code": "ValueError",
+          "retryable": false,
+          "cause_type": "ValueError",
+          "details": {},
+          "error_type": "ValueError"
+        },
+        "resolved": false
+      }
+    ],
+    "upstream_validation_errors": []
+  },
+  {
+    "case_id": "india-three-tables-two-years",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "9728c4ca6f2689bf2efff009dc484d050a3dd49da3a13cc874326cad42e2e5ab",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "s2",
+        "y0",
+        "y1"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?, ?) AND year IN (?, ?)",
+      "parameters": [
+        "4fbf2a6c7ea32f949075e3b5e3faec1dff6ec7c1a22c45b86cbce534faeaac42",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+        "f7d2c8832c9d4ede5700c9ee58a5741b956e89bbbe22991f3454eeaa55fecb8d",
+        2019,
+        2020
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "abcaa08adc13c4919dc4ddc8ad908b2988144aa5cfda2640a2842dfb4f48fbdd",
+      "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+      "3c7c6625fe533d1d7127622974a8dbd01a3fd72a2838cf6a37b931d134404019",
+      "df614b02172e818140f88a6f1a2d695d1910ad373d0a9fc8511b99716c1609af",
+      "a7dfd93f6d0bd4ad0da04da763ac0b206342a5b28fc76d74a594c2f8dedcd50a",
+      "42c8d8eacec331a04667d74b7ebcbfad7d258043c6b139c9b74200ffbc1f1fcc"
+    ],
+    "elapsed_ms": 1473.9840999245644
+  },
+  {
+    "case_id": "bangladesh-production-and-index",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "c342e7dd0d64aec2468c9657dbf6a45d706f275339c70ed55f2e76021093f2e5",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+      "parameters": [
+        "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+        "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+        2021
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "18ea0a75030a46968bebfa6ff96545d0b96346e996ac83527489f87f77b89923",
+      "5f4783eeac893e1903ab8f0b032cb9a9bab6a333e954ce41481d2eaa14438e79"
+    ],
+    "elapsed_ms": 1466.338999918662
+  },
+  {
+    "case_id": "bangladesh-production-and-index",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "c342e7dd0d64aec2468c9657dbf6a45d706f275339c70ed55f2e76021093f2e5",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+      "parameters": [
+        "14b5e8bcaef63282b6732962bc47fe2e8e6fcbdb5944ec867d13d8b01a877b44",
+        "fe7f7537cf688b1334a23a1fdf2993f9674261328268a252a81bf589826228a6",
+        2021
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "18ea0a75030a46968bebfa6ff96545d0b96346e996ac83527489f87f77b89923",
+      "5f4783eeac893e1903ab8f0b032cb9a9bab6a333e954ce41481d2eaa14438e79"
+    ],
+    "elapsed_ms": 1327.1103000734001
+  },
+  {
+    "case_id": "indonesia-methane-and-index",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "3df9d28c7936d99b6f70a4a97916c0c2ad294753fd62b29ae742351557542f43",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+      "parameters": [
+        "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+        2019
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "730fecf72a4930ac4dfab31346458930799c661e76a6d18764239e8afb43120d",
+      "acb5a1a47370b2d142728709110a318eb5aedf66939060fdc004a2250217aa15"
+    ],
+    "elapsed_ms": 1273.654899909161
+  },
+  {
+    "case_id": "indonesia-methane-and-index",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "3df9d28c7936d99b6f70a4a97916c0c2ad294753fd62b29ae742351557542f43",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+      "parameters": [
+        "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+        2019
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [
+      "730fecf72a4930ac4dfab31346458930799c661e76a6d18764239e8afb43120d",
+      "acb5a1a47370b2d142728709110a318eb5aedf66939060fdc004a2250217aa15"
+    ],
+    "elapsed_ms": 1323.872399982065
+  },
+  {
+    "case_id": "nepal-index-ambiguity",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "8eeb988308312a2201d28f004be8c6812ae651467caeacd29d65c7bbe9622049",
+    "plan": {
+      "action": "clarify",
+      "parameter_refs": []
+    },
+    "draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [],
+    "elapsed_ms": 1145.0005999067798
+  },
+  {
+    "case_id": "nepal-index-ambiguity",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "8eeb988308312a2201d28f004be8c6812ae651467caeacd29d65c7bbe9622049",
+    "plan": {
+      "action": "clarify",
+      "parameter_refs": []
+    },
+    "draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [],
+    "elapsed_ms": 1070.3909000148997
+  },
+  {
+    "case_id": "egypt-absent-year",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "92b3a32ec7ae982800d183db4bd9564af5de86e98a1790d83a48633cb05333ee",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3",
+        1800
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [],
+    "elapsed_ms": 1345.0311999768019
+  },
+  {
+    "case_id": "egypt-absent-year",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "92b3a32ec7ae982800d183db4bd9564af5de86e98a1790d83a48633cb05333ee",
+    "plan": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "y0"
+      ]
+    },
+    "draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3",
+        1800
+      ]
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [],
+    "elapsed_ms": 1211.3383000250906
+  },
+  {
+    "case_id": "australia-incompatible-unit",
+    "method": "flat",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "4393410f851365e619dcbed9120267e1dd86407d9ea94b6e36db1cb394433d6d",
+    "plan": {
+      "action": "unresolved",
+      "parameter_refs": []
+    },
+    "draft": {
+      "action": "unresolved",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [],
+    "elapsed_ms": 1035.8351999893785
+  },
+  {
+    "case_id": "australia-incompatible-unit",
+    "method": "hkb",
+    "passed": true,
+    "model_ok": true,
+    "sql_status": "attempted",
+    "input_sha256": "4393410f851365e619dcbed9120267e1dd86407d9ea94b6e36db1cb394433d6d",
+    "plan": {
+      "action": "unresolved",
+      "parameter_refs": []
+    },
+    "draft": {
+      "action": "unresolved",
+      "sql": "",
+      "parameters": []
+    },
+    "metrics": {
+      "action_exact": true,
+      "rows_exact": true,
+      "scope_valid": true
+    },
+    "row_ids": [],
+    "elapsed_ms": 997.4967000307515
+  }
+]

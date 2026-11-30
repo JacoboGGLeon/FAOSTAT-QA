@@ -1,0 +1,112 @@
+{
+  "snapshot_id": "rice-expanded-v1:6b2ef65750d662138a41a2134c62b5dda10b757d017f32bd39f8e1f3f86c61e0",
+  "baseline_source_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "added_archives": [
+    {
+      "table_code": "QCL",
+      "filename": "Production_Crops_Livestock_E_All_Data_(Normalized) (5).zip",
+      "sha256": "c80b869abbb94868084a43b40c07986f661f007bd47135f867bcc7cf4882e57a",
+      "archive_member": "Production_Crops_Livestock_E_All_Data_(Normalized).csv",
+      "encoding": "cp1252",
+      "item_code_filter": "27",
+      "years": [
+        2019,
+        2020,
+        2021
+      ],
+      "rows": 1514
+    },
+    {
+      "table_code": "AUX-DEFLATORS",
+      "filename": "Deflators_E_All_Data_(Normalized).zip",
+      "sha256": "4549d893247c76ae3814413d5eb2e8335d3bb3641ad1487642e07e3d9c45834b",
+      "archive_member": "Deflators_E_All_Data_(Normalized).csv",
+      "encoding": "cp1252",
+      "item_code_filter": null,
+      "years": [
+        2019,
+        2020,
+        2021
+      ],
+      "rows": 3348
+    },
+    {
+      "table_code": "AUX-LAND",
+      "filename": "Environment_LandUse_E_All_Data_(Normalized).zip",
+      "sha256": "436a9fbc3f90624168dd48eab5e282d105847bac9c0dd3c2981fdceb0ca1128b",
+      "archive_member": "Environment_LandUse_E_All_Data_(Normalized).csv",
+      "encoding": "cp1252",
+      "item_code_filter": null,
+      "years": [
+        2019,
+        2020,
+        2021
+      ],
+      "rows": 6960
+    },
+    {
+      "table_code": "AUX-POPULATION",
+      "filename": "Population_E_All_Data_(Normalized).zip",
+      "sha256": "010e1d9edba4980dedc1b477b108d1e2d7300a320811c7f33337d7a4f3476122",
+      "archive_member": "Population_E_All_Data_(Normalized).csv",
+      "encoding": "cp1252",
+      "item_code_filter": null,
+      "years": [
+        2019,
+        2020,
+        2021
+      ],
+      "rows": 3849
+    },
+    {
+      "table_code": "AUX-TEMPERATURE",
+      "filename": "Environment_Temperature_change_E_All_Data_(Normalized).zip",
+      "sha256": "6c967bcece48cd259a3a2a76efa946be14e101b6d5411d0a223ca5d289db3089",
+      "archive_member": "Environment_Temperature_change_E_All_Data_(Normalized).csv",
+      "encoding": "cp1252",
+      "item_code_filter": null,
+      "years": [
+        2019,
+        2020,
+        2021
+      ],
+      "rows": 28152
+    }
+  ],
+  "source_sha256": "ed46e8c396746b98d43fdb1c6292a6d97be5e7d39fa5cb2359f71c5a95c19c4f",
+  "table_counts": {
+    "AUX-DEFLATORS": {
+      "rows": 3348,
+      "series": 1674
+    },
+    "AUX-LAND": {
+      "rows": 6960,
+      "series": 3491
+    },
+    "AUX-POPULATION": {
+      "rows": 3849,
+      "series": 1283
+    },
+    "AUX-TEMPERATURE": {
+      "rows": 28152,
+      "series": 9384
+    },
+    "GT": {
+      "rows": 31836,
+      "series": 591
+    },
+    "QCL": {
+      "rows": 1514,
+      "series": 506
+    },
+    "QI": {
+      "rows": 17730,
+      "series": 300
+    }
+  },
+  "unit_normalization": {
+    "QCL": {
+      "tonnes": "t"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-f7e1582260874341abd2c62b57c87e37",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "What was Mexico's rice production index in 2020?",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Mexico",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            },
+            {
+              "series_ref": "s1",
+              "area": "Mexico",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "s1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "clarify",
+            "sql": "",
+            "parameters": []
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "What was Mexico's rice production index in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "What was Mexico's rice production index in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-3ec6f66b6a384c5e98fec60e00e2a2f9",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

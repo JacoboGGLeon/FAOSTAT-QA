@@ -1,0 +1,63 @@
+{
+  "schema_version": "source-ground-truth-1",
+  "snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+  "scope": "All Rice / Rice Cultivation rows in the supplied GT/QI archives",
+  "sources": [
+    {
+      "table_code": "GT",
+      "filename": "table_01__emissions-totals.zip",
+      "sha256": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+      "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+      "columns": [
+        "Area Code",
+        "Area Code (M49)",
+        "Area",
+        "Item Code",
+        "Item",
+        "Element Code",
+        "Element",
+        "Year Code",
+        "Year",
+        "Source Code",
+        "Source",
+        "Unit",
+        "Value",
+        "Flag",
+        "Note"
+      ],
+      "source_rows": 2498428,
+      "selected_rows": 31836,
+      "url": "https://bulks-faostat.fao.org/production/Emissions_Totals_E_All_Data_(Normalized).zip"
+    },
+    {
+      "table_code": "QI",
+      "filename": "table_02__production-indices.zip",
+      "sha256": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+      "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+      "columns": [
+        "Area Code",
+        "Area Code (M49)",
+        "Area",
+        "Item Code",
+        "Item Code (CPC)",
+        "Item",
+        "Element Code",
+        "Element",
+        "Year Code",
+        "Year",
+        "Unit",
+        "Value",
+        "Flag"
+      ],
+      "source_rows": 1995192,
+      "selected_rows": 17730,
+      "url": "https://bulks-faostat.fao.org/production/Production_Indices_E_All_Data_(Normalized).zip"
+    }
+  ],
+  "counts": {
+    "observations": 49566,
+    "series": 891,
+    "cases": 10
+  },
+  "independent_validation": "Independent of HKB representation; not an independently sourced FAOSTAT edition or external human review. Zenodo equivalence is unverified."
+}

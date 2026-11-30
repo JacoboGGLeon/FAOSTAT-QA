@@ -1,0 +1,463 @@
+{
+  "version": "rice-heldout-v1",
+  "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+  "source_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "cases": [
+    {
+      "case_id": "viet-nam-cross-table",
+      "question": "For 2021, show Viet Nam's rice methane in kt using FAO TIER 1 alongside its gross production index.",
+      "expected_action": "answer",
+      "expected_series": [
+        "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e"
+      ],
+      "candidate_series": [
+        "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+        "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "932a5290d34f247384e2150d47b098b6562eab4f7464ee1cfef066527e6eb295",
+          "series_id": "0091796c446809c5e284e5cb33098b11f8b2850ec95fe7670bb6247b0daed86f",
+          "year": 2021,
+          "value": "1274.289800"
+        },
+        {
+          "row_id": "e9d7b719b8da253408abc03e9ef43316f5099c4dc7300daa0801422686d9ccdf",
+          "series_id": "339f899df7fab1bac11c9ef9b2da5876c5e6e796f66ea63af0a2daedc9ed812e",
+          "year": 2021,
+          "value": "98.780000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2021
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Viet Nam",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Viet Nam",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "bangladesh-two-years",
+      "question": "For 2017 and 2021, list the Bangladesh rice methane in kt reported by FAO TIER 1.",
+      "expected_action": "answer",
+      "expected_series": [
+        "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711"
+      ],
+      "candidate_series": [
+        "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "37801dfd3c9cf1ad616d07483713a81f5ae4cc626d968c02435d51cf4b57488f",
+          "series_id": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+          "year": 2017,
+          "value": "1116.301100"
+        },
+        {
+          "row_id": "7cd062f0d1f5e0b7d5c01bd45357e6f2a698f9d8f175a496ac3127e0f7b9b7ee",
+          "series_id": "49a51cdeb2249d88881461fab5e04cab491edb34e0613946bf7a664dac230711",
+          "year": 2021,
+          "value": "1159.620800"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2017,
+        2021
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Bangladesh",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "philippines-index",
+      "question": "What was the Philippines rice per capita production index in 2018?",
+      "expected_action": "answer",
+      "expected_series": [
+        "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003"
+      ],
+      "candidate_series": [
+        "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "09b444c702b8f6c7223a855fe8cdac83a5235a637acc173f3af81024a0cab3ce",
+          "series_id": "80411e8e77adf90fc851727566ffa32f88b3fa7f60a31920006175c4d3ac3003",
+          "year": 2018,
+          "value": "100.430000"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2018
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Philippines",
+            "QI",
+            "434",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "australia-source",
+      "question": "For 2017, give Australia's rice methane in kt using UNFCCC.",
+      "expected_action": "answer",
+      "expected_series": [
+        "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7"
+      ],
+      "candidate_series": [
+        "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "6896a044f05ccea1b23af4d20db83ea5c6cb0d1a9e7f0db67750e963a5ebd80a",
+          "series_id": "879dca53b4de1ca29030da2ebef995b3942da98177d5763cbd01dde2abf2dab7",
+          "year": 2017,
+          "value": "12.670100"
+        }
+      ],
+      "unresolved_measures": [],
+      "reference_years": [
+        2017
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Australia",
+            "GT",
+            "7225",
+            "UNFCCC",
+            "kt"
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "pakistan-unspecified-emissions",
+      "question": "What were Pakistan's rice emissions in kt in 2022 using FAO TIER 1?",
+      "expected_action": "clarify",
+      "expected_series": [],
+      "candidate_series": [
+        "0a743726bdbaee3613ceefeef57056296bdc331ceb0bc81a9c776afea742d586",
+        "23fc1a87a235cbc1399e5b268b1a4693034a2cc66ab2ae4dbf23092045475375",
+        "d04f14668432a71631b96bc4caa87ec37b58e173bc07f5c3ee46255400eb680c"
+      ],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        2022
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Pakistan",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Pakistan",
+            "GT",
+            "723113",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Pakistan",
+            "GT",
+            "724413",
+            "FAO TIER 1",
+            "kt"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "korea-unspecified-index",
+      "question": "For 2022, what was the Republic of Korea rice production index?",
+      "expected_action": "clarify",
+      "expected_series": [],
+      "candidate_series": [
+        "c9ad2c5b30898cd8dfe85131fb6e437107a4186fc9b5120116759943fd00ab06",
+        "edc40961fbc8c7e225e4a30af41b04690d7d69f13c93b60591305b963fc37f1a"
+      ],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        2022
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Republic of Korea",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Republic of Korea",
+            "QI",
+            "434",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "cambodia-co2eq-variants",
+      "question": "For 2016, report Cambodia's rice CO2eq emissions in kt under AR5 using FAO TIER 1.",
+      "expected_action": "clarify",
+      "expected_series": [],
+      "candidate_series": [
+        "83ae595be69458754ebdbd41f9babf75ef5d9e037c70dec4519bc240dbd6c45e",
+        "da40df357e62b2e1adcc24334356cbcab714dca0ce14732f598fd92c339733af"
+      ],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        2016
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Cambodia",
+            "GT",
+            "723113",
+            "FAO TIER 1",
+            "kt"
+          ]
+        },
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Cambodia",
+            "GT",
+            "724413",
+            "FAO TIER 1",
+            "kt"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "myanmar-unsupported-unit",
+      "question": "For 2021, show Myanmar's rice CH4 emissions in kg using FAO TIER 1.",
+      "expected_action": "unresolved_series",
+      "expected_series": [],
+      "candidate_series": [],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        2021
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Myanmar",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kg"
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    },
+    {
+      "case_id": "nepal-partial",
+      "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+      "expected_action": "incomplete",
+      "expected_series": [
+        "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+      ],
+      "candidate_series": [
+        "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7"
+      ],
+      "expected_rows": [
+        {
+          "row_id": "84f4d14cdeb66ce0f0277c3d03b3a74e9f6cc4a648cea9e4c70e7cc7061fde47",
+          "series_id": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+          "year": 2015,
+          "value": "142.723700"
+        }
+      ],
+      "unresolved_measures": [
+        "production_volume"
+      ],
+      "reference_years": [
+        2015
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Nepal",
+            "GT",
+            "7225",
+            "FAO TIER 1",
+            "kt"
+          ]
+        }
+      ],
+      "context_order": [
+        "flat",
+        "hkb"
+      ],
+      "sql_order": [
+        "hkb",
+        "flat"
+      ]
+    },
+    {
+      "case_id": "egypt-missing-year",
+      "question": "What was Egypt's rice gross production index in 1801?",
+      "expected_action": "missing_observation",
+      "expected_series": [
+        "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+      ],
+      "candidate_series": [
+        "1061c576f857cd6d0a15217455e54b6679e2a02a09ccad08669158da7a4d9625"
+      ],
+      "expected_rows": [],
+      "unresolved_measures": [],
+      "reference_years": [
+        1801
+      ],
+      "source_predicates": [
+        {
+          "where": "area=? AND table_code=? AND element_code=? AND source=? AND unit=?",
+          "parameters": [
+            "Egypt",
+            "QI",
+            "432",
+            "",
+            ""
+          ]
+        }
+      ],
+      "context_order": [
+        "hkb",
+        "flat"
+      ],
+      "sql_order": [
+        "flat",
+        "hkb"
+      ]
+    }
+  ]
+}

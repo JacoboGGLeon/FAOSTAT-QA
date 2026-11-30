@@ -1,0 +1,41 @@
+{
+  "sdk": "2.1.9",
+  "endpoint": "http://127.0.0.1:11434",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "language_model": "qwen3:4b-instruct-2507-q4_K_M",
+  "request_cap": 2,
+  "output_language": "en-US",
+  "digests": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+  },
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "item": {
+        "title": "Item",
+        "type": "string"
+      },
+      "element": {
+        "title": "Element",
+        "type": "string"
+      },
+      "unit": {
+        "title": "Unit",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "item",
+      "element",
+      "unit",
+      "year"
+    ],
+    "title": "StructuredQuery",
+    "type": "object"
+  }
+}

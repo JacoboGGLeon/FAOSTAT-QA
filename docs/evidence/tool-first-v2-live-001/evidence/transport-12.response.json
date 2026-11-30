@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"id\":\"chatcmpl-480\",\"object\":\"chat.completion\",\"created\":1796010345,\"model\":\"qwen3:4b-instruct-2507-q4_K_M\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"action\\\": \\\"select\\\",\\n  \\\"selected_ids\\\": [\\n    \\\"c0\\\"\\n  ],\\n  \\\"ambiguity_ids\\\": [],\\n  \\\"years\\\": [],\\n  \\\"unsupported\\\": []\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":759,\"prompt_tokens_details\":{\"cached_tokens\":107},\"completion_tokens\":41,\"total_tokens\":800}}\n"
+}

@@ -1,0 +1,416 @@
+{
+  "scope": "Descriptive V3/V4 comparison; metadata filtering, obligations, prompt and acceptance policy changed. No controlled causal or general method-superiority claim.",
+  "v3": {
+    "flat_passed": 3,
+    "hkb_passed": 4,
+    "semantically_valid": 15
+  },
+  "v4": {
+    "flat_passed": 5,
+    "hkb_passed": 6,
+    "semantically_valid": 11
+  },
+  "tool_years_exact": 20,
+  "required_retained": 20,
+  "max_input_bytes": 2824,
+  "errors": {
+    "Incomplete decision requires available and unsupported measures": 1,
+    "Decision action contradicts metadata obligations": 6,
+    "Unsupported fields must name missing measures, not candidate IDs": 2
+  },
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2212,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "incomplete",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": [
+        "Incomplete decision requires available and unsupported measures"
+      ]
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2472,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2217,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2477,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2483,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2743,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2219,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2479,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2556,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2824,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2525,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "c0",
+          "c1",
+          "c2"
+        ]
+      },
+      "errors": [
+        "Decision action contradicts metadata obligations"
+      ]
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2785,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "c0",
+          "c1",
+          "c2"
+        ]
+      },
+      "errors": [
+        "Decision action contradicts metadata obligations"
+      ]
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2355,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2615,
+      "model_ok": true,
+      "actor_decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": []
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2212,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "errors": [
+        "Decision action contradicts metadata obligations"
+      ]
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2472,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ]
+      },
+      "errors": [
+        "Decision action contradicts metadata obligations"
+      ]
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2049,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4",
+          "USD",
+          "FAO TIER 1",
+          "2020"
+        ]
+      },
+      "errors": [
+        "Unsupported fields must name missing measures, not candidate IDs"
+      ]
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2309,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4",
+          "USD",
+          "FAO TIER 1",
+          "2020",
+          "rice cultivation"
+        ]
+      },
+      "errors": [
+        "Unsupported fields must name missing measures, not candidate IDs"
+      ]
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2500,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "production_volume",
+          "production_value"
+        ]
+      },
+      "errors": [
+        "Decision action contradicts metadata obligations"
+      ]
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "tool_years_exact": true,
+      "required_retained": true,
+      "all_retrieved_retained": true,
+      "input_bytes": 2768,
+      "model_ok": false,
+      "actor_decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "production_volume",
+          "production_value"
+        ]
+      },
+      "errors": [
+        "Decision action contradicts metadata obligations"
+      ]
+    }
+  ]
+}

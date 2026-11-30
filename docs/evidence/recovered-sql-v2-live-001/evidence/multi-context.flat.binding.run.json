@@ -1,0 +1,193 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2020
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-455a54c5f5e64557bfd51457ccd41623",
+      "name": "bind_sql_parameters",
+      "input": {
+        "template": {
+          "action": "query",
+          "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+          "parameter_refs": [
+            "s0",
+            "s1",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+          "resolution": "select",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Mexico",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            },
+            {
+              "series_ref": "s1",
+              "area": "Mexico",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "query",
+            "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+            "parameters": [
+              "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              2020
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "template": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "template": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Mexico",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Mexico",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "s1": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "y0": 2020
+      }
+    },
+    "name": "bind_sql_parameters",
+    "kind": "tool"
+  },
+  "execution_id": "run-13a7cf4477064b4180646058b16dfc75",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

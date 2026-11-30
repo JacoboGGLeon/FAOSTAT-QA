@@ -1,0 +1,196 @@
+[
+  {
+    "file": "ambiguous-emissions.flat.run.json",
+    "sha256": "2a1635339003834e2ea83f47b48a1b372130907d02d20dfc790255ba62b7dac5",
+    "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "ambiguous-emissions.hkb.run.json",
+    "sha256": "9b1fef1b89badcb2d4ca0098be5148beb2e77fceeb9bed3367ffa29fd6797330",
+    "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "ambiguous-index.flat.run.json",
+    "sha256": "1f7cc70082f71fc7bdddf259d0a4adeb5bcd3452bbb45435898c806cfa418125",
+    "question": "What was Mexico's rice production index in 2020?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": [
+      2020
+    ]
+  },
+  {
+    "file": "ambiguous-index.hkb.run.json",
+    "sha256": "65c19edbfa45d085d7cf2d0604666a612f84df6972bcde8cae1595c56e8a069f",
+    "question": "What was Mexico's rice production index in 2020?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": [
+      2020
+    ]
+  },
+  {
+    "file": "exact-index.flat.run.json",
+    "sha256": "b6396c5be4df02fddb554c45fde5b5305545e51ffab2da5d4803579e8a0f2743",
+    "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": [
+      2020
+    ]
+  },
+  {
+    "file": "exact-index.hkb.run.json",
+    "sha256": "14738d996ec6f94f83fd5403893081d05ee294f0d719d0cb02008d02840c460e",
+    "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "exact-methane.flat.run.json",
+    "sha256": "8feda97a8254dc9b43b2af0a045b846d4c8c557229976338ad74c4d21f8ba898",
+    "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "exact-methane.hkb.run.json",
+    "sha256": "bb18b1faeb5155b34bec9465802542adfc99045b688212996f4162d41208d290",
+    "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "missing-year.flat.run.json",
+    "sha256": "b228243d9eda5e6666e8ddd36b7aa3032de769573a9c9496305c0fdbc79d23d1",
+    "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+    "expected_years": [
+      1800
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "missing-year.hkb.run.json",
+    "sha256": "d6e8f9c3ea332c89ae4023992eb7bc08f14898440753c289cfd7d7fd9cfe2eae",
+    "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+    "expected_years": [
+      1800
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "multi-context.flat.run.json",
+    "sha256": "8da807a243bb96f294e89ed777dcfdfd3d7307cae76b737865c32e9ee29221b3",
+    "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": [
+      2020
+    ]
+  },
+  {
+    "file": "multi-context.hkb.run.json",
+    "sha256": "03f61e98785adfe571868654e601bc8a8c246cd2f6b95bfeb77a8a49e934fdbc",
+    "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "multi-country.flat.run.json",
+    "sha256": "b47286580f51408855848a254c6834c743f0ee1d21dd1c4173930f15e54f61c8",
+    "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": [
+      2020
+    ]
+  },
+  {
+    "file": "multi-country.hkb.run.json",
+    "sha256": "c659a99b172655c0fc63e0ee6c6bd330518d436c1f913c42c479c3919e26d1b6",
+    "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": [
+      2020
+    ]
+  },
+  {
+    "file": "multi-year.flat.run.json",
+    "sha256": "5067ba5a429b3d1ea28852fc0e810a4c99386141656bb3783bd2f669bbc47622",
+    "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+    "expected_years": [
+      2019,
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "multi-year.hkb.run.json",
+    "sha256": "788c787d28df6b263a1b3fa3dca23e4b2e63fabfcc840ff516a43b696e671ed0",
+    "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+    "expected_years": [
+      2019,
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "unavailable-measure.flat.run.json",
+    "sha256": "8a665e1ef8a1ce4fcbd8701b5d0977491d738ff49684d7dd8189b43dc06c2fd6",
+    "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "unavailable-measure.hkb.run.json",
+    "sha256": "67521d9afd1ece166f75a40f0139840aa07ad8f35288ecc8f38404dd4b4a5b24",
+    "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "unavailable-unit.flat.run.json",
+    "sha256": "1151b9f06d6c58774cb2b84d66a737eecccca7aed80cf51afb9b5b62fd473c8d",
+    "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  },
+  {
+    "file": "unavailable-unit.hkb.run.json",
+    "sha256": "3d0e060fcc813f6f9f89535574b4b6832d2751639a0ee51628cad67db91db55a",
+    "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+    "expected_years": [
+      2020
+    ],
+    "actor_years": []
+  }
+]

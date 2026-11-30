@@ -1,0 +1,120 @@
+[
+  {
+    "case": "exact-index",
+    "method": "flat",
+    "original_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f_6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        2020
+      ]
+    },
+    "original_run_sha256": "221a051a07cdf6d4e65a42af81de43cd44993de14d9cf51727681583db77836b",
+    "unknown_identity_parameters": [
+      "74de71f_6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+    ],
+    "missing_years": [],
+    "omitted_identities": [
+      "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+    ]
+  },
+  {
+    "case": "exact-index",
+    "method": "hkb",
+    "original_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f_6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        2020
+      ]
+    },
+    "original_run_sha256": "ef5323ba9e61d63e7d3251e2bdf1aa88ec8ecf5e2329fe6bb9823928d78cf209",
+    "unknown_identity_parameters": [
+      "74de71f_6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+    ],
+    "missing_years": [],
+    "omitted_identities": [
+      "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+    ]
+  },
+  {
+    "case": "multi-year",
+    "method": "flat",
+    "original_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2019
+      ]
+    },
+    "original_run_sha256": "70ad8ee0fe144023b04a14efcc1a54967d173e7fd40ebc316c5d3a1adfd724e3",
+    "unknown_identity_parameters": [],
+    "missing_years": [
+      2020
+    ],
+    "omitted_identities": []
+  },
+  {
+    "case": "multi-year",
+    "method": "hkb",
+    "original_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        2019
+      ]
+    },
+    "original_run_sha256": "555cf6d748c5484efd50c329027ea3c073a0f685eea6c1881892398d5aa0d1ae",
+    "unknown_identity_parameters": [],
+    "missing_years": [
+      2020
+    ],
+    "omitted_identities": []
+  },
+  {
+    "case": "multi-context",
+    "method": "flat",
+    "original_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f",
+        2020
+      ]
+    },
+    "original_run_sha256": "375690e79377cccaff0f90e3091711f2f6994f608857dd46af82e5f1801191f6",
+    "unknown_identity_parameters": [
+      "74de71f"
+    ],
+    "missing_years": [],
+    "omitted_identities": [
+      "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ]
+  },
+  {
+    "case": "multi-context",
+    "method": "hkb",
+    "original_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = ?",
+      "parameters": [
+        "74de71f",
+        2020
+      ]
+    },
+    "original_run_sha256": "f4434ce72eabf6cf1a278c626a99aac0a82d1fa74a75ad6954d1e2665b870cb2",
+    "unknown_identity_parameters": [
+      "74de71f"
+    ],
+    "missing_years": [],
+    "omitted_identities": [
+      "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+    ]
+  }
+]

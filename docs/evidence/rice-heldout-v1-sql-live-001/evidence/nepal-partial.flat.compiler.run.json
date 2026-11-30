@@ -1,0 +1,166 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+        2015
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+        2015
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-8aeef07d9cc14415bf2de00c9e573425",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "incomplete",
+          "parameter_refs": [
+            "s0",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+          "resolution": "incomplete",
+          "unsupported": [
+            "production_volume"
+          ],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Nepal",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2015
+          }
+        },
+        "bindings": {
+          "s0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+          "y0": 2015
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "incomplete",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+            "parameters": [
+              "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+              2015
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2015
+        }
+      },
+      "bindings": {
+        "s0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+        "y0": 2015
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "For 2015, give Nepal's rice production volume and its CH4 emissions in kt using FAO TIER 1.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "production_volume"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Nepal",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2015
+        }
+      },
+      "bindings": {
+        "s0": "5adc70a705e9b9d4bf467a4a291285c6b9c94f6879b3825cb9020974a03f83f7",
+        "y0": 2015
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-7a5b37ca91394a0fb2240094003c7874",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -1,0 +1,146 @@
+{
+  "sdk": "2.1.9",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "request_cap": 20,
+  "reference_sha256": "5a3d8fb70d5e2a5dcd1a1a01ce72e10b039de6acd8fad63848343590b1066dd6",
+  "database_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+  "profile": {
+    "max_turns": 1,
+    "max_tool_calls": 1,
+    "timeout_s": 150,
+    "max_concurrency": 1,
+    "max_retries": 0,
+    "backoff_s": 0.0,
+    "provider": "ollama-runtime",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "region": null,
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "max_tokens": 512
+  },
+  "prompts": {
+    "interpretation": "Interpret the question using only the supplied rice catalog. Return JSON only, in American English. Preserve country codes, years, requested units and sources. Do not replace requested units with available units. GT is rice cultivation emissions; QI contains indices, not volume or value. CH4, CO2eq AR5 and CO2eq from CH4 AR5 are distinct elements. Gross and gross per capita indices are distinct. If an element is unspecified and ambiguous, set clarify=true and element_code=\"\" (do not guess); still supply its table/unit/source. Empty QI units and absent QI source codes are \"\". Use source_code=\"3050\" for FAO TIER 1. Report unavailable requested measures in unsupported, using production_volume and production_value for these concepts. Do not mark an unsupported unit as an unsupported measure: preserve the unit in measures. Do not infer whether observations exist. No observations or expected answers are provided.",
+    "sql": "Generate SQLite selection SQL from the question and supplied series cards. Return JSON only. The sole authorized table is observations(row_id TEXT,series_id TEXT,table_code TEXT,area_code TEXT,item_code TEXT,element_code TEXT,unit TEXT,source_code TEXT,year INTEGER). Select only row_id, one column; bind filters with ? and parameters. Use the supplied series_id values and the requested years, not any other series. If the requested element is ambiguous among cards, action=clarify and sql=\"\" with parameters=[]. If no series supports the requested unit, action=unresolved and no SQL. If volume/value are unavailable but emissions cards exist, action=incomplete and query the available emissions only. Otherwise action=query. QI indices cannot stand in for volume/value. An absent year must still be queried for an identified series. Do not invent row IDs or use expected answers. These cards are verified context supplied only to isolate SQL generation."
+  },
+  "schemas": {
+    "interpretation": {
+      "$defs": {
+        "Choice": {
+          "additionalProperties": false,
+          "properties": {
+            "table": {
+              "title": "Table",
+              "type": "string"
+            },
+            "element_code": {
+              "title": "Element Code",
+              "type": "string"
+            },
+            "unit": {
+              "title": "Unit",
+              "type": "string"
+            },
+            "source_code": {
+              "title": "Source Code",
+              "type": "string"
+            }
+          },
+          "required": [
+            "table",
+            "element_code",
+            "unit",
+            "source_code"
+          ],
+          "title": "Choice",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "areas": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Areas",
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Years",
+          "type": "array"
+        },
+        "measures": {
+          "items": {
+            "$ref": "#/$defs/Choice"
+          },
+          "title": "Measures",
+          "type": "array"
+        },
+        "clarify": {
+          "title": "Clarify",
+          "type": "boolean"
+        },
+        "unsupported": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unsupported",
+          "type": "array"
+        }
+      },
+      "required": [
+        "areas",
+        "years",
+        "measures",
+        "clarify",
+        "unsupported"
+      ],
+      "title": "Interpretation",
+      "type": "object"
+    },
+    "sql": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "query",
+            "clarify",
+            "unresolved",
+            "incomplete"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "sql": {
+          "title": "Sql",
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "sql",
+        "parameters"
+      ],
+      "title": "SQLDraft",
+      "type": "object"
+    }
+  },
+  "design": "10 shared interpretation calls, flat/HKB retrieval over identical cards; 10 isolated SQL calls with reference-selected metadata only. Not full end-to-end generated SQL for each retriever. No embedding calls: metadata-matching profile."
+}

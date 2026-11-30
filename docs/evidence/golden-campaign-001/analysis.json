@@ -1,0 +1,115 @@
+{
+  "context_configuration_blocked_cases": 10,
+  "context_window": 4096,
+  "example_rejected_input_tokens": 4881,
+  "retriever_accuracy": "not measurable: interpretation failed before retrieval",
+  "sql_isolated_passed": 5,
+  "sql_cases": 10,
+  "sql_failures": [
+    {
+      "case_id": "multi-context",
+      "action_exact": true,
+      "rows_exact": false,
+      "abstention_exact": true,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020 AND unit = 'kt'",
+        "parameters": [
+          "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+        ]
+      }
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "action_exact": false,
+      "rows_exact": false,
+      "abstention_exact": false,
+      "draft": {
+        "action": "incomplete",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020 AND unit = 'kt' AND source_code = '3050'",
+        "parameters": [
+          "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94"
+        ]
+      }
+    },
+    {
+      "case_id": "ambiguous-index",
+      "action_exact": false,
+      "rows_exact": false,
+      "abstention_exact": false,
+      "draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year = 2020",
+        "parameters": [
+          "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+        ]
+      }
+    },
+    {
+      "case_id": "unavailable-unit",
+      "action_exact": false,
+      "rows_exact": true,
+      "abstention_exact": false,
+      "draft": {
+        "action": "incomplete",
+        "sql": "SELECT row_id FROM observations WHERE series_id = ? AND element_code = '7225' AND unit = 'kt' AND source_code = '3050' AND year = ?",
+        "parameters": [
+          "GT",
+          2020
+        ]
+      }
+    },
+    {
+      "case_id": "unavailable-measure",
+      "action_exact": true,
+      "rows_exact": false,
+      "abstention_exact": false,
+      "draft": {
+        "action": "incomplete",
+        "sql": "",
+        "parameters": []
+      }
+    }
+  ],
+  "literal_filter_diagnostic": [
+    {
+      "case_id": "exact-methane",
+      "has_filter_literals": false
+    },
+    {
+      "case_id": "exact-index",
+      "has_filter_literals": true
+    },
+    {
+      "case_id": "multi-country",
+      "has_filter_literals": true
+    },
+    {
+      "case_id": "multi-year",
+      "has_filter_literals": true
+    },
+    {
+      "case_id": "multi-context",
+      "has_filter_literals": true
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "has_filter_literals": true
+    },
+    {
+      "case_id": "ambiguous-index",
+      "has_filter_literals": true
+    },
+    {
+      "case_id": "missing-year",
+      "has_filter_literals": false
+    },
+    {
+      "case_id": "unavailable-unit",
+      "has_filter_literals": true
+    }
+  ],
+  "transport_attempts": 20,
+  "new_embedding_calls": 0,
+  "scope": "Shared interpretation followed by metadata flat/HKB; SQL isolated with reference-selected metadata. Not full end-to-end SQL generation for each retriever. No reruns."
+}

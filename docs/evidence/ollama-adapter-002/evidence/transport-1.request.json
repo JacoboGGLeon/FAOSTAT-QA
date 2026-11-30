@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Extract the requested dimensions. Respond in American English using JSON only.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"item\": {\"title\": \"Item\", \"type\": \"string\"}, \"element\": {\"title\": \"Element\", \"type\": \"string\"}, \"unit\": {\"title\": \"Unit\", \"type\": \"string\"}, \"year\": {\"title\": \"Year\", \"type\": \"integer\"}}, \"required\": [\"item\", \"element\", \"unit\", \"year\"], \"title\": \"StructuredQuery\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"Extract: item Rice Cultivation; element Emissions (CH4); unit kt; year 2005.\"\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

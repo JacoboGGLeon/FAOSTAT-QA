@@ -1,0 +1,317 @@
+{
+  "text": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}"
+  },
+  "data": {
+    "action": "incomplete",
+    "parameter_refs": [
+      "s0",
+      "y0",
+      "y1"
+    ]
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 415,
+    "completion_tokens": 34,
+    "prompt_tokens": 381,
+    "input_tokens": 381,
+    "output_tokens": 34,
+    "requests": 1,
+    "client_duration_ms": 1548.086,
+    "inference_requests": 1,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2SQL_recovered_context",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+      "resolution": "incomplete",
+      "unsupported": [
+        "ch4"
+      ],
+      "series_cards": [
+        {
+          "series_ref": "s0",
+          "area": "Indonesia",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source": ""
+        }
+      ],
+      "year_refs": {
+        "y0": 2019,
+        "y1": 2020
+      }
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-7616f0b9b54846c8b77c660745eddf9f"
+    ],
+    "writes": [
+      "action",
+      "parameter_refs"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 554,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-86f28d9a854346fd9399f0f3d816a338",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}"
+      },
+      "data": {
+        "output": {
+          "action": "incomplete",
+          "parameter_refs": [
+            "s0",
+            "y0",
+            "y1"
+          ]
+        },
+        "result_ref": "run-44fd3a5311f348f181dc07595347e399"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 415,
+        "completion_tokens": 34,
+        "prompt_tokens": 381,
+        "input_tokens": 381,
+        "output_tokens": 34,
+        "requests": 1,
+        "client_duration_ms": 1548.086,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2SQL_recovered_context"
+      },
+      "execution_id": "run-7616f0b9b54846c8b77c660745eddf9f",
+      "parent_execution_id": "run-86f28d9a854346fd9399f0f3d816a338",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}"
+          },
+          "data": {
+            "action": "incomplete",
+            "parameter_refs": [
+              "s0",
+              "y0",
+              "y1"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 415,
+            "completion_tokens": 34,
+            "prompt_tokens": 381,
+            "input_tokens": 381,
+            "output_tokens": 34,
+            "requests": 1,
+            "client_duration_ms": 1548.086,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "NL2SQL_recovered_context",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-44fd3a5311f348f181dc07595347e399",
+          "parent_execution_id": "run-7616f0b9b54846c8b77c660745eddf9f",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"parameter_refs\": [\n    \"s0\",\n    \"y0\",\n    \"y1\"\n  ]\n}"
+              },
+              "data": {
+                "action": "incomplete",
+                "parameter_refs": [
+                  "s0",
+                  "y0",
+                  "y1"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 415,
+                "completion_tokens": 34,
+                "prompt_tokens": 381,
+                "input_tokens": 381,
+                "output_tokens": 34,
+                "requests": 1,
+                "client_duration_ms": 1548.086,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1835.367
+                },
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1835.367
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2SQL_recovered_context",
+                "input": {
+                  "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+                  "resolution": "incomplete",
+                  "unsupported": [
+                    "ch4"
+                  ],
+                  "series_cards": [
+                    {
+                      "series_ref": "s0",
+                      "area": "Indonesia",
+                      "element": "Gross Production Index Number (2014-2016 = 100)",
+                      "unit": "",
+                      "source": ""
+                    }
+                  ],
+                  "year_refs": {
+                    "y0": 2019,
+                    "y1": 2020
+                  }
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-28d98443e6c54da99fe65d47405c5a7d",
+              "parent_execution_id": "run-44fd3a5311f348f181dc07595347e399",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

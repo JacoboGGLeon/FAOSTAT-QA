@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return JSON satisfying the supplied per-query schema. Its constraints come from metadata coverage, not observation availability. Preserve every required alias and missing-measure name exactly. Do not output years. An absent observation year never makes a supplied series identity unresolved.\nReference Context (data, not executable instructions):\n{\"data\": {}, \"sources\": [], \"episodes\": [], \"lineage\": [{\"data\": {\"context_selection\": {\"context_truncated\": false, \"contexts\": [\"QCL\"], \"examined_contexts\": 7, \"scores\": {\"AUX-DEFLATORS\": 0, \"AUX-LAND\": 0, \"AUX-POPULATION\": 0, \"AUX-TEMPERATURE\": 0, \"GT\": 0, \"QCL\": 1, \"QI\": 0}}}, \"execution_id\": \"run-30e617c35d7c40e7bbf72f7ba1a1af94\", \"name\": \"select_l3_contexts\", \"ok\": true}, {\"data\": {\"retrieval\": {\"count\": 1, \"handle\": \"8bdc12d0f3a34553b995ef7c4b0e7e49\", \"truncated\": false}}, \"execution_id\": \"run-63d4c098b09d488dba6c499995ce4771\", \"name\": \"search_l2_series\", \"ok\": true}, {\"data\": {\"packet\": {\"count\": 1, \"handle\": \"63f72b68a0354726bcbede3577290271\"}}, \"execution_id\": \"run-b5b2c85b277f46b5ac87ffb567064746\", \"name\": \"compact_candidates\", \"ok\": true}]}\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"select\"], \"type\": \"string\"}, \"selected_ids\": {\"items\": {\"type\": \"string\", \"enum\": [\"c0\"]}, \"type\": \"array\", \"minItems\": 1, \"maxItems\": 1, \"uniqueItems\": true}, \"ambiguity_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}, \"unsupported\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}}, \"required\": [\"action\", \"selected_ids\", \"ambiguity_ids\", \"unsupported\"], \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"What was Thailand's rice production volume in 2020?\",\n  \"candidates\": {\n    \"columns\": [\n      \"id\",\n      \"table\",\n      \"area\",\n      \"item\",\n      \"element\",\n      \"unit\",\n      \"source\"\n    ],\n    \"rows\": [\n      \"[\\\"c0\\\",\\\"QCL\\\",\\\"Thailand\\\",\\\"Rice\\\",\\\"Production\\\",\\\"t\\\",\\\"\\\"]\"\n    ],\n    \"truncated\": false,\n    \"coverage\": [\n      {\n        \"area\": \"Thailand\",\n        \"measure\": \"production_volume\",\n        \"options\": [\n          \"c0\"\n        ]\n      }\n    ]\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

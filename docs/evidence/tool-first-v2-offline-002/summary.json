@@ -1,0 +1,229 @@
+{
+  "live_inference_requests": 0,
+  "fixture_not_accuracy": true,
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2974,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 3,
+      "bytes": 2947,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2963,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 2,
+      "bytes": 2808,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "ok": false,
+      "retained_required": true,
+      "candidates": 8,
+      "bytes": 2104,
+      "error": {
+        "error": "candidate_packet_exceeds_message_budget",
+        "required_bytes": 3384
+      }
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "ok": false,
+      "retained_required": true,
+      "candidates": 6,
+      "bytes": 1901,
+      "error": {
+        "error": "candidate_packet_exceeds_message_budget",
+        "required_bytes": 3368
+      }
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2981,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 3,
+      "bytes": 2954,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 3038,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "ok": false,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 1868,
+      "error": {
+        "error": "candidate_packet_exceeds_message_budget",
+        "required_bytes": 3306
+      }
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2958,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 3,
+      "bytes": 2931,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2939,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 2,
+      "bytes": 2784,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2974,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 3,
+      "bytes": 2947,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 2974,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 3,
+      "bytes": 2947,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 3023,
+      "error": {
+        "profile": "offline fixture"
+      }
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "ok": true,
+      "retained_required": true,
+      "candidates": 5,
+      "bytes": 3291,
+      "error": {
+        "profile": "offline fixture"
+      }
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "text": "OpenAIRuntimeProvider exceeded max_turns.",
+  "final": {
+    "ok": false,
+    "error": {
+      "code": "max_turns_exceeded",
+      "message": "OpenAIRuntimeProvider exceeded max_turns."
+    }
+  },
+  "data": {},
+  "ok": false,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 320,
+    "completion_tokens": 48,
+    "prompt_tokens": 272,
+    "input_tokens": 272,
+    "output_tokens": 48,
+    "requests": 1,
+    "client_duration_ms": 2090.098,
+    "inference_requests": 1,
+    "tool_calls": 1
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [
+    {
+      "code": "_NodeFailure",
+      "message": "Required node failed: actor"
+    },
+    {
+      "code": "max_turns_exceeded",
+      "message": "OpenAIRuntimeProvider exceeded max_turns."
+    }
+  ],
+  "meta": {
+    "name": "required_tool_adapter",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Extract: item Rice Cultivation; element Emissions (CH4); unit kt; year 2005."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-f8ba310729594396ae70c117939ffcb5"
+    ],
+    "writes": [],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 0,
+      "max_bytes": 0,
+      "max_lineage_refs": 0
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-4e937f4257cb4d23aeb2829cca3c369a",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "OpenAIRuntimeProvider exceeded max_turns.",
+      "final": {
+        "ok": false,
+        "error": {
+          "code": "max_turns_exceeded",
+          "message": "OpenAIRuntimeProvider exceeded max_turns."
+        }
+      },
+      "data": {
+        "output": {
+          "ok": false,
+          "error": {
+            "code": "max_turns_exceeded",
+            "message": "OpenAIRuntimeProvider exceeded max_turns."
+          }
+        },
+        "result_ref": "run-b831a882c6b549be9b7db8cfa50c4976"
+      },
+      "ok": false,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 320,
+        "completion_tokens": 48,
+        "prompt_tokens": 272,
+        "input_tokens": 272,
+        "output_tokens": 48,
+        "requests": 1,
+        "client_duration_ms": 2090.098,
+        "inference_requests": 1,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [
+        {
+          "code": "max_turns_exceeded",
+          "message": "OpenAIRuntimeProvider exceeded max_turns."
+        }
+      ],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "required_tool_adapter"
+      },
+      "execution_id": "run-f8ba310729594396ae70c117939ffcb5",
+      "parent_execution_id": "run-4e937f4257cb4d23aeb2829cca3c369a",
+      "children": [
+        {
+          "text": "OpenAIRuntimeProvider exceeded max_turns.",
+          "final": {
+            "ok": false,
+            "error": {
+              "code": "max_turns_exceeded",
+              "message": "OpenAIRuntimeProvider exceeded max_turns."
+            }
+          },
+          "data": {
+            "ok": false,
+            "error": {
+              "code": "max_turns_exceeded",
+              "message": "OpenAIRuntimeProvider exceeded max_turns."
+            }
+          },
+          "ok": false,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 320,
+            "completion_tokens": 48,
+            "prompt_tokens": 272,
+            "input_tokens": 272,
+            "output_tokens": 48,
+            "requests": 1,
+            "client_duration_ms": 2090.098,
+            "inference_requests": 1,
+            "tool_calls": 1
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [
+            {
+              "code": "max_turns_exceeded",
+              "message": "OpenAIRuntimeProvider exceeded max_turns."
+            }
+          ],
+          "meta": {
+            "name": "required_tool_adapter",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-b831a882c6b549be9b7db8cfa50c4976",
+          "parent_execution_id": "run-f8ba310729594396ae70c117939ffcb5",
+          "children": [
+            {
+              "text": "OpenAIRuntimeProvider exceeded max_turns.",
+              "final": {
+                "ok": false,
+                "error": {
+                  "code": "max_turns_exceeded",
+                  "message": "OpenAIRuntimeProvider exceeded max_turns."
+                }
+              },
+              "data": {
+                "ok": false,
+                "error": {
+                  "code": "max_turns_exceeded",
+                  "message": "OpenAIRuntimeProvider exceeded max_turns."
+                }
+              },
+              "ok": false,
+              "messages": [],
+              "tool_events": [
+                {
+                  "id": "tool-3397b80defcc444bad8fcbe0089cbfd8",
+                  "name": "record_query",
+                  "input": {
+                    "item": "Rice Cultivation",
+                    "element": "Emissions (CH4)",
+                    "unit": "kt",
+                    "year": 2005
+                  },
+                  "output": {
+                    "item": "Rice Cultivation",
+                    "element": "Emissions (CH4)",
+                    "unit": "kt",
+                    "year": 2005
+                  },
+                  "ok": true,
+                  "error": null,
+                  "duration_ms": null,
+                  "meta": {
+                    "tool_name": "record_query",
+                    "serializer": "AgenticSystems.ToolEnvelope.v1",
+                    "timestamp_utc": "2026-11-30T02:20:28.811879+00:00",
+                    "validated_input": {
+                      "item": "Rice Cultivation",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "year": 2005
+                    },
+                    "provider_tool_call_id": "wYbnVdwTRe9Zxc0FeenvEivqazmNCkKI"
+                  }
+                }
+              ],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 320,
+                "completion_tokens": 48,
+                "prompt_tokens": 272,
+                "input_tokens": 272,
+                "output_tokens": 48,
+                "requests": 1,
+                "client_duration_ms": 2090.098,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 2320.703
+                },
+                "inference_requests": 1,
+                "tool_calls": 1
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [
+                {
+                  "code": "max_turns_exceeded",
+                  "message": "OpenAIRuntimeProvider exceeded max_turns."
+                }
+              ],
+              "meta": {
+                "execution_engine": "ollama-runtime",
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "turns": 2,
+                "runtime_engine": "ollama-runtime",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 2320.703
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "required_tool_adapter",
+                "input": {
+                  "question": "Extract: item Rice Cultivation; element Emissions (CH4); unit kt; year 2005."
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-ed4a1da7ae9d42038b8293ffc070fc95",
+              "parent_execution_id": "run-b831a882c6b549be9b7db8cfa50c4976",
+              "children": [],
+              "status": "failed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "failed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "failed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "failed",
+  "interrupts": [],
+  "continuation": null
+}

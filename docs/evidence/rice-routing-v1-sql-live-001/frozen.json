@@ -1,0 +1,1824 @@
+{
+  "composition": "recovered-context-sql-v3-compiled-selection",
+  "sdk": "2.1.9",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runtime": {
+    "max_turns": 1,
+    "max_tool_calls": 1,
+    "timeout_s": 150,
+    "max_concurrency": 1,
+    "max_retries": 0,
+    "backoff_s": 0.0,
+    "provider": "ollama-runtime",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "region": null,
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "max_tokens": 512
+  },
+  "request_cap": 20,
+  "input_budget_bytes": 3300,
+  "instructions": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.",
+  "schema_template": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "query",
+          "clarify",
+          "unresolved",
+          "incomplete"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "parameter_refs": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Parameter Refs",
+        "type": "array"
+      }
+    },
+    "required": [
+      "action",
+      "parameter_refs"
+    ],
+    "title": "SQLSelectionPlan",
+    "type": "object"
+  },
+  "binding_implementation_sha256": "f73cd6dbb37aad9e893e7eefba017a9863951bdbce97a8ed5771994ef8c70def",
+  "reference_sha256": "68f694513c37b64144d5a2cf8489825703b3920bbd6154d204ec473035bad8b4",
+  "source_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "parent_context_frozen_sha256": "a1289ef929d80e1067d4470acb9fb989d243379448ed1eb0e7fd1b7c246e2d9a",
+  "generator_implementation_sha256": "cc866a4dc4230630a894106332747a5a0262a60fd64159c99c630cfb21aa847c",
+  "inputs": [
+    {
+      "case_id": "brazil-explicit",
+      "method": "flat",
+      "payload": {
+        "question": "For 2020, report Brazil's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Brazil",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Brazil's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+            "area": "Brazil",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "s1": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "y0": 2020
+      },
+      "context_sha256": "5c0feecd91b266cb5a9732a3567376d47b50f9ba64182429915fbdf0e4c64d96",
+      "input_sha256": "0e9dc78b026980963f4fa485bd0f25bd37285697483e4ad4413d07473e0fd244"
+    },
+    {
+      "case_id": "brazil-explicit",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2020, report Brazil's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Brazil",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Brazil's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+            "area": "Brazil",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "s1": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "y0": 2020
+      },
+      "context_sha256": "5bb531798a7cb83749f3fa2b6c953c099ae4769e60b937c8538ffefbbc93b194",
+      "input_sha256": "0e9dc78b026980963f4fa485bd0f25bd37285697483e4ad4413d07473e0fd244"
+    },
+    {
+      "case_id": "brazil-synonym",
+      "method": "flat",
+      "payload": {
+        "question": "For 2020, report Brazil's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Brazil",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Brazil's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+            "area": "Brazil",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "1d0397e5107176e84e19e3c9c1f223ee898ea1e8784a588c4aac4de2bb2f460d",
+        "s1": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "y0": 2020
+      },
+      "context_sha256": "d52192c5d7be195d44dff7a13f0c6036feda32310e2203c25f239c438e3c058d",
+      "input_sha256": "d4f83c9bcabeaf5a970fbf59e20872fa97cbe93615f509b49cf43df8c340ce9c"
+    },
+    {
+      "case_id": "brazil-synonym",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2020, report Brazil's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Brazil's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "incomplete",
+        "years": [
+          2020
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_id": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+            "area": "Brazil",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "9a12b6c91fd77b741be18bb3d6da73c8cc56b3e0b26518d0685c6b6d864df8e8",
+        "y0": 2020
+      },
+      "context_sha256": "2dfd012744674d746098f9eeb64acfa4e2f091713e8cd38417fde093eb97dd04",
+      "input_sha256": "78ed8d6b1eb257a9d0aaadd811356d52e554cc9476deecf1f0cfa3872f03d563"
+    },
+    {
+      "case_id": "thailand-explicit",
+      "method": "flat",
+      "payload": {
+        "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "years": [
+          2019
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "s1": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        "y0": 2019
+      },
+      "context_sha256": "a63649c02df548eec80441777426f6b2f52716970c6676c9449507f567178c87",
+      "input_sha256": "2c69e0f69347b3a2c9bd53fc948263ed6e28987549d224d8cb9c390a47f39de4"
+    },
+    {
+      "case_id": "thailand-explicit",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "years": [
+          2019
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "s1": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        "y0": 2019
+      },
+      "context_sha256": "084e55a9a3bd6ee9b4918d67584a1bb37ee655b7fa79639754312a61fa3b5b90",
+      "input_sha256": "2c69e0f69347b3a2c9bd53fc948263ed6e28987549d224d8cb9c390a47f39de4"
+    },
+    {
+      "case_id": "thailand-synonym",
+      "method": "flat",
+      "payload": {
+        "question": "For 2019, report Thailand's rice methane in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019, report Thailand's rice methane in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "years": [
+          2019
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_id": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "s1": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        "y0": 2019
+      },
+      "context_sha256": "173c1750eae6aecad44368c44a883eb68aaa31c4c893da03187ff7809524847f",
+      "input_sha256": "0415e11fad3b70e187066f07d21501c6c98a01b33ef709f5ddd6ff9d355e8052"
+    },
+    {
+      "case_id": "thailand-synonym",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2019, report Thailand's rice methane in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2019
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019, report Thailand's rice methane in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "incomplete",
+        "years": [
+          2019
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_id": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "y0": 2019
+      },
+      "context_sha256": "c36f96bc4adecfd1b71b90b24c617dffde38e139549b0b2f99e29440f9e5bdef",
+      "input_sha256": "2ed8121e2840f50d012236332e52acb385a844ee47554b8ecd104869e013a1f0"
+    },
+    {
+      "case_id": "japan-explicit",
+      "method": "flat",
+      "payload": {
+        "question": "For 2020, report Japan's rice CH4 emissions in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Japan's rice CH4 emissions in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_id": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        "y0": 2020
+      },
+      "context_sha256": "3a5f558eb39e56cc132ca1d3a6e2b852e5705fe17720f963aeadb03fb3e885c3",
+      "input_sha256": "acc27de324050f8aab2967dc50f61df499b4dd7e8ae45efd53bdacba741ce97a"
+    },
+    {
+      "case_id": "japan-explicit",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2020, report Japan's rice CH4 emissions in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Japan's rice CH4 emissions in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_id": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        "y0": 2020
+      },
+      "context_sha256": "0d0f5d170c4d04c897b93c415fc761c1f3412569b254682c968b3fdafa6edf4a",
+      "input_sha256": "acc27de324050f8aab2967dc50f61df499b4dd7e8ae45efd53bdacba741ce97a"
+    },
+    {
+      "case_id": "japan-synonym",
+      "method": "flat",
+      "payload": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_id": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        "y0": 2020
+      },
+      "context_sha256": "4099ea12d9198337f8dcfa8b143f221e26dd82dd5be2ca6cf777caddaa56bd3e",
+      "input_sha256": "56a7d957c5c36545fd2b6a050793cf28a2fe16e97307c18c34626dc9ba29eec8"
+    },
+    {
+      "case_id": "japan-synonym",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "incomplete",
+        "years": [
+          2020
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_id": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        "y0": 2020
+      },
+      "context_sha256": "96e311a777eb9401a18a5edac8a374fa7a05e5f45abf3462ca7818d725eb5ec6",
+      "input_sha256": "af6d8d334a579cf8161788caea2c3a33cbe32ca1061d6bc3ca9b8e4f9aae1041"
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "method": "flat",
+      "payload": {
+        "question": "For 2019 and 2020, report Indonesia's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Indonesia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0",
+                "y1"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019 and 2020, report Indonesia's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2019,
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+            "area": "Indonesia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "s1": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+        "y0": 2019,
+        "y1": 2020
+      },
+      "context_sha256": "3a417e5078083fbedf259e322c852e44cd34f779b79ee2469496a2dd57b7cb3d",
+      "input_sha256": "716c3b1e44a36a83cf07e24b77eddaa3361f8efeae94d7afc0142857f3b2cd3d"
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2019 and 2020, report Indonesia's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Indonesia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0",
+                "y1"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019 and 2020, report Indonesia's rice CH4 emissions in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2019,
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+            "area": "Indonesia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "s1": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+        "y0": 2019,
+        "y1": 2020
+      },
+      "context_sha256": "973bba0c369ed59a5f9d7886b80a6a4f48a6522dc4078b07798f3527fd0bacb8",
+      "input_sha256": "716c3b1e44a36a83cf07e24b77eddaa3361f8efeae94d7afc0142857f3b2cd3d"
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "method": "flat",
+      "payload": {
+        "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Indonesia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "s1",
+                "y0",
+                "y1"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "select",
+        "years": [
+          2019,
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+            "area": "Indonesia",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          },
+          {
+            "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "142c67dab1c808669dedd7a05d9662dc4d90a3b37f55360dc974eccb08ffd82d",
+        "s1": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+        "y0": 2019,
+        "y1": 2020
+      },
+      "context_sha256": "e330d9520891af004e081571d9a5dd5f646dbf9abac7de969deebb94831a8cf4",
+      "input_sha256": "2ad90e086c55b6b4eb3d1209f3605944c67c9653419af7cc73e628861c4e2960"
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "method": "hkb",
+      "payload": {
+        "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2019,
+          "y1": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0",
+                "y1"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+        "resolution": "incomplete",
+        "years": [
+          2019,
+          2020
+        ],
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+            "area": "Indonesia",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+        "y0": 2019,
+        "y1": 2020
+      },
+      "context_sha256": "f2dd7478a4ead11db0f18fcff916a73dd47bdc7d81bb9a3094396b9ca70d0550",
+      "input_sha256": "bde005e1e6a9ca5245e52515ac447c93877b71713858e46cd02191475cf907e8"
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "method": "flat",
+      "payload": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_id": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+        "y0": 2020
+      },
+      "context_sha256": "93758c9374eccd586ccfeedb72619064614ad1530b47ea5ffaa5036e1d388662",
+      "input_sha256": "45642d57ce1d7633280595205292016423910ddabd75447f1dac6ba055e0a77d"
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "method": "hkb",
+      "payload": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "years": [
+          2020
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_id": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+        "y0": 2020
+      },
+      "context_sha256": "a1933ae453e0354f387eda4ae2cc7dad3eb5f8c1bdccef3dde3b472d04ac2796",
+      "input_sha256": "45642d57ce1d7633280595205292016423910ddabd75447f1dac6ba055e0a77d"
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "method": "flat",
+      "payload": {
+        "question": "What was Thailand's rice gross production index in 1800?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 1800
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What was Thailand's rice gross production index in 1800?",
+        "resolution": "select",
+        "years": [
+          1800
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b",
+            "area": "Thailand",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b",
+        "y0": 1800
+      },
+      "context_sha256": "3b01b4e2bc39613257b1da19dcb270f9be6723b6e813e7bbfa8b063cc875463b",
+      "input_sha256": "bc6fe4ea0323821bceeb8e4853e3ec573f695a0e6fe1b7a6f56583e064e803c2"
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "method": "hkb",
+      "payload": {
+        "question": "What was Thailand's rice gross production index in 1800?",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 1800
+        }
+      },
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "query"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "parameter_refs": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "s0",
+                "y0"
+              ]
+            },
+            "title": "Parameter Refs",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "parameter_refs"
+        ],
+        "title": "SQLSelectionPlan",
+        "type": "object"
+      },
+      "recovered_context": {
+        "question": "What was Thailand's rice gross production index in 1800?",
+        "resolution": "select",
+        "years": [
+          1800
+        ],
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_id": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b",
+            "area": "Thailand",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ]
+      },
+      "bindings": {
+        "s0": "0360724914c510b449a351b93d9ebfefbd6f6eab691290786183c2edb278e48b",
+        "y0": 1800
+      },
+      "context_sha256": "b75998a185b50bbaf282440ebe346fea15e8b3dba4bf9915eaa02a4a6a95d65f",
+      "input_sha256": "bc6fe4ea0323821bceeb8e4853e3ec573f695a0e6fe1b7a6f56583e064e803c2"
+    }
+  ],
+  "scope": "Twenty independent common selection-plan actor calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers."
+}

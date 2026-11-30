@@ -1,0 +1,1127 @@
+{
+  "sdk": "2.1.9",
+  "context_requests": 20,
+  "sql_requests": 20,
+  "offline_scores": {
+    "flat": 10,
+    "hkb": 6
+  },
+  "context_scores": {
+    "flat": 10,
+    "hkb": 6
+  },
+  "live_scores": {
+    "flat": 10,
+    "hkb": 6
+  },
+  "same_case_outcomes": 20,
+  "same_sql_inputs": 20,
+  "same_compiled_sql": 20,
+  "same_rows": 20,
+  "context_accepted": 20,
+  "plans_accepted": 20,
+  "compilers_succeeded": 20,
+  "different_input_pairs": 4,
+  "max_context_message_bytes": 2820,
+  "max_sql_message_bytes": 1713,
+  "pairs": [
+    {
+      "case_id": "brazil-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "brazil-synonym",
+      "offline_flat": true,
+      "offline_hkb": false,
+      "live_flat": true,
+      "live_hkb": false,
+      "different_sql_inputs": true
+    },
+    {
+      "case_id": "thailand-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "thailand-synonym",
+      "offline_flat": true,
+      "offline_hkb": false,
+      "live_flat": true,
+      "live_hkb": false,
+      "different_sql_inputs": true
+    },
+    {
+      "case_id": "japan-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "japan-synonym",
+      "offline_flat": true,
+      "offline_hkb": false,
+      "live_flat": true,
+      "live_hkb": false,
+      "different_sql_inputs": true
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "offline_flat": true,
+      "offline_hkb": false,
+      "live_flat": true,
+      "live_hkb": false,
+      "different_sql_inputs": true
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "offline_flat": true,
+      "offline_hkb": true,
+      "live_flat": true,
+      "live_hkb": true,
+      "different_sql_inputs": false
+    }
+  ],
+  "runs": [
+    {
+      "case_id": "brazil-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "brazil-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "brazil-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "brazil-synonym",
+      "method": "hkb",
+      "context_passed": false,
+      "context_actor_ok": true,
+      "offline_passed": false,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": false,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "incomplete",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 1
+    },
+    {
+      "case_id": "thailand-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "thailand-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 4
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 4
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "thailand-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "thailand-synonym",
+      "method": "hkb",
+      "context_passed": false,
+      "context_actor_ok": true,
+      "offline_passed": false,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": false,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 4
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 4
+        }
+      },
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "incomplete",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ],
+        "years": [
+          2019
+        ]
+      },
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 1
+    },
+    {
+      "case_id": "japan-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "japan-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "japan-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "japan-synonym",
+      "method": "hkb",
+      "context_passed": false,
+      "context_actor_ok": true,
+      "offline_passed": false,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": false,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "incomplete",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 1
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "case_id": "indonesia-explicit",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT",
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 2,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT",
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0",
+          "c1"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 4
+    },
+    {
+      "case_id": "indonesia-synonym",
+      "method": "hkb",
+      "context_passed": false,
+      "context_actor_ok": true,
+      "offline_passed": false,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": false,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "incomplete",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ],
+        "years": [
+          2019,
+          2020
+        ]
+      },
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0",
+          "y1"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 2
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "GT"
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    },
+    {
+      "case_id": "japan-source-ambiguity",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "GT"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 0
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "GT"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 1,
+          "QI": 0
+        }
+      },
+      "candidate_tables": [
+        "GT"
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "unsupported": [],
+        "years": [
+          2020
+        ]
+      },
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "method": "flat",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": null,
+      "offline_l3": null,
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          1800
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    },
+    {
+      "case_id": "thailand-missing-year",
+      "method": "hkb",
+      "context_passed": true,
+      "context_actor_ok": true,
+      "offline_passed": true,
+      "sql_actor_ok": true,
+      "compiler_ok": true,
+      "live_passed": true,
+      "same_sql_input": true,
+      "same_rows": true,
+      "same_sql": true,
+      "live_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "offline_l3": {
+        "contexts": [
+          "QI"
+        ],
+        "context_truncated": false,
+        "examined_contexts": 2,
+        "scores": {
+          "GT": 0,
+          "QI": 3
+        }
+      },
+      "candidate_tables": [
+        "QI"
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [],
+        "years": [
+          1800
+        ]
+      },
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "sql_error": null,
+      "returned_rows": 0
+    }
+  ]
+}

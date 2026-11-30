@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Generate SQLite SQL using symbolic parameter references. Return JSON only. Table: observations(row_id TEXT,series_id TEXT,year INTEGER). Select only row_id. Bind filters with ?; parameter_refs gives their order. Every series_ref and year_ref must appear exactly once. Use IN lists for multiple series or years and combine the two filters with AND. Native IDs are bound by a Tool; never invent or copy IDs into SQL. select requires query for every supplied series/year, including absent years; incomplete queries all available series. clarify/unresolved require empty SQL and refs. No row values or reference SQL are provided.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"query\"], \"title\": \"Action\", \"type\": \"string\"}, \"sql\": {\"title\": \"Sql\", \"type\": \"string\", \"minLength\": 1}, \"parameter_refs\": {\"items\": {\"type\": \"string\", \"enum\": [\"s0\", \"y0\"]}, \"title\": \"Parameter Refs\", \"type\": \"array\", \"minItems\": 2, \"maxItems\": 2, \"uniqueItems\": true}}, \"required\": [\"action\", \"sql\", \"parameter_refs\"], \"title\": \"SQLTemplate\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?\",\n  \"resolution\": \"select\",\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_ref\": \"s0\",\n      \"area\": \"Mexico\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"FAO TIER 1\"\n    }\n  ],\n  \"year_refs\": {\n    \"y0\": 1800\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

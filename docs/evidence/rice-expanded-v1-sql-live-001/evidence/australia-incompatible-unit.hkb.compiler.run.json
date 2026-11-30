@@ -1,0 +1,121 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "unresolved",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "unresolved",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-a4fbfd18b49643e7a902c308d27369c9",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "unresolved",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+          "resolution": "unresolved",
+          "unsupported": [
+            "ch4"
+          ],
+          "series_cards": [],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "unresolved",
+            "sql": "",
+            "parameters": []
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "unresolved",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+        "resolution": "unresolved",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "unresolved",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "For 2020, show Australia's rice methane in kg using UNFCCC.",
+        "resolution": "unresolved",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-18064e4397a54987bf8227b76cee4a4e",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

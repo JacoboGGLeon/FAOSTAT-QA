@@ -1,0 +1,494 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"clarify\"], \"title\": \"Action\", \"type\": \"string\"}, \"parameter_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Parameter Refs\", \"type\": \"array\", \"minItems\": 0, \"maxItems\": 0, \"uniqueItems\": true}}, \"required\": [\"action\", \"parameter_refs\"], \"title\": \"SQLSelectionPlan\", \"type\": \"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "{\n  \"question\": \"What were Japan's rice methane emissions in kt in 2020?\",\n  \"resolution\": \"clarify\",\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_ref\": \"s0\",\n      \"area\": \"Japan\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"UNFCCC\"\n    },\n    {\n      \"series_ref\": \"s1\",\n      \"area\": \"Japan\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"FAO TIER 1\"\n    }\n  ],\n  \"year_refs\": {\n    \"y0\": 2020\n  }\n}"
+      }
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "tool_choice": null,
+    "tools": null
+  },
+  "actor": {
+    "text": "{\"action\": \"clarify\", \"parameter_refs\": []}",
+    "final": {
+      "final_output": "{\"action\": \"clarify\", \"parameter_refs\": []}"
+    },
+    "data": {
+      "action": "clarify",
+      "parameter_refs": []
+    },
+    "ok": true,
+    "messages": [],
+    "tool_events": [],
+    "raw_responses": [],
+    "usage": {
+      "total_tokens": 2,
+      "completion_tokens": 1,
+      "prompt_tokens": 1,
+      "input_tokens": 1,
+      "output_tokens": 1,
+      "requests": 1,
+      "client_duration_ms": 1.453,
+      "inference_requests": 1,
+      "tool_calls": 0
+    },
+    "engine": "ollama-runtime",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "mode": "default",
+    "trace_schema_version": "agentic_systems.trace.v1",
+    "validation": null,
+    "errors": [],
+    "meta": {
+      "name": "NL2SQL_recovered_context",
+      "kind": "agent",
+      "engine_name": "langgraph",
+      "input": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "internal": false,
+      "lineage_refs": [
+        "run-3e86b691c0fd416e9511689e173e7b1a"
+      ],
+      "writes": [
+        "action",
+        "parameter_refs"
+      ],
+      "context": {
+        "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+        "sources": [],
+        "memory_revision": null,
+        "episode_ids": []
+      },
+      "nodes_observed": 1,
+      "state_metrics": {
+        "snapshots": 1,
+        "max_bytes": 544,
+        "max_lineage_refs": 1
+      },
+      "resumes_execution_id": null
+    },
+    "execution_id": "run-56d1ea19d3d34c4d92ee24ee9177ec71",
+    "parent_execution_id": null,
+    "children": [
+      {
+        "text": "{\"action\": \"clarify\", \"parameter_refs\": []}",
+        "final": {
+          "final_output": "{\"action\": \"clarify\", \"parameter_refs\": []}"
+        },
+        "data": {
+          "output": {
+            "action": "clarify",
+            "parameter_refs": []
+          },
+          "result_ref": "run-d31adb00d44742bb8367e833d41579cc"
+        },
+        "ok": true,
+        "messages": [],
+        "tool_events": [],
+        "raw_responses": [],
+        "usage": {
+          "total_tokens": 2,
+          "completion_tokens": 1,
+          "prompt_tokens": 1,
+          "input_tokens": 1,
+          "output_tokens": 1,
+          "requests": 1,
+          "client_duration_ms": 1.453,
+          "inference_requests": 1,
+          "tool_calls": 0
+        },
+        "engine": "python-runtime",
+        "model": "",
+        "mode": "default",
+        "trace_schema_version": "agentic_systems.trace.v1",
+        "validation": null,
+        "errors": [],
+        "meta": {
+          "name": "actor",
+          "kind": "node",
+          "owner_kind": "agent",
+          "owner_name": "NL2SQL_recovered_context"
+        },
+        "execution_id": "run-3e86b691c0fd416e9511689e173e7b1a",
+        "parent_execution_id": "run-56d1ea19d3d34c4d92ee24ee9177ec71",
+        "children": [
+          {
+            "text": "{\"action\": \"clarify\", \"parameter_refs\": []}",
+            "final": {
+              "final_output": "{\"action\": \"clarify\", \"parameter_refs\": []}"
+            },
+            "data": {
+              "action": "clarify",
+              "parameter_refs": []
+            },
+            "ok": true,
+            "messages": [],
+            "tool_events": [],
+            "raw_responses": [],
+            "usage": {
+              "total_tokens": 2,
+              "completion_tokens": 1,
+              "prompt_tokens": 1,
+              "input_tokens": 1,
+              "output_tokens": 1,
+              "requests": 1,
+              "client_duration_ms": 1.453,
+              "inference_requests": 1,
+              "tool_calls": 0
+            },
+            "engine": "ollama-runtime",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "mode": "default",
+            "trace_schema_version": "agentic_systems.trace.v1",
+            "validation": null,
+            "errors": [],
+            "meta": {
+              "name": "NL2SQL_recovered_context",
+              "kind": "model",
+              "framework": "native"
+            },
+            "execution_id": "run-d31adb00d44742bb8367e833d41579cc",
+            "parent_execution_id": "run-3e86b691c0fd416e9511689e173e7b1a",
+            "children": [
+              {
+                "text": "{\"action\": \"clarify\", \"parameter_refs\": []}",
+                "final": {
+                  "final_output": "{\"action\": \"clarify\", \"parameter_refs\": []}"
+                },
+                "data": {
+                  "action": "clarify",
+                  "parameter_refs": []
+                },
+                "ok": true,
+                "messages": [],
+                "tool_events": [],
+                "raw_responses": [],
+                "usage": {
+                  "total_tokens": 2,
+                  "completion_tokens": 1,
+                  "prompt_tokens": 1,
+                  "input_tokens": 1,
+                  "output_tokens": 1,
+                  "requests": 1,
+                  "client_duration_ms": 1.453,
+                  "scheduler": {
+                    "attempts": 1,
+                    "retries": 0,
+                    "timed_out": false,
+                    "latency_ms": 277.188
+                  },
+                  "inference_requests": 1,
+                  "tool_calls": 0
+                },
+                "engine": "ollama-runtime",
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "mode": "eval",
+                "trace_schema_version": "agentic_systems.trace.v1",
+                "validation": {
+                  "ok": true,
+                  "issues": []
+                },
+                "errors": [],
+                "meta": {
+                  "source_result_type": "ollama.openai_compatible.chat.completions",
+                  "runtime_engine": "ollama-runtime",
+                  "execution_engine": "ollama-runtime",
+                  "contract_repairs": 0,
+                  "rejected_tool_calls": [],
+                  "framework": "native",
+                  "framework_requested": "native",
+                  "framework_adapter": "native",
+                  "runtime": {
+                    "provider": "ollama-runtime",
+                    "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                    "region_name": null,
+                    "endpoint": "http://127.0.0.1:11434/v1",
+                    "metadata": {},
+                    "provider_priority": [
+                      "bedrock-runtime",
+                      "openai-runtime",
+                      "vllm-runtime",
+                      "ollama-runtime"
+                    ],
+                    "allow_python_fallback": false,
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    }
+                  },
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "scheduler_execution": {
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "attempts": 1,
+                    "retries": 0,
+                    "timed_out": false,
+                    "latency_ms": 277.188
+                  },
+                  "framework_config": {
+                    "name": "native",
+                    "agent_kwargs": {},
+                    "run_kwargs": {}
+                  },
+                  "agent_name": "NL2SQL_recovered_context",
+                  "input": {
+                    "question": "What were Japan's rice methane emissions in kt in 2020?",
+                    "resolution": "clarify",
+                    "unsupported": [],
+                    "series_cards": [
+                      {
+                        "series_ref": "s0",
+                        "area": "Japan",
+                        "element": "Emissions (CH4)",
+                        "unit": "kt",
+                        "source": "UNFCCC"
+                      },
+                      {
+                        "series_ref": "s1",
+                        "area": "Japan",
+                        "element": "Emissions (CH4)",
+                        "unit": "kt",
+                        "source": "FAO TIER 1"
+                      }
+                    ],
+                    "year_refs": {
+                      "y0": 2020
+                    }
+                  },
+                  "requested_engine": "ollama-runtime"
+                },
+                "execution_id": "run-426eb0b4cc1844d7b0a89041eedf871d",
+                "parent_execution_id": "run-d31adb00d44742bb8367e833d41579cc",
+                "children": [],
+                "status": "completed",
+                "interrupts": [],
+                "continuation": null
+              }
+            ],
+            "status": "completed",
+            "interrupts": [],
+            "continuation": null
+          }
+        ],
+        "status": "completed",
+        "interrupts": [],
+        "continuation": null
+      }
+    ],
+    "status": "completed",
+    "interrupts": [],
+    "continuation": null
+  },
+  "compiler": {
+    "text": "",
+    "final": {
+      "bound_draft": {
+        "action": "clarify",
+        "sql": "",
+        "parameters": []
+      }
+    },
+    "data": {
+      "bound_draft": {
+        "action": "clarify",
+        "sql": "",
+        "parameters": []
+      }
+    },
+    "ok": true,
+    "messages": [],
+    "tool_events": [
+      {
+        "id": "tool-906e382fa8004c94ba0f278c0beefbeb",
+        "name": "compile_sql_selection",
+        "input": {
+          "plan": {
+            "action": "clarify",
+            "parameter_refs": []
+          },
+          "actor_input": {
+            "question": "What were Japan's rice methane emissions in kt in 2020?",
+            "resolution": "clarify",
+            "unsupported": [],
+            "series_cards": [
+              {
+                "series_ref": "s0",
+                "area": "Japan",
+                "element": "Emissions (CH4)",
+                "unit": "kt",
+                "source": "UNFCCC"
+              },
+              {
+                "series_ref": "s1",
+                "area": "Japan",
+                "element": "Emissions (CH4)",
+                "unit": "kt",
+                "source": "FAO TIER 1"
+              }
+            ],
+            "year_refs": {
+              "y0": 2020
+            }
+          },
+          "bindings": {
+            "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+            "y0": 2020
+          }
+        },
+        "output": {
+          "data": {
+            "bound_draft": {
+              "action": "clarify",
+              "sql": "",
+              "parameters": []
+            }
+          }
+        },
+        "ok": true,
+        "error": null,
+        "duration_ms": null,
+        "meta": {}
+      }
+    ],
+    "raw_responses": [],
+    "usage": {
+      "requests": 1,
+      "inference_requests": 0,
+      "tool_calls": 1
+    },
+    "engine": "python-runtime",
+    "model": "",
+    "mode": "tool",
+    "trace_schema_version": "agentic_systems.trace.v1",
+    "validation": null,
+    "errors": [],
+    "meta": {
+      "tool_name": "",
+      "input": {
+        "plan": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "What were Japan's rice methane emissions in kt in 2020?",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "UNFCCC"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+          "y0": 2020
+        }
+      },
+      "tool_input": {
+        "plan": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "What were Japan's rice methane emissions in kt in 2020?",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "UNFCCC"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+          "y0": 2020
+        }
+      },
+      "name": "compile_sql_selection",
+      "kind": "tool"
+    },
+    "execution_id": "run-9c867b07821446da8e58aeb9eb8f66ba",
+    "parent_execution_id": null,
+    "children": [],
+    "status": "completed",
+    "interrupts": [],
+    "continuation": null
+  }
+}

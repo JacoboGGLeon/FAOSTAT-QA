@@ -1,0 +1,441 @@
+{
+  "frozen_design_commit": "81f9089",
+  "live_inference_requests": 0,
+  "stage": "retrieval/temporal preflight",
+  "reference_sha256": "7485cd793c5df510cdc83ac1c414ee9904107aa605e72513e0ef179ede00b69c",
+  "raw_run_location": "runs/rice-routing-v1-offline-001/evidence",
+  "runs": [
+    {
+      "file": "brazil-explicit.flat.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-6842ce8f97a3469bb2543870d9c7b9bc",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "26bc144a6175ae0f25d4b5afea00d88b670355001c4d5279dbe28e583264a7ed"
+    },
+    {
+      "file": "brazil-explicit.hkb.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-9dd616d7a32843948911e5030d7e82ec",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "1bd04abdb4c3f700084f2ff42e9ce5c5301939dfc895af99b07222e88aeca41c"
+    },
+    {
+      "file": "brazil-synonym.flat.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-81010724e8c84067b0f1b54629291d15",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "fafde0997a935a9cb61af57d48e66b537b23ad551d289f77beca92c80fbaf416"
+    },
+    {
+      "file": "brazil-synonym.hkb.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-8088fae4004140e383159ec5f2571d5e",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "2a9e78a6e620c8070b87c44eb87f7ac5e3bfe52911012fa2f768b12d15c5ce6a"
+    },
+    {
+      "file": "indonesia-explicit.flat.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "1bd48a527171fc9bf2ab21bc48d5e491d3a0cafe2b36b152ac61aec3f97319a7"
+    },
+    {
+      "file": "indonesia-explicit.hkb.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "ea538c68b751c07bbe707ec8a32086e2b6b89be1e843de32748915f740c72c04"
+    },
+    {
+      "file": "indonesia-synonym.flat.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "fb03ae23b2eea82750b6d3990d3bab3816f9914035cf1b9fa1bfff649c3c8ce6"
+    },
+    {
+      "file": "indonesia-synonym.hkb.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "6f21bae7d4d9da04d96aaed2df30fcc6f0faee3553aeda30bbcee3be4c295540"
+    },
+    {
+      "file": "japan-explicit.flat.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-432453e9cba54f4db8fc6c6f3f963cde",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "fb78b0562ce2e8101ff2227f5eb11339d55c27bf04d9ebc14d47c5a6bba1fc76"
+    },
+    {
+      "file": "japan-explicit.hkb.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-c5dfc6551b464e68be9a5a2744450d9f",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "b8f8b7d87b07fac62c7a268ca6005e85a1b82abc5e19682dad124db2c32ea6a9"
+    },
+    {
+      "file": "japan-source-ambiguity.flat.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "ec727c3763b77785f358b282ba90f4632bb4c8555dd7280edb1a411ee93cb955"
+    },
+    {
+      "file": "japan-source-ambiguity.hkb.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "f1d707f11c3dcc9ce4014d4d2ad820f59c22e57bc7bfa0145b9b507f52f98baa"
+    },
+    {
+      "file": "japan-synonym.flat.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-9c9f678031854e1386d5969170e905f5",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "04e4f64625d8645d8e26080c68167c553d202fc692565bb0eca08f8ed585c2fc"
+    },
+    {
+      "file": "japan-synonym.hkb.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-6502b3f9bfcf4d569e4a095d804cb70a",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "499dee903d90c225fcff44fd3e0c39214b41205eba593547dc6cb46096ab56c9"
+    },
+    {
+      "file": "thailand-explicit.flat.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-af882829453d483c9cfdc86e1ed2f56b",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "fcdd1129cf897420f81b4229a5b4ba9e5737e4066ff53c5f1ef65f1a105cdb2c"
+    },
+    {
+      "file": "thailand-explicit.hkb.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-bd22cf85d667456abad44f7cdc9a95f7",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "aaf9b8c01c04ac4c98a00ab163a8f771e0cc0a96ca90b26cc2e206e664501674"
+    },
+    {
+      "file": "thailand-missing-year.flat.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "05b06a57480138279649e2f9de1e0f71f97d4e0050457cb1b15885f32d701eca"
+    },
+    {
+      "file": "thailand-missing-year.hkb.run.json",
+      "ok": true,
+      "errors": [],
+      "sha256": "a348ebce77215acfe3dfa19b47b1429f01e043b8bf6f1cd961cc97a690b2cd7b"
+    },
+    {
+      "file": "thailand-synonym.flat.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-b6f857546db44620a8271aec2a32f516",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "dfdb65fead9c9043dbbda0ac3f6ab61c3fb73ccac07ba5308b856cb3e9b99ad6"
+    },
+    {
+      "file": "thailand-synonym.hkb.run.json",
+      "ok": false,
+      "errors": [
+        {
+          "code": "_NodeFailure",
+          "message": "Required node failed: compact_candidates"
+        },
+        {
+          "code": "run_failed",
+          "message": "Explicit observation years in 1800-2099 required"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-2b0814872b1743d5b61a1ced34577663",
+          "error": {
+            "category": "provider",
+            "message": "Explicit observation years in 1800-2099 required",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "sha256": "d6833877504e937143dce8f18dbe2eef0d477e7c8ddae22f7920b41f624c7b6d"
+    }
+  ]
+}

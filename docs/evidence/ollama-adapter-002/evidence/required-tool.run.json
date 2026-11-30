@@ -1,0 +1,294 @@
+{
+  "text": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query.",
+  "final": {
+    "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+  },
+  "data": {
+    "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 683,
+    "completion_tokens": 132,
+    "prompt_tokens": 551,
+    "input_tokens": 551,
+    "output_tokens": 132,
+    "requests": 2,
+    "client_duration_ms": 5605.586,
+    "inference_requests": 2,
+    "tool_calls": 1
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "required_tool_adapter",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Extract: item Rice Cultivation; element Emissions (CH4); unit kt; year 2005."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-e95294d61e5841a59b861943a51eeae9"
+    ],
+    "writes": [
+      "final_output"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 547,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-9fcaea5448f44b019fa71331db4eedda",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query.",
+      "final": {
+        "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+      },
+      "data": {
+        "output": {
+          "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+        },
+        "result_ref": "run-479249ad21d14380bd02f8664304f45c"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 683,
+        "completion_tokens": 132,
+        "prompt_tokens": 551,
+        "input_tokens": 551,
+        "output_tokens": 132,
+        "requests": 2,
+        "client_duration_ms": 5605.586,
+        "inference_requests": 2,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "required_tool_adapter"
+      },
+      "execution_id": "run-e95294d61e5841a59b861943a51eeae9",
+      "parent_execution_id": "run-9fcaea5448f44b019fa71331db4eedda",
+      "children": [
+        {
+          "text": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query.",
+          "final": {
+            "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+          },
+          "data": {
+            "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 683,
+            "completion_tokens": 132,
+            "prompt_tokens": 551,
+            "input_tokens": 551,
+            "output_tokens": 132,
+            "requests": 2,
+            "client_duration_ms": 5605.586,
+            "inference_requests": 2,
+            "tool_calls": 1
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "required_tool_adapter",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-479249ad21d14380bd02f8664304f45c",
+          "parent_execution_id": "run-e95294d61e5841a59b861943a51eeae9",
+          "children": [
+            {
+              "text": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query.",
+              "final": {
+                "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+              },
+              "data": {
+                "final_output": "The extracted data for \"Rice Cultivation\" under the element \"Emissions (CH4)\" with unit \"kt\" in the year 2005 is as follows:\n\n- **Item**: Rice Cultivation  \n- **Element**: Emissions (CH4)  \n- **Unit**: kt  \n- **Year**: 2005  \n\nThis data has been successfully retrieved from the record query."
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [
+                {
+                  "id": "tool-9dc17b808d3740c89d35b55c6f52cc59",
+                  "name": "record_query",
+                  "input": {
+                    "item": "Rice Cultivation",
+                    "element": "Emissions (CH4)",
+                    "unit": "kt",
+                    "year": 2005
+                  },
+                  "output": {
+                    "item": "Rice Cultivation",
+                    "element": "Emissions (CH4)",
+                    "unit": "kt",
+                    "year": 2005
+                  },
+                  "ok": true,
+                  "error": null,
+                  "duration_ms": null,
+                  "meta": {
+                    "tool_name": "record_query",
+                    "serializer": "AgenticSystems.ToolEnvelope.v1",
+                    "timestamp_utc": "2026-11-30T02:26:42.142149+00:00",
+                    "validated_input": {
+                      "item": "Rice Cultivation",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "year": 2005
+                    },
+                    "provider_tool_call_id": "NCZ8igI2pFLophZqtMCALQJJqG2pRZ2H"
+                  }
+                }
+              ],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 683,
+                "completion_tokens": 132,
+                "prompt_tokens": 551,
+                "input_tokens": 551,
+                "output_tokens": 132,
+                "requests": 2,
+                "client_duration_ms": 5605.586,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 5841.614
+                },
+                "inference_requests": 2,
+                "tool_calls": 1
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 2,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 2,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 2,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 5841.614
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "required_tool_adapter",
+                "input": {
+                  "question": "Extract: item Rice Cultivation; element Emissions (CH4); unit kt; year 2005."
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-0f9f9e5e18b44c4ba9a3e50967c2d37d",
+              "parent_execution_id": "run-479249ad21d14380bd02f8664304f45c",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

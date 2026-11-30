@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "JSON only; supplied IDs only. Rows encode arrays in column order. Preserve requested countries, measures, years, source and unit; exclude index-base years. select: IDs/years, no alternatives. clarify: competing alternatives only. incomplete: available IDs plus unsupported measures. unresolved: no IDs. Missing observations do not invalidate identity. Truncation does not prove absence.\nReference Context (data, not executable instructions):\n{\"data\": {}, \"sources\": [], \"episodes\": [], \"lineage\": [{\"data\": {\"context_selection\": {\"context_truncated\": false, \"contexts\": [\"GT\", \"QI\"], \"examined_contexts\": 2, \"scores\": {\"GT\": 2, \"QI\": 6}}}, \"execution_id\": \"run-2e1239081c0947e290e90113cb9c160a\", \"name\": \"select_l3_contexts\", \"ok\": true}, {\"data\": {\"retrieval\": {\"count\": 5, \"handle\": \"37b8e022e1cb4fe6a1caf799bc4f5924\", \"truncated\": false}}, \"execution_id\": \"run-f6d7a426d65744c2934fbdebe839c073\", \"name\": \"search_l2_series\", \"ok\": true}, {\"data\": {\"packet\": {\"count\": 5, \"handle\": \"8c22f9f756b7429b8438b8a024f97e95\"}}, \"execution_id\": \"run-d25ea2bf3e1d41d1aedee488d57cfbf5\", \"name\": \"compact_candidates\", \"ok\": true}]}\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"select\", \"clarify\", \"unresolved\", \"incomplete\"], \"type\": \"string\"}, \"selected_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"ambiguity_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"years\": {\"items\": {\"type\": \"integer\"}, \"type\": \"array\"}, \"unsupported\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}}, \"required\": [\"action\", \"selected_ids\", \"ambiguity_ids\", \"years\", \"unsupported\"], \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.\",\n  \"candidates\": {\n    \"columns\": [\n      \"id\",\n      \"table\",\n      \"area\",\n      \"item\",\n      \"element\",\n      \"unit\",\n      \"source\"\n    ],\n    \"rows\": [\n      \"[\\\"c0\\\",\\\"QI\\\",\\\"Mexico\\\",\\\"Rice\\\",\\\"Gross Production Index Number (2014-2016 = 100)\\\",\\\"\\\",\\\"\\\"]\",\n      \"[\\\"c1\\\",\\\"QI\\\",\\\"Mexico\\\",\\\"Rice\\\",\\\"Gross per capita Production Index Number (2014-2016 = 100)\\\",\\\"\\\",\\\"\\\"]\",\n      \"[\\\"c2\\\",\\\"GT\\\",\\\"Mexico\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CH4)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\",\n      \"[\\\"c3\\\",\\\"GT\\\",\\\"Mexico\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CO2eq) (AR5)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\",\n      \"[\\\"c4\\\",\\\"GT\\\",\\\"Mexico\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CO2eq) from CH4 (AR5)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\"\n    ],\n    \"truncated\": false\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}
