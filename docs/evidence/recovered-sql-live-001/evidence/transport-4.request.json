@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Generate SQLite SQL from recovered context. Return JSON only. Authorized table: observations(row_id TEXT,series_id TEXT,year INTEGER). Return only row_id. Bind all supplied series IDs and observation years with ? parameters; use no other filters or tables. resolution=select means action=query and query every supplied series/year, even if a year may be absent. resolution=clarify means action=clarify, empty sql/parameters; never choose among alternatives. resolution=unresolved means action=unresolved and empty sql/parameters. resolution=incomplete means action=incomplete and query all available selected series/years while retaining the unresolved measures. Output sql and parameters in every case. Never infer observation availability or fabricate row IDs. No values or reference SQL are supplied.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"query\", \"clarify\", \"unresolved\", \"incomplete\"], \"title\": \"Action\", \"type\": \"string\"}, \"sql\": {\"title\": \"Sql\", \"type\": \"string\"}, \"parameters\": {\"items\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"integer\"}]}, \"title\": \"Parameters\", \"type\": \"array\"}}, \"required\": [\"action\", \"sql\", \"parameters\"], \"title\": \"SQLDraft\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?\",\n  \"resolution\": \"select\",\n  \"years\": [\n    2020\n  ],\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_id\": \"74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94\",\n      \"area\": \"Mexico\",\n      \"element\": \"Gross Production Index Number (2014-2016 = 100)\",\n      \"unit\": \"\",\n      \"source\": \"\"\n    }\n  ]\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

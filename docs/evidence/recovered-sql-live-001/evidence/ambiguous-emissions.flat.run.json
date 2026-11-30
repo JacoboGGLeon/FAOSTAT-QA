@@ -1,0 +1,328 @@
+{
+  "text": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}"
+  },
+  "data": {
+    "action": "clarify",
+    "sql": "",
+    "parameters": []
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 707,
+    "completion_tokens": 21,
+    "prompt_tokens": 686,
+    "input_tokens": 686,
+    "output_tokens": 21,
+    "requests": 1,
+    "client_duration_ms": 1487.573,
+    "inference_requests": 1,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2SQL_recovered_context",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+      "resolution": "clarify",
+      "years": [
+        2020
+      ],
+      "unsupported": [],
+      "series_cards": [
+        {
+          "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "area": "Mexico",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source": "FAO TIER 1"
+        },
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "area": "Mexico",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source": "FAO TIER 1"
+        },
+        {
+          "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "area": "Mexico",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source": "FAO TIER 1"
+        }
+      ]
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-f605de069c3343b6aafefb7d2cda1aaf"
+    ],
+    "writes": [
+      "action",
+      "parameters",
+      "sql"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 875,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-ec701957553e4b7a878f2bd5d234bea8",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}"
+      },
+      "data": {
+        "output": {
+          "action": "clarify",
+          "sql": "",
+          "parameters": []
+        },
+        "result_ref": "run-827e6f991d594c64b71fd7842e51163c"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 707,
+        "completion_tokens": 21,
+        "prompt_tokens": 686,
+        "input_tokens": 686,
+        "output_tokens": 21,
+        "requests": 1,
+        "client_duration_ms": 1487.573,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2SQL_recovered_context"
+      },
+      "execution_id": "run-f605de069c3343b6aafefb7d2cda1aaf",
+      "parent_execution_id": "run-ec701957553e4b7a878f2bd5d234bea8",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}"
+          },
+          "data": {
+            "action": "clarify",
+            "sql": "",
+            "parameters": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 707,
+            "completion_tokens": 21,
+            "prompt_tokens": 686,
+            "input_tokens": 686,
+            "output_tokens": 21,
+            "requests": 1,
+            "client_duration_ms": 1487.573,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "NL2SQL_recovered_context",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-827e6f991d594c64b71fd7842e51163c",
+          "parent_execution_id": "run-f605de069c3343b6aafefb7d2cda1aaf",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"clarify\",\n  \"sql\": \"\",\n  \"parameters\": []\n}"
+              },
+              "data": {
+                "action": "clarify",
+                "sql": "",
+                "parameters": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 707,
+                "completion_tokens": 21,
+                "prompt_tokens": 686,
+                "input_tokens": 686,
+                "output_tokens": 21,
+                "requests": 1,
+                "client_duration_ms": 1487.573,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1721.662
+                },
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 1721.662
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2SQL_recovered_context",
+                "input": {
+                  "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+                  "resolution": "clarify",
+                  "years": [
+                    2020
+                  ],
+                  "unsupported": [],
+                  "series_cards": [
+                    {
+                      "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+                      "area": "Mexico",
+                      "element": "Emissions (CO2eq) from CH4 (AR5)",
+                      "unit": "kt",
+                      "source": "FAO TIER 1"
+                    },
+                    {
+                      "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+                      "area": "Mexico",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source": "FAO TIER 1"
+                    },
+                    {
+                      "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+                      "area": "Mexico",
+                      "element": "Emissions (CO2eq) (AR5)",
+                      "unit": "kt",
+                      "source": "FAO TIER 1"
+                    }
+                  ]
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-c2479fe6c06c443195a3159276680583",
+              "parent_execution_id": "run-827e6f991d594c64b71fd7842e51163c",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -1,0 +1,25 @@
+{
+  "parent_context_campaign": "tool-first-v5-live-001",
+  "parent_nl2context_scores": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "recovered_context_sql_scores": {
+    "flat": 7,
+    "hkb": 7
+  },
+  "identical_projected_input_pairs": 10,
+  "identical_draft_pairs": 10,
+  "structured_output_valid": 20,
+  "scope_rejections": 6,
+  "correct_abstentions": 6,
+  "successful_read_queries": 8,
+  "query_or_partial_cases_per_method": 7,
+  "query_or_partial_passed_per_method": 4,
+  "scope_error_counts": {
+    "SQL bound filters must exactly cover recovered identities and years": 6
+  },
+  "actual_max_message_bytes": 2337,
+  "native_response_format_requests": 0,
+  "scope": "Archived V5 recovered context -> one common SQL generator -> scoped read-only execution. Input pairs are identical: these results cannot discriminate retrieval methods. Historical oracle SQL 5/10 used a different prompt/context/validation and is not a controlled comparator."
+}

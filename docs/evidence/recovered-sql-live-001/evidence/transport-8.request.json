@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Generate SQLite SQL from recovered context. Return JSON only. Authorized table: observations(row_id TEXT,series_id TEXT,year INTEGER). Return only row_id. Bind all supplied series IDs and observation years with ? parameters; use no other filters or tables. resolution=select means action=query and query every supplied series/year, even if a year may be absent. resolution=clarify means action=clarify, empty sql/parameters; never choose among alternatives. resolution=unresolved means action=unresolved and empty sql/parameters. resolution=incomplete means action=incomplete and query all available selected series/years while retaining the unresolved measures. Output sql and parameters in every case. Never infer observation availability or fabricate row IDs. No values or reference SQL are supplied.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"query\", \"clarify\", \"unresolved\", \"incomplete\"], \"title\": \"Action\", \"type\": \"string\"}, \"sql\": {\"title\": \"Sql\", \"type\": \"string\"}, \"parameters\": {\"items\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"integer\"}]}, \"title\": \"Parameters\", \"type\": \"array\"}}, \"required\": [\"action\", \"sql\", \"parameters\"], \"title\": \"SQLDraft\", \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.\",\n  \"resolution\": \"select\",\n  \"years\": [\n    2019,\n    2020\n  ],\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_id\": \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n      \"area\": \"Mexico\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"FAO TIER 1\"\n    }\n  ]\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

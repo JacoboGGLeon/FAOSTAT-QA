@@ -81,3 +81,6 @@ V5 per-query contract: 65 offline tests passed; twenty fixture traversals preser
 
 
 V5 live campaign: twenty attempts without retries; flat 10/10 and HKB 10/10, all packet contracts and independent reference checks passed. Tool years and required identities retained 20/20; maximum calculated input 2,841 bytes. Requests still omit response_format. These are development-set policy-compliance results, not unconstrained model accuracy or general retriever superiority. Evidence: tool-first-v5-live-001. No generated NL2SQL.
+
+
+Recovered-context NL2SQL live campaign: twenty common-generator calls over archived V5 contexts, no new retrieval. Flat 7/10 and HKB 7/10; all twenty SQLDraft outputs valid, six scope rejections before execution, eight successful reads and six correct abstentions. All ten projected input pairs and draft pairs were identical. Maximum actual messages 2,337 bytes. Evidence: recovered-sql-live-001. Implementation passed 73 offline installed-wheel tests before inference.
