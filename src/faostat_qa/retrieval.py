@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from collections import defaultdict
+
 from .contracts import QuerySpec, Retrieval, Selection, SeriesCard
 
 

@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 import hashlib
 import json
 from pathlib import Path
+
 from .contracts import Observation, SeriesCard
 from .store import create_database
 

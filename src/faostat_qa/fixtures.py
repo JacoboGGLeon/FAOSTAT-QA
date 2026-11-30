@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from pathlib import Path
+
 from .contracts import BenchmarkCase, Measure, Observation, QuerySpec, SeriesCard
 from .store import create_database
 

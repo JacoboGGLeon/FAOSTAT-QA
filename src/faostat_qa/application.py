@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 from time import perf_counter
-import pydantic
+
 import agentic_systems as toolkit
+import pydantic
+
 from .contracts import Execution, QuerySpec, Retrieval, SQLPlan
 from .store import build_sql
 

@@ -1,8 +1,10 @@
 from __future__ import annotations
+
 import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
-from .contracts import Execution, Observation, SQLPlan, SeriesCard
+
+from .contracts import Execution, Observation, SeriesCard, SQLPlan
 
 
 def create_database(path: Path, snapshot_id: str, cards, observations):

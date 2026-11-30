@@ -1,8 +1,10 @@
 from __future__ import annotations
+
 import argparse
 import json
 import tempfile
 from pathlib import Path
+
 from .application import build_system
 from .contracts import BenchmarkCase
 from .corpus import import_hkb_v2

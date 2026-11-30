@@ -1,8 +1,10 @@
 import sqlite3
+
 import pytest
+
 from faostat_qa.application import build_system
 from faostat_qa.cli import compare
-from faostat_qa.contracts import SQLPlan, Observation
+from faostat_qa.contracts import Observation, SQLPlan
 from faostat_qa.evaluation import build_eval, score
 from faostat_qa.fixtures import synthetic_fixture
 from faostat_qa.ollama import OllamaEmbeddings, declare_language_agent
@@ -18,7 +20,7 @@ def fixture(tmp_path):
 
 
 def test_same_series_sql_and_rows(fixture):
-    path, cards, rows, case = fixture
+    path, _cards, _rows, case = fixture
     report = compare(path, case)
     assert all(
         result["metrics"]["passed"] and result["eval_ok"]
@@ -33,7 +35,7 @@ def test_same_series_sql_and_rows(fixture):
 
 @pytest.mark.parametrize("kind", [FlatRetriever, HKBRetriever])
 def test_omitted_identity_is_pending_not_absent(fixture, kind):
-    path, cards, rows, case = fixture
+    path, cards, _rows, case = fixture
     store = SQLiteObservationStore(path)
     result = build_system(
         kind(tuple(c for c in cards if c.series_key != "rice-fao")), store
@@ -47,7 +49,7 @@ def test_omitted_identity_is_pending_not_absent(fixture, kind):
 
 
 def test_verified_identity_missing_year(fixture):
-    path, cards, rows, case = fixture
+    path, cards, _rows, case = fixture
     store = SQLiteObservationStore(path)
     query = case.query.model_copy(update={"years": (2006,)})
     result = build_system(FlatRetriever(cards), store).run(
@@ -160,6 +162,7 @@ def test_embedding_failure_consumes_attempt(tmp_path, monkeypatch):
 
 def test_import_refuses_invalid_hashes(tmp_path):
     import json
+
     from faostat_qa.corpus import import_hkb_v2
 
     source = tmp_path / "snapshot"

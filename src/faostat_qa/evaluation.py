@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+
 import agentic_systems as toolkit
+
 from .contracts import BenchmarkCase, Execution, Retrieval
 
 

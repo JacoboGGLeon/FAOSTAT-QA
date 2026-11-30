@@ -1,6 +1,7 @@
 """Local Ollama configuration. Constructing an actor does not execute inference."""
 
 from __future__ import annotations
+
 import json
 import math
 import sqlite3
@@ -8,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+
 import agentic_systems as toolkit
 
 
