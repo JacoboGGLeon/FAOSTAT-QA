@@ -83,3 +83,22 @@ Python distribution: `faostat-qa`; import: `faostat_qa`; CLI: `faostat-qa`.
 Version `0.1.0a1` is an initial candidate, not a PyPI publication claim.
 See [release setup](docs/release.md), [ADR-0001](docs/ADR-0001.md) and
 [validation scope](docs/validation.md).
+
+
+## Scaffold and Run a Local Experiment
+
+The library owns the reusable setup and execution logic:
+
+```sh
+faostat-qa scaffold runs/local-smoke
+faostat-qa smoke runs/local-smoke
+```
+
+The generated directory contains application.py, experiment.json, README.md, and
+an evidence directory. Running application.py is an alternative entry point.
+The run freezes model digests and the JSON schema in frozen.json, records a
+persistent two-request budget, and saves raw responses, Tool RunResults, invariant
+checks, timing, and summary.json. Existing projects and attempted runs are never
+overwritten. These native Ollama endpoint checks are separate from acceptance of
+the SDK's ollama-runtime actor adapter. See the experiment scaffolding decision
+in ADR-0001 and the recorded local evidence under docs/evidence/local-smoke-001.

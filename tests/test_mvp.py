@@ -181,3 +181,35 @@ def test_import_refuses_invalid_hashes(tmp_path):
     with pytest.raises(ValueError, match="checksum"):
         import_hkb_v2(source, destination)
     assert not destination.exists()
+
+
+def test_scaffolder_preserves_existing_work(tmp_path):
+    import json
+
+    from faostat_qa.experiments import scaffold
+
+    path = tmp_path / "experiment"
+    scaffold(path)
+    assert json.loads((path / "experiment.json").read_text())["request_cap"] == 2
+    assert (path / "evidence").is_dir()
+    with pytest.raises(FileExistsError):
+        scaffold(path)
+
+
+def test_structured_smoke_contract_rejects_invalid_output():
+    from faostat_qa.experiments import StructuredQuery
+
+    with pytest.raises(ValueError):
+        StructuredQuery.model_validate(
+            {"item": "Rice", "element": "CH4", "unit": "kt", "year": "2005"}
+        )
+    with pytest.raises(ValueError):
+        StructuredQuery.model_validate(
+            {
+                "item": "Rice",
+                "element": "CH4",
+                "unit": "kt",
+                "year": 2005,
+                "invented": True,
+            }
+        )

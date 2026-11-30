@@ -52,7 +52,24 @@ def main():
     evaluate.add_argument("database", type=Path)
     evaluate.add_argument("case", type=Path)
     evaluate.add_argument("--output", type=Path)
+    for command in ("scaffold", "smoke"):
+        experiment = sub.add_parser(command)
+        experiment.add_argument("destination", type=Path)
     args = parser.parse_args()
+    if args.command in ("scaffold", "smoke"):
+        from .experiments import scaffold, smoke
+
+        report = (
+            scaffold(args.destination)
+            if args.command == "scaffold"
+            else smoke(args.destination)
+        )
+        print(json.dumps(report, indent=2))
+        if args.command == "smoke" and not all(
+            step["ok"] and step["data"]["passed"] for step in report.values()
+        ):
+            raise SystemExit(1)
+        return
     if args.command == "import-hkb-v2":
         report = import_hkb_v2(args.snapshot, args.database)
     elif args.command == "demo":

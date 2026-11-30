@@ -1,0 +1,73 @@
+{
+  "text": "",
+  "final": {
+    "passed": true,
+    "parsed": {
+      "item": "Rice Cultivation",
+      "element": "Emissions (CH4)",
+      "unit": "kt",
+      "year": 2005
+    },
+    "seconds": 60.72123660007492
+  },
+  "data": {
+    "passed": true,
+    "parsed": {
+      "item": "Rice Cultivation",
+      "element": "Emissions (CH4)",
+      "unit": "kt",
+      "year": 2005
+    },
+    "seconds": 60.72123660007492
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-e7f5d692f8ce41138e7ba0c756b95f0d",
+      "name": "structured_output",
+      "input": {},
+      "output": {
+        "data": {
+          "passed": true,
+          "parsed": {
+            "item": "Rice Cultivation",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "year": 2005
+          },
+          "seconds": 60.72123660007492
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {},
+    "tool_input": {},
+    "name": "structured_output",
+    "kind": "tool"
+  },
+  "execution_id": "run-84e7fab8956646f69b2e1a4329c20e49",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

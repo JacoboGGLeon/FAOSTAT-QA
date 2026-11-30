@@ -1,0 +1,58 @@
+{
+  "text": "",
+  "final": {
+    "passed": true,
+    "dimensions": 1024,
+    "seconds": 53.1389438000042
+  },
+  "data": {
+    "passed": true,
+    "dimensions": 1024,
+    "seconds": 53.1389438000042
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-24369cebc3a5423a9a3bf6f7b1bb404f",
+      "name": "embeddings",
+      "input": {},
+      "output": {
+        "data": {
+          "passed": true,
+          "dimensions": 1024,
+          "seconds": 53.1389438000042
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {},
+    "tool_input": {},
+    "name": "embeddings",
+    "kind": "tool"
+  },
+  "execution_id": "run-66f9876e928f4be5a60fed2cf455a3c6",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}
