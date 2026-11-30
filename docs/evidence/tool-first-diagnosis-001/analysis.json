@@ -1,0 +1,634 @@
+{
+  "live_inference_requests": 0,
+  "scope": "Post-hoc offline diagnosis, no original scores overwritten; flags overlap and are not causal percentages",
+  "counts": {
+    "model_year_mismatch": 19,
+    "evaluator_vacuous_answer_action": 7,
+    "contract_allows_inconsistent_ambiguity": 4,
+    "packing_dropped_required": 9,
+    "model_decision_error_with_required_candidates_available": 5
+  },
+  "records": [
+    {
+      "case_id": "exact-methane",
+      "method": "flat",
+      "required_count": 1,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c2"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "flags": [
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action",
+        "contract_allows_inconsistent_ambiguity"
+      ],
+      "original_evidence_sha256": "ee5c7747aaf7a099f289d3f4725770d926f61d833eecf3f472c19750ba3d30ee"
+    },
+    {
+      "case_id": "exact-methane",
+      "method": "hkb",
+      "required_count": 1,
+      "retrieved_count": 3,
+      "initial_pack_count": 3,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "2020",
+          "FAO TIER 1"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action"
+      ],
+      "original_evidence_sha256": "ed70ef495711344dda95c6c84060e680ef226c7f89a425c5533cdc3e6f9b4e2b"
+    },
+    {
+      "case_id": "exact-index",
+      "method": "flat",
+      "required_count": 1,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c1"
+        ],
+        "years": [
+          2020
+        ],
+        "unsupported": []
+      },
+      "flags": [
+        "contract_allows_inconsistent_ambiguity"
+      ],
+      "original_evidence_sha256": "7be5cd3e738ba1312bd2ead37d57e5a75b53225a80ebba84cb415d5fcbe7a5e8"
+    },
+    {
+      "case_id": "exact-index",
+      "method": "hkb",
+      "required_count": 1,
+      "retrieved_count": 2,
+      "initial_pack_count": 2,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "2020"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action"
+      ],
+      "original_evidence_sha256": "5463a9fb37d0c55c9f86e4a73c62b997adbcc7faca83df3de8b306652b17c658"
+    },
+    {
+      "case_id": "multi-country",
+      "method": "flat",
+      "required_count": 2,
+      "retrieved_count": 8,
+      "initial_pack_count": 8,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": [
+          "Rice Cultivation CH4 emissions for India",
+          "Rice Cultivation CH4 emissions for Mexico in 2020",
+          "FAO TIER 1",
+          "kt"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "145e2e2014f9a0f8760b2800930484b221381cebdd2c79499259df9a0cbd62ca"
+    },
+    {
+      "case_id": "multi-country",
+      "method": "hkb",
+      "required_count": 2,
+      "retrieved_count": 6,
+      "initial_pack_count": 6,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0"
+        ],
+        "years": [],
+        "unsupported": [
+          "India",
+          "2020",
+          "FAO TIER 1"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "18cbb1fb67b6e82f47e48f6cc98b5662a85c48eed566792e124e501b8eb8546a"
+    },
+    {
+      "case_id": "multi-year",
+      "method": "flat",
+      "required_count": 1,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2019,
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [
+          "c2"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "flags": [
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action",
+        "contract_allows_inconsistent_ambiguity"
+      ],
+      "original_evidence_sha256": "28edb2e9e7a2f7c8ed2e81bddd71b119de04eb2fd01f171708e1afd8b494fbb6"
+    },
+    {
+      "case_id": "multi-year",
+      "method": "hkb",
+      "required_count": 1,
+      "retrieved_count": 3,
+      "initial_pack_count": 3,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2019,
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "2019",
+          "2020"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action"
+      ],
+      "original_evidence_sha256": "36353ffa7e74f38e818addde2b9ea6a70c33c3822162e61acb50109d9b970b79"
+    },
+    {
+      "case_id": "multi-context",
+      "method": "flat",
+      "required_count": 2,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 2,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1"
+        ],
+        "years": [],
+        "unsupported": [
+          "CH4 emissions (kt, FAO TIER 1) for rice cultivation in Mexico in 2020"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "a967772a1495afd584f48f4aa022df86baf1ef053746009fc59e720b5f5e965e"
+    },
+    {
+      "case_id": "multi-context",
+      "method": "hkb",
+      "required_count": 2,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0"
+        ],
+        "years": [],
+        "unsupported": [
+          "CH4 emissions (kt, FAO TIER 1)"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "4dab52774d3cfce91e9f410ac049dc51707269922934466f5980e4e61d33ff09"
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "method": "flat",
+      "required_count": 3,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c1"
+        ],
+        "ambiguity_ids": [
+          "c2"
+        ],
+        "years": [],
+        "unsupported": []
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action",
+        "contract_allows_inconsistent_ambiguity"
+      ],
+      "original_evidence_sha256": "19fbe73769dd4b3545887a45161e31b64bdf663ac0399df790c73f90832f53a8"
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "method": "hkb",
+      "required_count": 3,
+      "retrieved_count": 3,
+      "initial_pack_count": 3,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "2020",
+          "FAO TIER 1"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch",
+        "evaluator_vacuous_answer_action"
+      ],
+      "original_evidence_sha256": "a820cc8883b57721b809eb5b43b011d981bd1a08519066ef1192d1b04c6dd1fa"
+    },
+    {
+      "case_id": "ambiguous-index",
+      "method": "flat",
+      "required_count": 2,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c1",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": [
+          "Gross Production Index Number (2014-2016 = 100)",
+          "Gross per capita Production Index Number (2014-2016 = 100)",
+          "Emissions (CH4)"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "model_decision_error_with_required_candidates_available"
+      ],
+      "original_evidence_sha256": "abbe30bfc0b7b20babec9e988b26b84968238839ca53b85b4461cf3e8da2793d"
+    },
+    {
+      "case_id": "ambiguous-index",
+      "method": "hkb",
+      "required_count": 2,
+      "retrieved_count": 2,
+      "initial_pack_count": 2,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0"
+        ],
+        "years": [],
+        "unsupported": [
+          "Mexico's rice production index in 2020"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "a1f5a97b70e186d039770cb86d05f3e1d6067a276992f2b03e957216597ffc6d"
+    },
+    {
+      "case_id": "missing-year",
+      "method": "flat",
+      "required_count": 1,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        1800
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": [
+          "1800"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "model_decision_error_with_required_candidates_available"
+      ],
+      "original_evidence_sha256": "46e2d373a5daf4735766a3ac246e2267a027aab665e56a608ed3a053b22ec37a"
+    },
+    {
+      "case_id": "missing-year",
+      "method": "hkb",
+      "required_count": 1,
+      "retrieved_count": 3,
+      "initial_pack_count": 3,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        1800
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "1800",
+          "FAO TIER 1",
+          "CH4 emissions for rice cultivation in Mexico"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "model_decision_error_with_required_candidates_available"
+      ],
+      "original_evidence_sha256": "b822a2d1bd7038802747ce159884b8f1cc60467b23e0ac16ba1ee1e8b34c1dc1"
+    },
+    {
+      "case_id": "unavailable-unit",
+      "method": "flat",
+      "required_count": 0,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 3,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0",
+          "c2"
+        ],
+        "years": [],
+        "unsupported": [
+          "USD",
+          "2020"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "model_decision_error_with_required_candidates_available"
+      ],
+      "original_evidence_sha256": "2b5497b697d2fa23b872bdc2271ed24a27bd3018349ec5991c33fba048ff1708"
+    },
+    {
+      "case_id": "unavailable-unit",
+      "method": "hkb",
+      "required_count": 0,
+      "retrieved_count": 3,
+      "initial_pack_count": 3,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "clarify",
+        "selected_ids": [],
+        "ambiguity_ids": [
+          "c0"
+        ],
+        "years": [],
+        "unsupported": [
+          "USD",
+          "FAO TIER 1"
+        ]
+      },
+      "flags": [
+        "model_year_mismatch",
+        "model_decision_error_with_required_candidates_available"
+      ],
+      "original_evidence_sha256": "8c36c10094c98cb7564444f9d58bf1c18a37bada74c7c4fa46e5c1c365bfce27"
+    },
+    {
+      "case_id": "unavailable-measure",
+      "method": "flat",
+      "required_count": 1,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 2,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": [
+          "production volume (t)",
+          "production value (USD)",
+          "CH4 emissions (kt, FAO TIER 1)"
+        ]
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "db28f1725a6914d7c2f538c9b73361a39598e0981982ea189ea60c5d7b34abc8"
+    },
+    {
+      "case_id": "unavailable-measure",
+      "method": "hkb",
+      "required_count": 1,
+      "retrieved_count": 5,
+      "initial_pack_count": 5,
+      "final_pack_count": 1,
+      "missing_before_pack": [],
+      "lost_in_pack": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "requested_years": [
+        2020
+      ],
+      "decision": {
+        "action": "unresolved",
+        "selected_ids": [],
+        "ambiguity_ids": [],
+        "years": [],
+        "unsupported": []
+      },
+      "flags": [
+        "packing_dropped_required",
+        "model_year_mismatch"
+      ],
+      "original_evidence_sha256": "7ae2450e4c21581baad5c48eef574ffc6e445ba6f7ebf0f1364d8942371d0cce"
+    }
+  ]
+}
