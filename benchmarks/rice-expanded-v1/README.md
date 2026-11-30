@@ -14,3 +14,10 @@ python benchmarks/rice-expanded-v1/validate_offline.py runs/rice-expanded-source
 ```
 
 The offline runner uses the production retrieval graphs, V3 SQL actor declaration, compiler Tool, and scoped SQLite execution. The two model decisions are deterministic fixtures. Socket access is blocked. An upstream rejection counts as a failed reference case and receives no SQL call. For local catalog timings, the runner warms both paths, makes 20 measurements per case and method with alternating start order, and reports the seven common successful cases separately from all ten cases.
+
+For a live repetition using the pinned Ollama profile, use fresh destination paths. The SQL flag keeps each upstream rejection in the results and skips its actor and compiler calls.
+
+```powershell
+faostat-qa golden-campaign benchmarks/rice-expanded-v1/golden.json runs/rice-expanded-source-new/source.sqlite runs/rice-expanded-context-new
+faostat-qa recovered-sql-campaign benchmarks/rice-expanded-v1/golden.json runs/rice-expanded-source-new/source.sqlite runs/rice-expanded-context-new runs/rice-expanded-sql-new --record-rejections
+```

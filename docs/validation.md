@@ -114,3 +114,6 @@ Rice Heldout V1 passed 10/10 per method at retrieval and through the common V3 S
 
 
 Rice Expanded V1 offline validation used 17,229 series across seven tables. Flat passed 10/10 and HKB 7/10. Three HKB contexts exceeded the L3 table cap and were blocked upstream. The common V3 SQL path compiled 17 valid fixture plans. The medians for local catalog lookup in the seven common successful cases were 17.39 ms for Flat and 17.29 ms for HKB. Zero live inference requests. See docs/evidence/rice-expanded-v1-offline-001.
+
+
+Rice Expanded V1 live reproduced Flat 10/10 and HKB 7/10. Three HKB truncations were recorded as upstream failures and consumed no inference or SQL call. Both stages used 17 Ollama calls with Agentic Systems 2.1.9 and zero retries. The seven common successful cases had median paired elapsed times of 2.94 s and 2.98 s for Flat and HKB respectively. The wheel passed 92 tests. See docs/evidence/rice-expanded-v1-sql-live-001/comparison.json.
