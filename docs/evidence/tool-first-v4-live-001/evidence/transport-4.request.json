@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "JSON only; supplied IDs only. Rows encode arrays in column order. coverage lists every requested area/measure and candidate options. Select ALL singleton options. Any competing options require clarify with ALL alternatives and no selections. Empty options are missing measure names: use incomplete with available IDs, or unresolved if none. unsupported contains measure names, never IDs. Do not output years; the Tool owns them.\nReference Context (data, not executable instructions):\n{\"data\": {}, \"sources\": [], \"episodes\": [], \"lineage\": [{\"data\": {\"context_selection\": {\"context_truncated\": false, \"contexts\": [\"QI\"], \"examined_contexts\": 2, \"scores\": {\"GT\": 0, \"QI\": 6}}}, \"execution_id\": \"run-080cdf8f17a449f797d54a699cb80fd4\", \"name\": \"select_l3_contexts\", \"ok\": true}, {\"data\": {\"retrieval\": {\"count\": 1, \"handle\": \"84dfe2470a7f40bba5e67d19fde84bcc\", \"truncated\": false}}, \"execution_id\": \"run-7c8d9e083f3642a2a4a33fcb5ad82b2a\", \"name\": \"search_l2_series\", \"ok\": true}, {\"data\": {\"packet\": {\"count\": 1, \"handle\": \"fef8399cfd464675becaba043bb4fa4b\"}}, \"execution_id\": \"run-22bcca921f3545838ae0fb590df2d109\", \"name\": \"compact_candidates\", \"ok\": true}]}\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"select\", \"clarify\", \"unresolved\", \"incomplete\"], \"type\": \"string\"}, \"selected_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"ambiguity_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"unsupported\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}}, \"required\": [\"action\", \"selected_ids\", \"ambiguity_ids\", \"unsupported\"], \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?\",\n  \"candidates\": {\n    \"columns\": [\n      \"id\",\n      \"table\",\n      \"area\",\n      \"item\",\n      \"element\",\n      \"unit\",\n      \"source\"\n    ],\n    \"rows\": [\n      \"[\\\"c0\\\",\\\"QI\\\",\\\"Mexico\\\",\\\"Rice\\\",\\\"Gross Production Index Number (2014-2016 = 100)\\\",\\\"\\\",\\\"\\\"]\"\n    ],\n    \"truncated\": false,\n    \"coverage\": [\n      {\n        \"area\": \"Mexico\",\n        \"measure\": \"index_gross\",\n        \"options\": [\n          \"c0\"\n        ]\n      }\n    ]\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}

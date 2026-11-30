@@ -72,3 +72,6 @@ V3 live campaign: twenty attempts, flat 3/10 and HKB 4/10. Tool years matched 20
 
 
 V4 metadata obligations: 60 offline tests and twenty final real-catalog fixture reference checks passed. Maximum calculated input 2,824 bytes. Intermediate 16/20 fixture run retained. Evidence: coverage-offline-001/002; no live inference. See ADR for scope and changed experimental interpretation.
+
+
+V4 live campaign: twenty attempts, flat 5/10 and HKB 6/10. Eleven decisions accepted and reference-correct; nine rejected. Tool years and required identities preserved in 20/20. Maximum calculated input 2,824 bytes. Comparison with V3 is descriptive across changed policies. Evidence: tool-first-v4-live-001; no generated NL2SQL.

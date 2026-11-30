@@ -1,0 +1,62 @@
+{
+  "composition": "tool-first-v4-metadata-obligations",
+  "sdk": "2.1.9",
+  "provider": "ollama-runtime",
+  "framework": "native",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "reference_sha256": "5a3d8fb70d5e2a5dcd1a1a01ce72e10b039de6acd8fad63848343590b1066dd6",
+  "source_sha256": "cc579f5d27e32654172db22c5c7d7d63d538ccdd5e0dd4c0393c8c5b5a9f227e",
+  "catalog_sha256": "1bd039453882dd909b45ebf07ec4a0a7703688390113f10ff28d142c6276b734",
+  "request_cap": 20,
+  "max_candidates": 8,
+  "input_budget_bytes": 3300,
+  "output_tokens": 512,
+  "turns": 1,
+  "retries": 0,
+  "concurrency": 1,
+  "instructions": "JSON only; supplied IDs only. Rows encode arrays in column order. coverage lists every requested area/measure and candidate options. Select ALL singleton options. Any competing options require clarify with ALL alternatives and no selections. Empty options are missing measure names: use incomplete with available IDs, or unresolved if none. unsupported contains measure names, never IDs. Do not output years; the Tool owns them.",
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "select",
+          "clarify",
+          "unresolved",
+          "incomplete"
+        ],
+        "type": "string"
+      },
+      "selected_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "ambiguity_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "unsupported": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "action",
+      "selected_ids",
+      "ambiguity_ids",
+      "unsupported"
+    ],
+    "type": "object"
+  },
+  "coverage_profile": "rice-metadata-obligations-v1",
+  "coverage_implementation_sha256": "0ec511b7a2acef0d218ee042f7973e29a601c271c74dcf853ec81063330b85df",
+  "temporal_owner": "explicit-year-tool-v1; not model extraction",
+  "scope": "Independent question -> flat catalog Tool or L3/L2 Tools -> compact payload -> model selection. Metadata FTS5 profile; no embeddings or NL2SQL calls."
+}
