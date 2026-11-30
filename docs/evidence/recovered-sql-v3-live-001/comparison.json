@@ -1,0 +1,113 @@
+{
+  "attempts": 20,
+  "retries": 0,
+  "v2": {
+    "flat": 8,
+    "hkb": 8
+  },
+  "v3": {
+    "flat": 10,
+    "hkb": 10
+  },
+  "compiler_tool_passed": 20,
+  "successful_read_queries": 14,
+  "correct_abstentions": 6,
+  "prior_failed_runs_now_passing": 4,
+  "identical_input_pairs": 10,
+  "identical_plan_pairs": 10,
+  "identical_compiled_sql_pairs": 10,
+  "actual_max_message_bytes": 1783,
+  "native_ids_exposed": false,
+  "cases": [
+    {
+      "case": "exact-methane",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "exact-index",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "multi-country",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "multi-year",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "multi-context",
+      "v2_flat": false,
+      "v3_flat": true,
+      "v2_hkb": false,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "ambiguous-emissions",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "ambiguous-index",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "missing-year",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "unavailable-unit",
+      "v2_flat": true,
+      "v3_flat": true,
+      "v2_hkb": true,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    },
+    {
+      "case": "unavailable-measure",
+      "v2_flat": false,
+      "v3_flat": true,
+      "v2_hkb": false,
+      "v3_hkb": true,
+      "identical_plans": true,
+      "identical_sql": true
+    }
+  ]
+}

@@ -93,3 +93,6 @@ Recovered SQL V2 live: twenty attempts without retries, flat 8/10 and HKB 8/10. 
 
 
 Recovered SQL V3 validates an actor selection plan and compiles parameterized SQL with an Agentic Systems Tool. 87 installed-wheel tests and all 20 offline archived-context checks passed, including replay of the action and references from four V2 failures. Zero inference requests. See docs/evidence/recovered-sql-v3-offline-001.
+
+
+Recovered SQL V3 live acceptance was 10/10 for both flat and HKB over 20 Ollama requests with Agentic Systems 2.1.9. All 20 compiler calls passed, with 14 reads and six abstentions. See docs/evidence/recovered-sql-v3-live-001 for the comparison with V2 and the campaign archive.
