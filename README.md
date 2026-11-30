@@ -178,3 +178,6 @@ Tool-first v2 uses compact JSON-encoded row arrays and rejects oversized packets
 
 
 V3 assigns supported explicit observation-year parsing to the catalog preparation Tool. The actor selects candidates without a years field; the composed decision records raw actor output and Tool temporal provenance separately. This changes temporal ownership and must not be scored as model year extraction. Unsupported temporal expressions fail before inference. V3 currently has offline acceptance only.
+
+
+V4 adds an explicit English rice-metadata obligation profile. Shared Tools filter matching measures before the candidate cap and expose area/measure options; validation rejects omitted coverage, guessed ambiguity and invalid missing-measure labels. This is a bounded lexical policy, not general semantic understanding. Incomplete retrieval/context scopes fail before inference. Future V4 scores must remain separate from V3. Only offline acceptance has run; see ADR-0001 and coverage-offline-002.

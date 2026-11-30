@@ -1,0 +1,515 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+    "retrieval": {
+      "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+      "count": 0,
+      "truncated": false
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Mexico",
+            "measure": "ch4",
+            "options": []
+          }
+        ]
+      },
+      "mapping": {},
+      "input_bytes_upper_bound": 2049,
+      "input_budget_bytes": 3300,
+      "candidates_included": 0,
+      "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [],
+      "entities": [
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": false,
+      "examined": 5,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"mexico\" OR \"s\" OR \"tier\" OR \"usd\"",
+        "area_codes": [
+          "138"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 0
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-edc2c64d0a3945e9bbb7372a63ff6b24",
+      "run-2d0443276c494320aa2bd705662e26b4",
+      "run-7ccbfdcf68db43e68d56aa7d68cc4f5c"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 1700,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-86826d28d8bf488fb1a31788244a77e0",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+          "count": 0,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+          "count": 0,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-edc2c64d0a3945e9bbb7372a63ff6b24",
+      "parent_execution_id": "run-86826d28d8bf488fb1a31788244a77e0",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+              "count": 0,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+              "count": 0,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-9fef0ae94f7447a298f1ccc3334927c0",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+                    "count": 0,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?"
+            },
+            "tool_input": {
+              "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-a13c5f3e88f4445f8fb5a929f4e47189",
+          "parent_execution_id": "run-edc2c64d0a3945e9bbb7372a63ff6b24",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "12a14fdb1dee49e28eb66a5d1a1183ed",
+          "count": 0
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "12a14fdb1dee49e28eb66a5d1a1183ed",
+          "count": 0
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-2d0443276c494320aa2bd705662e26b4",
+      "parent_execution_id": "run-86826d28d8bf488fb1a31788244a77e0",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "12a14fdb1dee49e28eb66a5d1a1183ed",
+              "count": 0
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "12a14fdb1dee49e28eb66a5d1a1183ed",
+              "count": 0
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-55e264f512024d588ef55c4d102e568a",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+                "retrieval": {
+                  "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+                  "count": 0,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "12a14fdb1dee49e28eb66a5d1a1183ed",
+                    "count": 0
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+              "retrieval": {
+                "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+                "count": 0,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+              "retrieval": {
+                "handle": "62f3d1594ee64e6a98aa75242cfde5b6",
+                "count": 0,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-3e814c043c184249b54921da40ea8319",
+          "parent_execution_id": "run-2d0443276c494320aa2bd705662e26b4",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Mexico",
+                "measure": "ch4",
+                "options": []
+              }
+            ]
+          },
+          "mapping": {},
+          "input_bytes_upper_bound": 2049,
+          "input_budget_bytes": 3300,
+          "candidates_included": 0,
+          "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [],
+          "entities": [
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": false,
+          "examined": 5,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2020\" OR \"ch4\" OR \"emissions\" OR \"fao\" OR \"mexico\" OR \"s\" OR \"tier\" OR \"usd\"",
+            "area_codes": [
+              "138"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 0
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ]
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-7ccbfdcf68db43e68d56aa7d68cc4f5c",
+      "parent_execution_id": "run-86826d28d8bf488fb1a31788244a77e0",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

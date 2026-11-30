@@ -20,6 +20,7 @@ from .catalog_context import (
     requested_years,
     validate_decision,
 )
+from .coverage import PROFILE, validate_coverage
 from .ollama import LANGUAGE_MODEL
 
 
@@ -56,7 +57,7 @@ def run_tool_context_campaign(
     build_catalog(database, root / "catalog.sqlite")
     catalog = Catalog(root / "catalog.sqlite", max_candidates=max_candidates)
     frozen = {
-        "composition": "tool-first-v3-tool-owned-years",
+        "composition": "tool-first-v4-metadata-obligations",
         "sdk": "2.1.9",
         "provider": "ollama-runtime",
         "framework": "native",
@@ -74,6 +75,10 @@ def run_tool_context_campaign(
         "concurrency": 1,
         "instructions": INSTRUCTIONS,
         "schema": decision_schema(),
+        "coverage_profile": PROFILE,
+        "coverage_implementation_sha256": filehash(
+            Path(__file__).with_name("coverage.py")
+        ),
         "temporal_owner": "explicit-year-tool-v1; not model extraction",
         "scope": "Independent question -> flat catalog Tool or L3/L2 Tools -> compact payload -> model selection. Metadata FTS5 profile; no embeddings or NL2SQL calls.",
     }
@@ -104,8 +109,11 @@ def run_tool_context_campaign(
                 if result.ok and result.data.get("model_ok"):
                     data = result.data
                     decision = data["decision"]
-                    validate_decision(
-                        case["question"], decision, data["packet"]["mapping"]
+                    validate_coverage(
+                        validate_decision(
+                            case["question"], decision, data["packet"]["mapping"]
+                        ),
+                        data["packet"]["payload"]["coverage"],
                     )
                     keys = data["selected_series"]
                     rows = []
@@ -138,6 +146,10 @@ def run_tool_context_campaign(
                         "action_exact": action == case["expected_action"],
                         "series_exact": set(keys) == set(case["expected_series"]),
                         "rows_exact": Counter(rows) == Counter(expected),
+                        "unsupported_exact": set(decision["unsupported"])
+                        == set(case["unresolved_measures"])
+                        if case["expected_action"] == "incomplete"
+                        else True,
                     }
                     if action == "clarify":
                         alternatives = {

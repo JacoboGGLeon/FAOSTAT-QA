@@ -15,6 +15,7 @@ from typing import Literal
 import agentic_systems as toolkit
 from pydantic import BaseModel, ConfigDict, Field
 
+from .coverage import coverage_groups, matches, measure_specs, validate_coverage
 from .ollama import LANGUAGE_MODEL
 
 METADATA = (
@@ -166,8 +167,19 @@ class Catalog:
                 for r in db.execute(
                     "SELECT DISTINCT source_code,source FROM series WHERE source<>''"
                 )
-                if r["source"].casefold() in question.casefold()
+                if re.search(
+                    r"(?<!\w)" + re.escape(r["source"]) + r"(?!\w)", question, re.I
+                )
             ]
+            explicit_tier = re.search(r"\bfao tier \d+\b", question, re.I)
+            if explicit_tier and not sources:
+                return {
+                    "candidates": [],
+                    "entities": entities,
+                    "truncated": False,
+                    "examined": 0,
+                    "reason": "Explicit source not present",
+                }
             if sources:
                 clauses.append(
                     "(s.source_code='' OR s.source_code IN ("
@@ -191,12 +203,11 @@ class Catalog:
             sql = (
                 "SELECT s.*,bm25(search) AS score FROM search JOIN series s ON search.series_id=s.series_id WHERE search MATCH ? AND "
                 + where
-                + " ORDER BY score,s.series_id LIMIT ?"
+                + " ORDER BY score,s.series_id"
             )
-            rows = [
-                dict(r)
-                for r in db.execute(sql, (match, *params, self.max_candidates + 1))
-            ]
+            rows = [dict(r) for r in db.execute(sql, (match, *params))]
+        specs = measure_specs(question)
+        rows = [r for r in rows if any(matches(r, spec, question) for spec in specs)]
         return {
             "candidates": rows[: self.max_candidates],
             "entities": entities,
@@ -208,6 +219,8 @@ class Catalog:
                 "area_codes": [r["area_code"] for r in entities],
                 "contexts": contexts,
                 "candidate_limit": self.max_candidates,
+                "measure_profile": "rice-metadata-obligations-v1",
+                "matched_after_semantic_filter": len(rows),
             },
         }
 
@@ -238,7 +251,7 @@ def decision_schema():
     return strip(schema)
 
 
-INSTRUCTIONS = """JSON only; supplied IDs only. Rows encode arrays in column order. Select requested countries, measures, source and unit. Observation years are owned by the temporal Tool; do not output years. select: IDs, no alternatives. clarify: competing alternatives only. incomplete: available IDs plus unsupported measures. unresolved: no IDs. Missing observations do not invalidate identity. Truncation does not prove absence."""
+INSTRUCTIONS = """JSON only; supplied IDs only. Rows encode arrays in column order. coverage lists every requested area/measure and candidate options. Select ALL singleton options. Any competing options require clarify with ALL alternatives and no selections. Empty options are missing measure names: use incomplete with available IDs, or unresolved if none. unsupported contains measure names, never IDs. Do not output years; the Tool owns them."""
 
 
 def requested_years(question):
@@ -338,6 +351,9 @@ def pack_candidates(question, retrieval, max_input_bytes=3300):
                 "Candidate packet exceeds budget; no candidates silently removed"
             )
         mapping[alias] = card["series_id"]
+    payload["coverage"] = coverage_groups(question, retrieval, mapping)
+    if size() > max_input_bytes:
+        raise ValueError("Coverage packet exceeds budget")
     return {
         "payload": payload,
         "mapping": mapping,
@@ -406,6 +422,9 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
     @toolkit.tool(input_schema=ScopedInput)
     def search_l2_series(request: ScopedInput) -> dict:
         found = catalog.search(request.question, request.context_selection["contexts"])
+        found["truncated"] = found["truncated"] or request.context_selection.get(
+            "context_truncated", False
+        )
         return {
             "retrieval": {
                 "handle": retain(found),
@@ -521,6 +540,7 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
         )
         try:
             decision = validate_decision(state.question, decision, packet["mapping"])
+            validate_coverage(decision, packet["payload"]["coverage"])
         except ValueError as exc:
             return {
                 "model_ok": False,

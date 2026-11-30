@@ -113,7 +113,7 @@ def test_tools_precede_bounded_model_projection(catalog, method):
 def test_limits_and_ambiguity_alternatives(catalog):
     retrieval = catalog.search("Mexico rice emissions FAO TIER 1")
     assert {"7225", "723113"} <= {r["element_code"] for r in retrieval["candidates"]}
-    limited = Catalog(catalog.path, max_candidates=1).search("Mexico rice")
+    limited = Catalog(catalog.path, max_candidates=1).search("Mexico rice emissions")
     assert len(limited["candidates"]) == 1 and limited["truncated"]
     with pytest.raises(ValueError):
         pack_candidates("x" * 5000, retrieval)
@@ -136,7 +136,7 @@ def test_out_of_packet_selection_is_rejected(catalog):
         }
 
     result = build_nl2context("flat", catalog, decide).run(
-        {"question": "Mexico rice methane"}, timeout_s=20
+        {"question": "Mexico rice methane in 2020"}, timeout_s=20
     )
     assert not result.ok or not result.data.get("model_ok")
 
@@ -300,7 +300,7 @@ def test_packing_preserves_multicountry_candidates(catalog, method):
         assert len(payload["candidates"]["rows"]) >= 2
         return dict(
             action="select",
-            selected_ids=["c0"],
+            selected_ids=[g["options"][0] for g in payload["candidates"]["coverage"]],
             ambiguity_ids=[],
             unsupported=[],
         )
@@ -361,3 +361,162 @@ def test_actor_cannot_override_tool_years(catalog):
         ),
     ).run({"question": "Mexico CH4 in 2020"}, timeout_s=20)
     assert not result.ok
+
+
+@pytest.mark.parametrize("method", ["flat", "hkb"])
+@pytest.mark.parametrize(
+    "question,selection",
+    [
+        (
+            "India and Mexico CH4 in 2020",
+            dict(
+                action="select", selected_ids=["c0"], ambiguity_ids=[], unsupported=[]
+            ),
+        ),
+        (
+            "Mexico emissions in 2020",
+            dict(
+                action="select", selected_ids=["c0"], ambiguity_ids=[], unsupported=[]
+            ),
+        ),
+        (
+            "Mexico CH4 and gross index in 2020",
+            dict(
+                action="select", selected_ids=["c0"], ambiguity_ids=[], unsupported=[]
+            ),
+        ),
+        (
+            "Mexico production volume and CH4 in 2020",
+            dict(
+                action="incomplete",
+                selected_ids=["c0"],
+                ambiguity_ids=[],
+                unsupported=["c1"],
+            ),
+        ),
+    ],
+)
+def test_coverage_rejects_omission_guess_and_invalid_missing_labels(
+    catalog, method, question, selection
+):
+    result = build_nl2context(method, catalog, lambda p: selection).run(
+        {"question": question}, timeout_s=20
+    )
+    assert result.ok and not result.data["model_ok"]
+    assert result.data["actor_decision"] == selection
+    assert result.data["validation_errors"]
+
+
+@pytest.mark.parametrize("method", ["flat", "hkb"])
+def test_partial_evidence_preserves_available_and_names_missing(catalog, method):
+    result = build_nl2context(
+        method,
+        catalog,
+        lambda p: dict(
+            action="incomplete",
+            selected_ids=["c0"],
+            ambiguity_ids=[],
+            unsupported=["production_volume", "production_value"],
+        ),
+    ).run(
+        {"question": "Mexico production volume, production value, and CH4 in 2020"},
+        timeout_s=20,
+    )
+    assert result.ok and result.data["model_ok"]
+    assert result.data["selected_series"] == ["native-methane"]
+
+
+@pytest.mark.parametrize("method", ["flat", "hkb"])
+def test_all_alternatives_required_for_clarification(catalog, method):
+    result = build_nl2context(
+        method,
+        catalog,
+        lambda p: dict(
+            action="clarify",
+            selected_ids=[],
+            ambiguity_ids=["c0", "c1"],
+            unsupported=[],
+        ),
+    ).run({"question": "Mexico emissions in 2020"}, timeout_s=20)
+    assert result.ok and result.data["model_ok"]
+    assert set(result.data["packet"]["mapping"].values()) == {
+        "native-methane",
+        "native-co2",
+    }
+
+
+def test_unseen_co2_unit_source_and_scope_limits(catalog):
+    found = catalog.search("Mexico CO2eq AR5 emissions in kt 2020")
+    assert [r["series_id"] for r in found["candidates"]] == ["native-co2"]
+    assert not catalog.search("Mexico CH4 emissions in kg 2020")["candidates"]
+    assert not catalog.search("Mexico CH4 using FAO TIER 9 in 2020")["candidates"]
+    assert not catalog.search("Mexico CH4 using FAO TIER 10 in 2020")["candidates"]
+    found = Catalog(catalog.path, max_candidates=1).search("Mexico emissions in 2020")
+    assert found["truncated"]
+    with pytest.raises(ValueError, match="Incomplete retrieval"):
+        pack_candidates("Mexico emissions in 2020", found)
+
+
+def test_source_alternatives_and_alias_order_are_not_arbitrary():
+    from faostat_qa.catalog_context import SelectionDecision
+    from faostat_qa.coverage import coverage_groups, validate_coverage
+
+    rows = [
+        dict(
+            series_id="b",
+            area_code="42",
+            area="Canada",
+            element="Emissions (CH4)",
+            unit="kt",
+            source="Source B",
+        ),
+        dict(
+            series_id="a",
+            area_code="42",
+            area="Canada",
+            element="Emissions (CH4)",
+            unit="kt",
+            source="Source A",
+        ),
+    ]
+    groups = coverage_groups(
+        "Canada CH4 in 2021",
+        dict(
+            candidates=rows,
+            entities=[dict(area="Canada", area_code="42")],
+            truncated=False,
+        ),
+        {"x": "a", "z": "b"},
+    )
+    assert set(groups[0]["options"]) == {"x", "z"}
+    validate_coverage(
+        SelectionDecision(
+            action="clarify", selected_ids=[], ambiguity_ids=["z", "x"], unsupported=[]
+        ),
+        groups,
+    )
+    with pytest.raises(ValueError):
+        validate_coverage(
+            SelectionDecision(
+                action="select", selected_ids=["x"], ambiguity_ids=[], unsupported=[]
+            ),
+            groups,
+        )
+
+
+def test_gross_index_does_not_silently_include_per_capita_variant():
+    from faostat_qa.coverage import matches, measure_specs
+
+    gross = dict(element="Gross Production Index Number (2014-2016 = 100)", unit="")
+    capita = dict(
+        element="Gross per capita Production Index Number (2014-2016 = 100)", unit=""
+    )
+    assert matches(gross, "index_gross", "gross index")
+    assert not matches(capita, "index_gross", "gross index")
+    assert matches(capita, "index_capita", "per-capita index")
+    assert measure_specs("CH4 and CO2eq emissions, gross and per-capita indices") == [
+        "ch4",
+        "co2eq",
+        "index_gross",
+        "index_capita",
+    ]

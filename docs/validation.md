@@ -69,3 +69,6 @@ V3 temporal ownership: 45 offline tests and twenty real-catalog fixture traversa
 
 
 V3 live campaign: twenty attempts, flat 3/10 and HKB 4/10. Tool years matched 20/20; fifteen selections semantically valid; all required identities retained. Temporal ownership differs from V2; comparison is descriptive. Evidence: tool-first-v3-live-001.
+
+
+V4 metadata obligations: 60 offline tests and twenty final real-catalog fixture reference checks passed. Maximum calculated input 2,824 bytes. Intermediate 16/20 fixture run retained. Evidence: coverage-offline-001/002; no live inference. See ADR for scope and changed experimental interpretation.
