@@ -1,0 +1,1927 @@
+{
+  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+  },
+  "data": {
+    "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+    "context_selection": {
+      "contexts": [
+        "QI"
+      ],
+      "context_truncated": false,
+      "examined_contexts": 2,
+      "scores": {
+        "GT": 0,
+        "QI": 3
+      }
+    },
+    "retrieval": {
+      "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "incomplete"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ch4"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Indonesia",
+            "measure": "ch4",
+            "options": []
+          },
+          {
+            "area": "Indonesia",
+            "measure": "index_gross",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b"
+      },
+      "input_bytes_upper_bound": 2659,
+      "input_budget_bytes": 3300,
+      "candidates_included": 1,
+      "schema_sha256": "59abbed4f71aa3e4c8e4177bca69158fbac7c7e4ac405ee33b2ba99613141d88",
+      "temporal_scope": {
+        "years": [
+          2019,
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "incomplete",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ],
+      "years": [
+        2019,
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+      },
+      "data": {
+        "action": "incomplete",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": [
+          "ch4"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 825,
+        "completion_tokens": 44,
+        "prompt_tokens": 781,
+        "input_tokens": 781,
+        "output_tokens": 44,
+        "requests": 1,
+        "client_duration_ms": 2466.434,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Indonesia",
+                "measure": "ch4",
+                "options": []
+              },
+              {
+                "area": "Indonesia",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-8ab825e032f748a1b7d2f2ab6e70f299"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "5fce4b75b972e079d05e1904aa926f07310090bbb9e853cd09824a7d18fa6caa",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-cd18b97bdc4b431d99b14549fdf724c8",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+          },
+          "data": {
+            "output": {
+              "action": "incomplete",
+              "selected_ids": [
+                "c0"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": [
+                "ch4"
+              ]
+            },
+            "result_ref": "run-a17e7fbd227f4a678f4034f6bea3d4e2"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 825,
+            "completion_tokens": 44,
+            "prompt_tokens": 781,
+            "input_tokens": 781,
+            "output_tokens": 44,
+            "requests": 1,
+            "client_duration_ms": 2466.434,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-8ab825e032f748a1b7d2f2ab6e70f299",
+          "parent_execution_id": "run-cd18b97bdc4b431d99b14549fdf724c8",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+              },
+              "data": {
+                "action": "incomplete",
+                "selected_ids": [
+                  "c0"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": [
+                  "ch4"
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 825,
+                "completion_tokens": 44,
+                "prompt_tokens": 781,
+                "input_tokens": 781,
+                "output_tokens": 44,
+                "requests": 1,
+                "client_duration_ms": 2466.434,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-a17e7fbd227f4a678f4034f6bea3d4e2",
+              "parent_execution_id": "run-8ab825e032f748a1b7d2f2ab6e70f299",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "incomplete",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 825,
+                    "completion_tokens": 44,
+                    "prompt_tokens": 781,
+                    "input_tokens": 781,
+                    "output_tokens": 44,
+                    "requests": 1,
+                    "client_duration_ms": 2466.434,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2701.301
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 2701.301
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Indonesia",
+                            "measure": "ch4",
+                            "options": []
+                          },
+                          {
+                            "area": "Indonesia",
+                            "measure": "index_gross",
+                            "options": [
+                              "c0"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-03c827170fd940ffa18359aa31084d92",
+                  "parent_execution_id": "run-a17e7fbd227f4a678f4034f6bea3d4e2",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+          "table_code": "QI",
+          "area_code": "101",
+          "area": "Indonesia",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -7.622411535956824
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "101",
+          "area": "Indonesia"
+        }
+      ],
+      "truncated": false,
+      "examined": 2,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1\" OR \"2019\" OR \"2020\" OR \"fao\" OR \"gross\" OR \"index\" OR \"indonesia\" OR \"its\" OR \"kt\" OR \"methane\" OR \"production\" OR \"s\" OR \"tier\"",
+        "area_codes": [
+          "101"
+        ],
+        "contexts": [
+          "QI"
+        ],
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2019,
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "incomplete",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [
+        "ch4"
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 4,
+    "inference_requests": 1,
+    "tool_calls": 3,
+    "total_tokens": 825,
+    "completion_tokens": 44,
+    "prompt_tokens": 781,
+    "input_tokens": 781,
+    "output_tokens": 44,
+    "client_duration_ms": 2466.434
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_hkb",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-7635757593464e3fa287bb31ded62be2",
+      "run-4ab652f0876d419e9528b83470a77bf8",
+      "run-fcfc02c7e4ef45048e066ac9092352f9",
+      "run-263285defab34047a26f0eec1ba6206d"
+    ],
+    "writes": [
+      "actor_decision",
+      "context_selection",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 5,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 10354,
+      "max_lineage_refs": 4
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-9adf6a9066484faaa273da90046a7bb5",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 2,
+          "scores": {
+            "GT": 0,
+            "QI": 3
+          }
+        }
+      },
+      "data": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 2,
+          "scores": {
+            "GT": 0,
+            "QI": 3
+          }
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_l3_contexts",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-7635757593464e3fa287bb31ded62be2",
+      "parent_execution_id": "run-9adf6a9066484faaa273da90046a7bb5",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 3
+              }
+            }
+          },
+          "data": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 3
+              }
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-58e620a64e8f4da68093def67cc0ad7b",
+              "name": "select_l3_contexts",
+              "input": {
+                "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index."
+              },
+              "output": {
+                "data": {
+                  "context_selection": {
+                    "contexts": [
+                      "QI"
+                    ],
+                    "context_truncated": false,
+                    "examined_contexts": 2,
+                    "scores": {
+                      "GT": 0,
+                      "QI": 3
+                    }
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index."
+            },
+            "tool_input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index."
+            },
+            "name": "select_l3_contexts",
+            "kind": "tool"
+          },
+          "execution_id": "run-8373da767b9e4221b9869185e5d40d2a",
+          "parent_execution_id": "run-7635757593464e3fa287bb31ded62be2",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_l2_series",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-4ab652f0876d419e9528b83470a77bf8",
+      "parent_execution_id": "run-9adf6a9066484faaa273da90046a7bb5",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-6bcaf3003d324b7f8a5c145a2646fc06",
+              "name": "search_l2_series",
+              "input": {
+                "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+                "context_selection": {
+                  "contexts": [
+                    "QI"
+                  ],
+                  "context_truncated": false,
+                  "examined_contexts": 2,
+                  "scores": {
+                    "GT": 0,
+                    "QI": 3
+                  }
+                }
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 2,
+                "scores": {
+                  "GT": 0,
+                  "QI": 3
+                }
+              }
+            },
+            "tool_input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 2,
+                "scores": {
+                  "GT": 0,
+                  "QI": 3
+                }
+              }
+            },
+            "name": "search_l2_series",
+            "kind": "tool"
+          },
+          "execution_id": "run-ea313414e26a44d286855e51c72a62ee",
+          "parent_execution_id": "run-4ab652f0876d419e9528b83470a77bf8",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "e50e40f8c7b24a1399de5d621cef983d",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "e50e40f8c7b24a1399de5d621cef983d",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-fcfc02c7e4ef45048e066ac9092352f9",
+      "parent_execution_id": "run-9adf6a9066484faaa273da90046a7bb5",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "e50e40f8c7b24a1399de5d621cef983d",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "e50e40f8c7b24a1399de5d621cef983d",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-79590bf464fe43e3b283a8b8925e2476",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+                "retrieval": {
+                  "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "e50e40f8c7b24a1399de5d621cef983d",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+              "retrieval": {
+                "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+              "retrieval": {
+                "handle": "b879ee77754f437aa9f7ba4aa02a771e",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-8be956a91b0b4c30909d7fc13d1ea957",
+          "parent_execution_id": "run-fcfc02c7e4ef45048e066ac9092352f9",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "incomplete"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ch4"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Indonesia",
+                "measure": "ch4",
+                "options": []
+              },
+              {
+                "area": "Indonesia",
+                "measure": "index_gross",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b"
+          },
+          "input_bytes_upper_bound": 2659,
+          "input_budget_bytes": 3300,
+          "candidates_included": 1,
+          "schema_sha256": "59abbed4f71aa3e4c8e4177bca69158fbac7c7e4ac405ee33b2ba99613141d88",
+          "temporal_scope": {
+            "years": [
+              2019,
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b",
+              "table_code": "QI",
+              "area_code": "101",
+              "area": "Indonesia",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -7.622411535956824
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "101",
+              "area": "Indonesia"
+            }
+          ],
+          "truncated": false,
+          "examined": 2,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1\" OR \"2019\" OR \"2020\" OR \"fao\" OR \"gross\" OR \"index\" OR \"indonesia\" OR \"its\" OR \"kt\" OR \"methane\" OR \"production\" OR \"s\" OR \"tier\"",
+            "area_codes": [
+              "101"
+            ],
+            "contexts": [
+              "QI"
+            ],
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "incomplete",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ],
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "incomplete",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [
+            "ch4"
+          ]
+        },
+        "temporal_scope": {
+          "years": [
+            2019,
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+          },
+          "data": {
+            "action": "incomplete",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "ch4"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 825,
+            "completion_tokens": 44,
+            "prompt_tokens": 781,
+            "input_tokens": 781,
+            "output_tokens": 44,
+            "requests": 1,
+            "client_duration_ms": 2466.434,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Indonesia",
+                    "measure": "ch4",
+                    "options": []
+                  },
+                  {
+                    "area": "Indonesia",
+                    "measure": "index_gross",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-8ab825e032f748a1b7d2f2ab6e70f299"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "5fce4b75b972e079d05e1904aa926f07310090bbb9e853cd09824a7d18fa6caa",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-cd18b97bdc4b431d99b14549fdf724c8",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "incomplete",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "ch4"
+                  ]
+                },
+                "result_ref": "run-a17e7fbd227f4a678f4034f6bea3d4e2"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 825,
+                "completion_tokens": 44,
+                "prompt_tokens": 781,
+                "input_tokens": 781,
+                "output_tokens": 44,
+                "requests": 1,
+                "client_duration_ms": 2466.434,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-8ab825e032f748a1b7d2f2ab6e70f299",
+              "parent_execution_id": "run-cd18b97bdc4b431d99b14549fdf724c8",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "incomplete",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 825,
+                    "completion_tokens": 44,
+                    "prompt_tokens": 781,
+                    "input_tokens": 781,
+                    "output_tokens": 44,
+                    "requests": 1,
+                    "client_duration_ms": 2466.434,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-a17e7fbd227f4a678f4034f6bea3d4e2",
+                  "parent_execution_id": "run-8ab825e032f748a1b7d2f2ab6e70f299",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "incomplete",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "ch4"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 825,
+                        "completion_tokens": 44,
+                        "prompt_tokens": 781,
+                        "input_tokens": 781,
+                        "output_tokens": 44,
+                        "requests": 1,
+                        "client_duration_ms": 2466.434,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2701.301
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2701.301
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Indonesia",
+                                "measure": "ch4",
+                                "options": []
+                              },
+                              {
+                                "area": "Indonesia",
+                                "measure": "index_gross",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-03c827170fd940ffa18359aa31084d92",
+                      "parent_execution_id": "run-a17e7fbd227f4a678f4034f6bea3d4e2",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "ec82f468213d1e2c5ba7a8c5834e0e388e38050369d120f0194f8aa9895efd8b"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 825,
+        "completion_tokens": 44,
+        "prompt_tokens": 781,
+        "input_tokens": 781,
+        "output_tokens": 44,
+        "requests": 1,
+        "client_duration_ms": 2466.434,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-263285defab34047a26f0eec1ba6206d",
+      "parent_execution_id": "run-9adf6a9066484faaa273da90046a7bb5",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+          },
+          "data": {
+            "action": "incomplete",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": [
+              "ch4"
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 825,
+            "completion_tokens": 44,
+            "prompt_tokens": 781,
+            "input_tokens": 781,
+            "output_tokens": 44,
+            "requests": 1,
+            "client_duration_ms": 2466.434,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Indonesia",
+                    "measure": "ch4",
+                    "options": []
+                  },
+                  {
+                    "area": "Indonesia",
+                    "measure": "index_gross",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-8ab825e032f748a1b7d2f2ab6e70f299"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "5fce4b75b972e079d05e1904aa926f07310090bbb9e853cd09824a7d18fa6caa",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-cd18b97bdc4b431d99b14549fdf724c8",
+          "parent_execution_id": "run-263285defab34047a26f0eec1ba6206d",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "incomplete",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": [
+                    "ch4"
+                  ]
+                },
+                "result_ref": "run-a17e7fbd227f4a678f4034f6bea3d4e2"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 825,
+                "completion_tokens": 44,
+                "prompt_tokens": 781,
+                "input_tokens": 781,
+                "output_tokens": 44,
+                "requests": 1,
+                "client_duration_ms": 2466.434,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-8ab825e032f748a1b7d2f2ab6e70f299",
+              "parent_execution_id": "run-cd18b97bdc4b431d99b14549fdf724c8",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+                  },
+                  "data": {
+                    "action": "incomplete",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": [
+                      "ch4"
+                    ]
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 825,
+                    "completion_tokens": 44,
+                    "prompt_tokens": 781,
+                    "input_tokens": 781,
+                    "output_tokens": 44,
+                    "requests": 1,
+                    "client_duration_ms": 2466.434,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-a17e7fbd227f4a678f4034f6bea3d4e2",
+                  "parent_execution_id": "run-8ab825e032f748a1b7d2f2ab6e70f299",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"incomplete\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": [\n    \"ch4\"\n  ]\n}"
+                      },
+                      "data": {
+                        "action": "incomplete",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": [
+                          "ch4"
+                        ]
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 825,
+                        "completion_tokens": 44,
+                        "prompt_tokens": 781,
+                        "input_tokens": 781,
+                        "output_tokens": 44,
+                        "requests": 1,
+                        "client_duration_ms": 2466.434,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2701.301
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 2701.301
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2019 and 2020, report Indonesia's rice methane in kt using FAO TIER 1 and its gross production index.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QI\",\"Indonesia\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Indonesia",
+                                "measure": "ch4",
+                                "options": []
+                              },
+                              {
+                                "area": "Indonesia",
+                                "measure": "index_gross",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-03c827170fd940ffa18359aa31084d92",
+                      "parent_execution_id": "run-a17e7fbd227f4a678f4034f6bea3d4e2",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -99,3 +99,6 @@ Recovered SQL V3 live acceptance was 10/10 for both flat and HKB over 20 Ollama 
 
 
 Rice Routing V1 distinguishes the current Flat and HKB routes on four of ten new questions offline. Flat passed 10/10 and HKB 6/10 using the shared V3 NL2SQL actor with mocked responses and the real compiler Tool. The 87-test suite passed. See docs/evidence/rice-routing-v1-offline-002/summary.json.
+
+
+Rice Routing V1 live validation reproduced all 20 offline case/method outcomes. Flat passed 10/10 and HKB 6/10 at both stages. The same V3 actor and compiler ran under Agentic Systems 2.1.9. The live campaigns consumed 20 recovery and 20 SQL requests with zero retries. All 20 SQL inputs, compiled drafts, and observed row sets matched their offline counterparts. See docs/evidence/rice-routing-v1-sql-live-001/comparison.json.

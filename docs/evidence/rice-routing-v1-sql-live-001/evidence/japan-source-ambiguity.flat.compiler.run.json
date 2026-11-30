@@ -1,0 +1,166 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-986f1a659e4a4c3287039087ef172ce9",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "What were Japan's rice methane emissions in kt in 2020?",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "UNFCCC"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "clarify",
+            "sql": "",
+            "parameters": []
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "What were Japan's rice methane emissions in kt in 2020?",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "s1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-c0e80884d5344e9e924691a49c7d25cc",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

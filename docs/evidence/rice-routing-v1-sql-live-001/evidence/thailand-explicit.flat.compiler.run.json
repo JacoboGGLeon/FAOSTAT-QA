@@ -1,0 +1,190 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+      "parameters": [
+        "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        2019
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "query",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+      "parameters": [
+        "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        2019
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-39896a0d77c34731a597e063e4c47167",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "query",
+          "parameter_refs": [
+            "s0",
+            "s1",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+          "resolution": "select",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Thailand",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            },
+            {
+              "series_ref": "s1",
+              "area": "Thailand",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "FAO TIER 1"
+            }
+          ],
+          "year_refs": {
+            "y0": 2019
+          }
+        },
+        "bindings": {
+          "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+          "s1": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+          "y0": 2019
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "query",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+            "parameters": [
+              "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+              "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+              2019
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019
+        }
+      },
+      "bindings": {
+        "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "s1": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        "y0": 2019
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "query",
+        "parameter_refs": [
+          "s0",
+          "s1",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "For 2019, report Thailand's rice CH4 emissions in kt using FAO TIER 1 and its per capita production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Thailand",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Thailand",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "FAO TIER 1"
+          }
+        ],
+        "year_refs": {
+          "y0": 2019
+        }
+      },
+      "bindings": {
+        "s0": "77cd73eb05a4cba2bf9e458af75d74fbdfc00d66626030d5cd606a94430af5c9",
+        "s1": "feb54a2a092e000c610e6b60deebcf3ba4fbf724215a5ecb9382d989d53e186e",
+        "y0": 2019
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-f27da12792294462bb58ef79c63f25d4",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -1,0 +1,166 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        2020
+      ]
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "incomplete",
+      "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+      "parameters": [
+        "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        2020
+      ]
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-9885b6ad7b414f1ca6a838a7bfa08ab9",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "incomplete",
+          "parameter_refs": [
+            "s0",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+          "resolution": "incomplete",
+          "unsupported": [
+            "ch4"
+          ],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Japan",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "incomplete",
+            "sql": "SELECT row_id FROM observations WHERE series_id IN (?) AND year IN (?)",
+            "parameters": [
+              "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+              2020
+            ]
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "incomplete",
+        "parameter_refs": [
+          "s0",
+          "y0"
+        ]
+      },
+      "actor_input": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "incomplete",
+        "unsupported": [
+          "ch4"
+        ],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-b2837a619da343bca62077ae93aa057d",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}
