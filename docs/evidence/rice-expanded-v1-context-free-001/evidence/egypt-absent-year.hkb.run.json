@@ -1,0 +1,1888 @@
+{
+  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "What was the Egypt rice production volume in 1800?",
+    "context_selection": {
+      "contexts": [
+        "QCL"
+      ],
+      "context_truncated": false,
+      "examined_contexts": 7,
+      "scores": {
+        "AUX-DEFLATORS": 0,
+        "AUX-LAND": 0,
+        "AUX-POPULATION": 0,
+        "AUX-TEMPERATURE": 0,
+        "GT": 0,
+        "QCL": 1,
+        "QI": 0
+      }
+    },
+    "retrieval": {
+      "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Egypt",
+            "measure": "production_volume",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3"
+      },
+      "input_bytes_upper_bound": 2532,
+      "input_budget_bytes": null,
+      "candidates_included": 1,
+      "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+      "temporal_scope": {
+        "years": [
+          1800
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        1800
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 787,
+        "completion_tokens": 36,
+        "prompt_tokens": 751,
+        "input_tokens": 751,
+        "output_tokens": 36,
+        "requests": 1,
+        "client_duration_ms": 659.28,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "What was the Egypt rice production volume in 1800?",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Egypt",
+                "measure": "production_volume",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-f58fd7f3a4214f969419e64c367082a3"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "4dcfe06615378141516ef807d9ab7c0c91e0e116127c7dbc524e9390e8f4f248",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-fa18593671174d5f82e4aa9a598cc846",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "select",
+              "selected_ids": [
+                "c0"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": []
+            },
+            "result_ref": "run-94939daf07fc4f2cafc7e96375cbf917"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 787,
+            "completion_tokens": 36,
+            "prompt_tokens": 751,
+            "input_tokens": 751,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 659.28,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-f58fd7f3a4214f969419e64c367082a3",
+          "parent_execution_id": "run-fa18593671174d5f82e4aa9a598cc846",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "select",
+                "selected_ids": [
+                  "c0"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 787,
+                "completion_tokens": 36,
+                "prompt_tokens": 751,
+                "input_tokens": 751,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 659.28,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-94939daf07fc4f2cafc7e96375cbf917",
+              "parent_execution_id": "run-f58fd7f3a4214f969419e64c367082a3",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 787,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 751,
+                    "input_tokens": 751,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 659.28,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 935.451
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 935.451
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "What was the Egypt rice production volume in 1800?",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Egypt",
+                            "measure": "production_volume",
+                            "options": [
+                              "c0"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-1ab552168a3c4d9d8d38811a5a65d100",
+                  "parent_execution_id": "run-94939daf07fc4f2cafc7e96375cbf917",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3",
+          "table_code": "QCL",
+          "area_code": "59",
+          "area": "Egypt",
+          "item": "Rice",
+          "element_code": "5510",
+          "element": "Production",
+          "unit": "t",
+          "source_code": "",
+          "source": "",
+          "score": -10.877858539155898
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "59",
+          "area": "Egypt"
+        }
+      ],
+      "truncated": false,
+      "examined": 3,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"1800\" OR \"egypt\" OR \"production\" OR \"volume\"",
+        "area_codes": [
+          "59"
+        ],
+        "contexts": [
+          "QCL"
+        ],
+        "candidate_limit": null,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        1800
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 4,
+    "inference_requests": 1,
+    "tool_calls": 3,
+    "total_tokens": 787,
+    "completion_tokens": 36,
+    "prompt_tokens": 751,
+    "input_tokens": 751,
+    "output_tokens": 36,
+    "client_duration_ms": 659.28
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_hkb",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What was the Egypt rice production volume in 1800?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-91bcb563575444b7afd5702eb241cbe0",
+      "run-6ea9f66d8c794c909936e4b0da89a9af",
+      "run-2f9a4aedd9434a0dbde3715546e64c26",
+      "run-a73e203f414c4167b526509932fda7e9"
+    ],
+    "writes": [
+      "actor_decision",
+      "context_selection",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 5,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 9583,
+      "max_lineage_refs": 4
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-03f03a0dd3194d1ea4ba7433992e20e6",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "context_selection": {
+          "contexts": [
+            "QCL"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 7,
+          "scores": {
+            "AUX-DEFLATORS": 0,
+            "AUX-LAND": 0,
+            "AUX-POPULATION": 0,
+            "AUX-TEMPERATURE": 0,
+            "GT": 0,
+            "QCL": 1,
+            "QI": 0
+          }
+        }
+      },
+      "data": {
+        "context_selection": {
+          "contexts": [
+            "QCL"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 7,
+          "scores": {
+            "AUX-DEFLATORS": 0,
+            "AUX-LAND": 0,
+            "AUX-POPULATION": 0,
+            "AUX-TEMPERATURE": 0,
+            "GT": 0,
+            "QCL": 1,
+            "QI": 0
+          }
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_l3_contexts",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-91bcb563575444b7afd5702eb241cbe0",
+      "parent_execution_id": "run-03f03a0dd3194d1ea4ba7433992e20e6",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "context_selection": {
+              "contexts": [
+                "QCL"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 1,
+                "QI": 0
+              }
+            }
+          },
+          "data": {
+            "context_selection": {
+              "contexts": [
+                "QCL"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 0,
+                "QCL": 1,
+                "QI": 0
+              }
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-d41f7c7b51324ff58ee18c916bb6079b",
+              "name": "select_l3_contexts",
+              "input": {
+                "question": "What was the Egypt rice production volume in 1800?"
+              },
+              "output": {
+                "data": {
+                  "context_selection": {
+                    "contexts": [
+                      "QCL"
+                    ],
+                    "context_truncated": false,
+                    "examined_contexts": 7,
+                    "scores": {
+                      "AUX-DEFLATORS": 0,
+                      "AUX-LAND": 0,
+                      "AUX-POPULATION": 0,
+                      "AUX-TEMPERATURE": 0,
+                      "GT": 0,
+                      "QCL": 1,
+                      "QI": 0
+                    }
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was the Egypt rice production volume in 1800?"
+            },
+            "tool_input": {
+              "question": "What was the Egypt rice production volume in 1800?"
+            },
+            "name": "select_l3_contexts",
+            "kind": "tool"
+          },
+          "execution_id": "run-5888ce836a0644fe800f1fdc336b4983",
+          "parent_execution_id": "run-91bcb563575444b7afd5702eb241cbe0",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_l2_series",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-6ea9f66d8c794c909936e4b0da89a9af",
+      "parent_execution_id": "run-03f03a0dd3194d1ea4ba7433992e20e6",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-f328b94c1e374767824aee66d91a4e14",
+              "name": "search_l2_series",
+              "input": {
+                "question": "What was the Egypt rice production volume in 1800?",
+                "context_selection": {
+                  "contexts": [
+                    "QCL"
+                  ],
+                  "context_truncated": false,
+                  "examined_contexts": 7,
+                  "scores": {
+                    "AUX-DEFLATORS": 0,
+                    "AUX-LAND": 0,
+                    "AUX-POPULATION": 0,
+                    "AUX-TEMPERATURE": 0,
+                    "GT": 0,
+                    "QCL": 1,
+                    "QI": 0
+                  }
+                }
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was the Egypt rice production volume in 1800?",
+              "context_selection": {
+                "contexts": [
+                  "QCL"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 7,
+                "scores": {
+                  "AUX-DEFLATORS": 0,
+                  "AUX-LAND": 0,
+                  "AUX-POPULATION": 0,
+                  "AUX-TEMPERATURE": 0,
+                  "GT": 0,
+                  "QCL": 1,
+                  "QI": 0
+                }
+              }
+            },
+            "tool_input": {
+              "question": "What was the Egypt rice production volume in 1800?",
+              "context_selection": {
+                "contexts": [
+                  "QCL"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 7,
+                "scores": {
+                  "AUX-DEFLATORS": 0,
+                  "AUX-LAND": 0,
+                  "AUX-POPULATION": 0,
+                  "AUX-TEMPERATURE": 0,
+                  "GT": 0,
+                  "QCL": 1,
+                  "QI": 0
+                }
+              }
+            },
+            "name": "search_l2_series",
+            "kind": "tool"
+          },
+          "execution_id": "run-de396b227db441afbf46b58c07ecf04d",
+          "parent_execution_id": "run-6ea9f66d8c794c909936e4b0da89a9af",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "b07606ea78f0453b905445d2dc6208f1",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "b07606ea78f0453b905445d2dc6208f1",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-2f9a4aedd9434a0dbde3715546e64c26",
+      "parent_execution_id": "run-03f03a0dd3194d1ea4ba7433992e20e6",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "b07606ea78f0453b905445d2dc6208f1",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "b07606ea78f0453b905445d2dc6208f1",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-e090bfc0656b4ac59efb8fe8ae073767",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What was the Egypt rice production volume in 1800?",
+                "retrieval": {
+                  "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "b07606ea78f0453b905445d2dc6208f1",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was the Egypt rice production volume in 1800?",
+              "retrieval": {
+                "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What was the Egypt rice production volume in 1800?",
+              "retrieval": {
+                "handle": "ef5c2efd87f04a908c482ec65c0e3afc",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-5c7ac12feb4c4c9f83eb3d1ae69329b4",
+          "parent_execution_id": "run-2f9a4aedd9434a0dbde3715546e64c26",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Egypt",
+                "measure": "production_volume",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3"
+          },
+          "input_bytes_upper_bound": 2532,
+          "input_budget_bytes": null,
+          "candidates_included": 1,
+          "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+          "temporal_scope": {
+            "years": [
+              1800
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3",
+              "table_code": "QCL",
+              "area_code": "59",
+              "area": "Egypt",
+              "item": "Rice",
+              "element_code": "5510",
+              "element": "Production",
+              "unit": "t",
+              "source_code": "",
+              "source": "",
+              "score": -10.877858539155898
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "59",
+              "area": "Egypt"
+            }
+          ],
+          "truncated": false,
+          "examined": 3,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"1800\" OR \"egypt\" OR \"production\" OR \"volume\"",
+            "area_codes": [
+              "59"
+            ],
+            "contexts": [
+              "QCL"
+            ],
+            "candidate_limit": null,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            1800
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            1800
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 787,
+            "completion_tokens": 36,
+            "prompt_tokens": 751,
+            "input_tokens": 751,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 659.28,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "What was the Egypt rice production volume in 1800?",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Egypt",
+                    "measure": "production_volume",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-f58fd7f3a4214f969419e64c367082a3"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "4dcfe06615378141516ef807d9ab7c0c91e0e116127c7dbc524e9390e8f4f248",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-fa18593671174d5f82e4aa9a598cc846",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-94939daf07fc4f2cafc7e96375cbf917"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 787,
+                "completion_tokens": 36,
+                "prompt_tokens": 751,
+                "input_tokens": 751,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 659.28,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-f58fd7f3a4214f969419e64c367082a3",
+              "parent_execution_id": "run-fa18593671174d5f82e4aa9a598cc846",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 787,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 751,
+                    "input_tokens": 751,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 659.28,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-94939daf07fc4f2cafc7e96375cbf917",
+                  "parent_execution_id": "run-f58fd7f3a4214f969419e64c367082a3",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 787,
+                        "completion_tokens": 36,
+                        "prompt_tokens": 751,
+                        "input_tokens": 751,
+                        "output_tokens": 36,
+                        "requests": 1,
+                        "client_duration_ms": 659.28,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 935.451
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 935.451
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "What was the Egypt rice production volume in 1800?",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Egypt",
+                                "measure": "production_volume",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-1ab552168a3c4d9d8d38811a5a65d100",
+                      "parent_execution_id": "run-94939daf07fc4f2cafc7e96375cbf917",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "2f168620d1fe9a235e09f30c699972c0a91c68a6ccf5f8141b5092e447f048a3"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 787,
+        "completion_tokens": 36,
+        "prompt_tokens": 751,
+        "input_tokens": 751,
+        "output_tokens": 36,
+        "requests": 1,
+        "client_duration_ms": 659.28,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-a73e203f414c4167b526509932fda7e9",
+      "parent_execution_id": "run-03f03a0dd3194d1ea4ba7433992e20e6",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 787,
+            "completion_tokens": 36,
+            "prompt_tokens": 751,
+            "input_tokens": 751,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 659.28,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "What was the Egypt rice production volume in 1800?",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Egypt",
+                    "measure": "production_volume",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-f58fd7f3a4214f969419e64c367082a3"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "4dcfe06615378141516ef807d9ab7c0c91e0e116127c7dbc524e9390e8f4f248",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-fa18593671174d5f82e4aa9a598cc846",
+          "parent_execution_id": "run-a73e203f414c4167b526509932fda7e9",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-94939daf07fc4f2cafc7e96375cbf917"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 787,
+                "completion_tokens": 36,
+                "prompt_tokens": 751,
+                "input_tokens": 751,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 659.28,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-f58fd7f3a4214f969419e64c367082a3",
+              "parent_execution_id": "run-fa18593671174d5f82e4aa9a598cc846",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 787,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 751,
+                    "input_tokens": 751,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 659.28,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-94939daf07fc4f2cafc7e96375cbf917",
+                  "parent_execution_id": "run-f58fd7f3a4214f969419e64c367082a3",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 787,
+                        "completion_tokens": 36,
+                        "prompt_tokens": 751,
+                        "input_tokens": 751,
+                        "output_tokens": 36,
+                        "requests": 1,
+                        "client_duration_ms": 659.28,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 935.451
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 935.451
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "What was the Egypt rice production volume in 1800?",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"QCL\",\"Egypt\",\"Rice\",\"Production\",\"t\",\"\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Egypt",
+                                "measure": "production_volume",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-1ab552168a3c4d9d8d38811a5a65d100",
+                      "parent_execution_id": "run-94939daf07fc4f2cafc7e96375cbf917",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

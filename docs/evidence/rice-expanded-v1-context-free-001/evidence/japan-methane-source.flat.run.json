@@ -1,0 +1,1648 @@
+{
+  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+  },
+  "data": {
+    "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+    "retrieval": {
+      "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+      "count": 1,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "select"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Japan",
+            "measure": "ch4",
+            "options": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+      },
+      "input_bytes_upper_bound": 2196,
+      "input_budget_bytes": null,
+      "candidates_included": 1,
+      "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "action": "select",
+        "selected_ids": [
+          "c0"
+        ],
+        "ambiguity_ids": [],
+        "unsupported": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 655,
+        "completion_tokens": 36,
+        "prompt_tokens": 619,
+        "input_tokens": 619,
+        "output_tokens": 36,
+        "requests": 1,
+        "client_duration_ms": 671.887,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "ollama-runtime",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "bounded_selector",
+        "kind": "agent",
+        "engine_name": "langgraph",
+        "input": {
+          "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+          "candidates": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Japan",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          }
+        },
+        "internal": false,
+        "lineage_refs": [
+          "run-4c4b5a1b628b4aacb902c8beea698041"
+        ],
+        "writes": [
+          "action",
+          "ambiguity_ids",
+          "selected_ids",
+          "unsupported"
+        ],
+        "context": {
+          "fingerprint": "ce3cb97a36f410565a9e5340685bb77439264f5353a003d424f06f8fea61d17b",
+          "sources": [],
+          "memory_revision": null,
+          "episode_ids": []
+        }
+      },
+      "execution_id": "run-f37d171d8f3c458b94184654d9b7f5a7",
+      "parent_execution_id": null,
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "output": {
+              "action": "select",
+              "selected_ids": [
+                "c0"
+              ],
+              "ambiguity_ids": [],
+              "unsupported": []
+            },
+            "result_ref": "run-1b6df7ba148e482298de471b3ab5e22d"
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 655,
+            "completion_tokens": 36,
+            "prompt_tokens": 619,
+            "input_tokens": 619,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 671.887,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "actor",
+            "kind": "node",
+            "owner_kind": "agent",
+            "owner_name": "bounded_selector"
+          },
+          "execution_id": "run-4c4b5a1b628b4aacb902c8beea698041",
+          "parent_execution_id": "run-f37d171d8f3c458b94184654d9b7f5a7",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "action": "select",
+                "selected_ids": [
+                  "c0"
+                ],
+                "ambiguity_ids": [],
+                "unsupported": []
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 655,
+                "completion_tokens": 36,
+                "prompt_tokens": 619,
+                "input_tokens": 619,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 671.887,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "bounded_selector",
+                "kind": "model",
+                "framework": "native"
+              },
+              "execution_id": "run-1b6df7ba148e482298de471b3ab5e22d",
+              "parent_execution_id": "run-4c4b5a1b628b4aacb902c8beea698041",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 655,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 619,
+                    "input_tokens": 619,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 671.887,
+                    "scheduler": {
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 997.793
+                    },
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "eval",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": {
+                    "ok": true,
+                    "issues": []
+                  },
+                  "errors": [],
+                  "meta": {
+                    "source_result_type": "ollama.openai_compatible.chat.completions",
+                    "runtime_engine": "ollama-runtime",
+                    "execution_engine": "ollama-runtime",
+                    "contract_repairs": 0,
+                    "rejected_tool_calls": [],
+                    "framework": "native",
+                    "framework_requested": "native",
+                    "framework_adapter": "native",
+                    "runtime": {
+                      "provider": "ollama-runtime",
+                      "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                      "region_name": null,
+                      "endpoint": "http://127.0.0.1:11434/v1",
+                      "metadata": {},
+                      "provider_priority": [
+                        "bedrock-runtime",
+                        "openai-runtime",
+                        "vllm-runtime",
+                        "ollama-runtime"
+                      ],
+                      "allow_python_fallback": false,
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      }
+                    },
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "scheduler_execution": {
+                      "scheduler": {
+                        "max_turns": 1,
+                        "max_tool_calls": 1,
+                        "timeout_s": 150,
+                        "max_concurrency": 1,
+                        "max_retries": 0,
+                        "backoff_s": 0.0
+                      },
+                      "attempts": 1,
+                      "retries": 0,
+                      "timed_out": false,
+                      "latency_ms": 997.793
+                    },
+                    "framework_config": {
+                      "name": "native",
+                      "agent_kwargs": {},
+                      "run_kwargs": {}
+                    },
+                    "agent_name": "bounded_selector",
+                    "input": {
+                      "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+                      "candidates": {
+                        "columns": [
+                          "id",
+                          "table",
+                          "area",
+                          "item",
+                          "element",
+                          "unit",
+                          "source"
+                        ],
+                        "rows": [
+                          "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+                        ],
+                        "truncated": false,
+                        "coverage": [
+                          {
+                            "area": "Japan",
+                            "measure": "ch4",
+                            "options": [
+                              "c0"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "requested_engine": "ollama-runtime"
+                  },
+                  "execution_id": "run-8d74b76df0834f16906792dccb5298d0",
+                  "parent_execution_id": "run-1b6df7ba148e482298de471b3ab5e22d",
+                  "children": [],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    "selected_series": [
+      "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+    ],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "table_code": "GT",
+          "area_code": "110",
+          "area": "Japan",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3051",
+          "source": "UNFCCC",
+          "score": -14.287700111051471
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "110",
+          "area": "Japan"
+        }
+      ],
+      "truncated": false,
+      "examined": 67,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"as\" OR \"by\" OR \"give\" OR \"japan\" OR \"kt\" OR \"methane\" OR \"reported\" OR \"s\" OR \"unfccc\"",
+        "area_codes": [
+          "110"
+        ],
+        "contexts": null,
+        "candidate_limit": null,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 1
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "select",
+      "selected_ids": [
+        "c0"
+      ],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 1,
+    "tool_calls": 2,
+    "total_tokens": 655,
+    "completion_tokens": 36,
+    "prompt_tokens": 619,
+    "input_tokens": 619,
+    "output_tokens": 36,
+    "client_duration_ms": 671.887
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-0e4512f18d67449a9c4ef56b2462d971",
+      "run-6febce1a1bd84c9ab2f7fbfb84344799",
+      "run-f6e2edb2541440eea38c80641d88cf11"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 2,
+      "max_bytes": 9494,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-68f74c9680fd48c28b21911ba16b5b77",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+          "count": 1,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-0e4512f18d67449a9c4ef56b2462d971",
+      "parent_execution_id": "run-68f74c9680fd48c28b21911ba16b5b77",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+              "count": 1,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-9da5549d463b4e7b85be94fe94133432",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+                    "count": 1,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+            },
+            "tool_input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC."
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-1ad92c72a0ae4486af3d165aeb386c15",
+          "parent_execution_id": "run-0e4512f18d67449a9c4ef56b2462d971",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "2cfe6d3a1ab7474fa80b436ab1571307",
+          "count": 1
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "2cfe6d3a1ab7474fa80b436ab1571307",
+          "count": 1
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-6febce1a1bd84c9ab2f7fbfb84344799",
+      "parent_execution_id": "run-68f74c9680fd48c28b21911ba16b5b77",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "2cfe6d3a1ab7474fa80b436ab1571307",
+              "count": 1
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "2cfe6d3a1ab7474fa80b436ab1571307",
+              "count": 1
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-7276bd2b956b41d0810bc35850d35616",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+                "retrieval": {
+                  "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+                  "count": 1,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "2cfe6d3a1ab7474fa80b436ab1571307",
+                    "count": 1
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+              "retrieval": {
+                "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+              "retrieval": {
+                "handle": "c64d3a0dfb6d4bad9b96caec2b78a4d1",
+                "count": 1,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-2737ec81a4a741948684c1cee72f58e7",
+          "parent_execution_id": "run-6febce1a1bd84c9ab2f7fbfb84344799",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+      },
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "select"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Japan",
+                "measure": "ch4",
+                "options": [
+                  "c0"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+          },
+          "input_bytes_upper_bound": 2196,
+          "input_budget_bytes": null,
+          "candidates_included": 1,
+          "schema_sha256": "0afc7b1627a55776857b6a2b6368bcf9df784d56c7454f13edb8f8b2a5123fe8",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+              "table_code": "GT",
+              "area_code": "110",
+              "area": "Japan",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3051",
+              "source": "UNFCCC",
+              "score": -14.287700111051471
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "110",
+              "area": "Japan"
+            }
+          ],
+          "truncated": false,
+          "examined": 67,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"as\" OR \"by\" OR \"give\" OR \"japan\" OR \"kt\" OR \"methane\" OR \"reported\" OR \"s\" OR \"unfccc\"",
+            "area_codes": [
+              "110"
+            ],
+            "contexts": null,
+            "candidate_limit": null,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 1
+          }
+        },
+        "decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "select",
+          "selected_ids": [
+            "c0"
+          ],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 655,
+            "completion_tokens": 36,
+            "prompt_tokens": 619,
+            "input_tokens": 619,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 671.887,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Japan",
+                    "measure": "ch4",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-4c4b5a1b628b4aacb902c8beea698041"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "ce3cb97a36f410565a9e5340685bb77439264f5353a003d424f06f8fea61d17b",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-f37d171d8f3c458b94184654d9b7f5a7",
+          "parent_execution_id": null,
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-1b6df7ba148e482298de471b3ab5e22d"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 655,
+                "completion_tokens": 36,
+                "prompt_tokens": 619,
+                "input_tokens": 619,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 671.887,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-4c4b5a1b628b4aacb902c8beea698041",
+              "parent_execution_id": "run-f37d171d8f3c458b94184654d9b7f5a7",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 655,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 619,
+                    "input_tokens": 619,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 671.887,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-1b6df7ba148e482298de471b3ab5e22d",
+                  "parent_execution_id": "run-4c4b5a1b628b4aacb902c8beea698041",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 655,
+                        "completion_tokens": 36,
+                        "prompt_tokens": 619,
+                        "input_tokens": 619,
+                        "output_tokens": 36,
+                        "requests": 1,
+                        "client_duration_ms": 671.887,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 997.793
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 997.793
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Japan",
+                                "measure": "ch4",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-8d74b76df0834f16906792dccb5298d0",
+                      "parent_execution_id": "run-1b6df7ba148e482298de471b3ab5e22d",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        },
+        "selected_series": [
+          "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f"
+        ]
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 655,
+        "completion_tokens": 36,
+        "prompt_tokens": 619,
+        "input_tokens": 619,
+        "output_tokens": 36,
+        "requests": 1,
+        "client_duration_ms": 671.887,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-f6e2edb2541440eea38c80641d88cf11",
+      "parent_execution_id": "run-68f74c9680fd48c28b21911ba16b5b77",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+          },
+          "data": {
+            "action": "select",
+            "selected_ids": [
+              "c0"
+            ],
+            "ambiguity_ids": [],
+            "unsupported": []
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 655,
+            "completion_tokens": 36,
+            "prompt_tokens": 619,
+            "input_tokens": 619,
+            "output_tokens": 36,
+            "requests": 1,
+            "client_duration_ms": 671.887,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "bounded_selector",
+            "kind": "agent",
+            "engine_name": "langgraph",
+            "input": {
+              "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+              "candidates": {
+                "columns": [
+                  "id",
+                  "table",
+                  "area",
+                  "item",
+                  "element",
+                  "unit",
+                  "source"
+                ],
+                "rows": [
+                  "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+                ],
+                "truncated": false,
+                "coverage": [
+                  {
+                    "area": "Japan",
+                    "measure": "ch4",
+                    "options": [
+                      "c0"
+                    ]
+                  }
+                ]
+              }
+            },
+            "internal": false,
+            "lineage_refs": [
+              "run-4c4b5a1b628b4aacb902c8beea698041"
+            ],
+            "writes": [
+              "action",
+              "ambiguity_ids",
+              "selected_ids",
+              "unsupported"
+            ],
+            "context": {
+              "fingerprint": "ce3cb97a36f410565a9e5340685bb77439264f5353a003d424f06f8fea61d17b",
+              "sources": [],
+              "memory_revision": null,
+              "episode_ids": []
+            }
+          },
+          "execution_id": "run-f37d171d8f3c458b94184654d9b7f5a7",
+          "parent_execution_id": "run-f6e2edb2541440eea38c80641d88cf11",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+              },
+              "data": {
+                "output": {
+                  "action": "select",
+                  "selected_ids": [
+                    "c0"
+                  ],
+                  "ambiguity_ids": [],
+                  "unsupported": []
+                },
+                "result_ref": "run-1b6df7ba148e482298de471b3ab5e22d"
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 655,
+                "completion_tokens": 36,
+                "prompt_tokens": 619,
+                "input_tokens": 619,
+                "output_tokens": 36,
+                "requests": 1,
+                "client_duration_ms": 671.887,
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "python-runtime",
+              "model": "",
+              "mode": "default",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": null,
+              "errors": [],
+              "meta": {
+                "name": "actor",
+                "kind": "node",
+                "owner_kind": "agent",
+                "owner_name": "bounded_selector"
+              },
+              "execution_id": "run-4c4b5a1b628b4aacb902c8beea698041",
+              "parent_execution_id": "run-f37d171d8f3c458b94184654d9b7f5a7",
+              "children": [
+                {
+                  "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                  "final": {
+                    "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                  },
+                  "data": {
+                    "action": "select",
+                    "selected_ids": [
+                      "c0"
+                    ],
+                    "ambiguity_ids": [],
+                    "unsupported": []
+                  },
+                  "ok": true,
+                  "messages": [],
+                  "tool_events": [],
+                  "raw_responses": [],
+                  "usage": {
+                    "total_tokens": 655,
+                    "completion_tokens": 36,
+                    "prompt_tokens": 619,
+                    "input_tokens": 619,
+                    "output_tokens": 36,
+                    "requests": 1,
+                    "client_duration_ms": 671.887,
+                    "inference_requests": 1,
+                    "tool_calls": 0
+                  },
+                  "engine": "ollama-runtime",
+                  "model": "qwen3:4b-instruct-2507-q4_K_M",
+                  "mode": "default",
+                  "trace_schema_version": "agentic_systems.trace.v1",
+                  "validation": null,
+                  "errors": [],
+                  "meta": {
+                    "name": "bounded_selector",
+                    "kind": "model",
+                    "framework": "native"
+                  },
+                  "execution_id": "run-1b6df7ba148e482298de471b3ab5e22d",
+                  "parent_execution_id": "run-4c4b5a1b628b4aacb902c8beea698041",
+                  "children": [
+                    {
+                      "text": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}",
+                      "final": {
+                        "final_output": "{\n  \"action\": \"select\",\n  \"selected_ids\": [\n    \"c0\"\n  ],\n  \"ambiguity_ids\": [],\n  \"unsupported\": []\n}"
+                      },
+                      "data": {
+                        "action": "select",
+                        "selected_ids": [
+                          "c0"
+                        ],
+                        "ambiguity_ids": [],
+                        "unsupported": []
+                      },
+                      "ok": true,
+                      "messages": [],
+                      "tool_events": [],
+                      "raw_responses": [],
+                      "usage": {
+                        "total_tokens": 655,
+                        "completion_tokens": 36,
+                        "prompt_tokens": 619,
+                        "input_tokens": 619,
+                        "output_tokens": 36,
+                        "requests": 1,
+                        "client_duration_ms": 671.887,
+                        "scheduler": {
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 997.793
+                        },
+                        "inference_requests": 1,
+                        "tool_calls": 0
+                      },
+                      "engine": "ollama-runtime",
+                      "model": "qwen3:4b-instruct-2507-q4_K_M",
+                      "mode": "eval",
+                      "trace_schema_version": "agentic_systems.trace.v1",
+                      "validation": {
+                        "ok": true,
+                        "issues": []
+                      },
+                      "errors": [],
+                      "meta": {
+                        "source_result_type": "ollama.openai_compatible.chat.completions",
+                        "runtime_engine": "ollama-runtime",
+                        "execution_engine": "ollama-runtime",
+                        "contract_repairs": 0,
+                        "rejected_tool_calls": [],
+                        "framework": "native",
+                        "framework_requested": "native",
+                        "framework_adapter": "native",
+                        "runtime": {
+                          "provider": "ollama-runtime",
+                          "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                          "region_name": null,
+                          "endpoint": "http://127.0.0.1:11434/v1",
+                          "metadata": {},
+                          "provider_priority": [
+                            "bedrock-runtime",
+                            "openai-runtime",
+                            "vllm-runtime",
+                            "ollama-runtime"
+                          ],
+                          "allow_python_fallback": false,
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          }
+                        },
+                        "scheduler": {
+                          "max_turns": 1,
+                          "max_tool_calls": 1,
+                          "timeout_s": 150,
+                          "max_concurrency": 1,
+                          "max_retries": 0,
+                          "backoff_s": 0.0
+                        },
+                        "scheduler_execution": {
+                          "scheduler": {
+                            "max_turns": 1,
+                            "max_tool_calls": 1,
+                            "timeout_s": 150,
+                            "max_concurrency": 1,
+                            "max_retries": 0,
+                            "backoff_s": 0.0
+                          },
+                          "attempts": 1,
+                          "retries": 0,
+                          "timed_out": false,
+                          "latency_ms": 997.793
+                        },
+                        "framework_config": {
+                          "name": "native",
+                          "agent_kwargs": {},
+                          "run_kwargs": {}
+                        },
+                        "agent_name": "bounded_selector",
+                        "input": {
+                          "question": "For 2020, give Japan's rice methane in kt as reported by UNFCCC.",
+                          "candidates": {
+                            "columns": [
+                              "id",
+                              "table",
+                              "area",
+                              "item",
+                              "element",
+                              "unit",
+                              "source"
+                            ],
+                            "rows": [
+                              "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]"
+                            ],
+                            "truncated": false,
+                            "coverage": [
+                              {
+                                "area": "Japan",
+                                "measure": "ch4",
+                                "options": [
+                                  "c0"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "requested_engine": "ollama-runtime"
+                      },
+                      "execution_id": "run-8d74b76df0834f16906792dccb5298d0",
+                      "parent_execution_id": "run-1b6df7ba148e482298de471b3ab5e22d",
+                      "children": [],
+                      "status": "completed",
+                      "interrupts": [],
+                      "continuation": null
+                    }
+                  ],
+                  "status": "completed",
+                  "interrupts": [],
+                  "continuation": null
+                }
+              ],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

@@ -1,0 +1,166 @@
+{
+  "text": "",
+  "final": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "data": {
+    "bound_draft": {
+      "action": "clarify",
+      "sql": "",
+      "parameters": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [
+    {
+      "id": "tool-89e2e23a4d554e53ad120620e6018bd1",
+      "name": "compile_sql_selection",
+      "input": {
+        "plan": {
+          "action": "clarify",
+          "parameter_refs": []
+        },
+        "actor_input": {
+          "question": "For 2020, show Nepal's rice production index.",
+          "resolution": "clarify",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Nepal",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            },
+            {
+              "series_ref": "s1",
+              "area": "Nepal",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5",
+          "s1": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+          "y0": 2020
+        }
+      },
+      "output": {
+        "data": {
+          "bound_draft": {
+            "action": "clarify",
+            "sql": "",
+            "parameters": []
+          }
+        }
+      },
+      "ok": true,
+      "error": null,
+      "duration_ms": null,
+      "meta": {}
+    }
+  ],
+  "raw_responses": [],
+  "usage": {
+    "requests": 1,
+    "inference_requests": 0,
+    "tool_calls": 1
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "tool",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "tool_name": "",
+    "input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "For 2020, show Nepal's rice production index.",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Nepal",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Nepal",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5",
+        "s1": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+        "y0": 2020
+      }
+    },
+    "tool_input": {
+      "plan": {
+        "action": "clarify",
+        "parameter_refs": []
+      },
+      "actor_input": {
+        "question": "For 2020, show Nepal's rice production index.",
+        "resolution": "clarify",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Nepal",
+            "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          },
+          {
+            "series_ref": "s1",
+            "area": "Nepal",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "bindings": {
+        "s0": "4b65e546ba98fde64b863d214b7b86320cb2ca620539ad07cf5d9b9742aae6e5",
+        "s1": "a77e72d2ce32e0000ce6dab0d181cd89193473f807816278a2edc206cda0d7e8",
+        "y0": 2020
+      }
+    },
+    "name": "compile_sql_selection",
+    "kind": "tool"
+  },
+  "execution_id": "run-c48172d0444a40dd83669809491f4999",
+  "parent_execution_id": null,
+  "children": [],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}
