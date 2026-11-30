@@ -134,3 +134,17 @@ golden.json, and checksums.json in a new directory. The initial frozen suite is
 [benchmarks/rice-v1](benchmarks/rice-v1/README.md). Model evaluation has not been
 run against it. Source-grounded SQL/CSV verification does not replace independent
 human adjudication or verification against a separate FAOSTAT edition.
+
+
+## Ten-Case Model Campaign
+
+```sh
+faostat-qa golden-campaign benchmarks/rice-v1/golden.json runs/ground-truth-004/source.sqlite runs/new-campaign
+```
+
+Campaign 001 retained all 20 attempts. NL2Context was configuration-blocked by
+4,096-token context limits before flat/HKB could run. Isolated NL2SQL passed 5/10
+cases with reference-selected metadata; this is not an end-to-end score for each
+retriever. See ADR-0001 and docs/evidence/golden-campaign-001/analysis.json.
+Do not silently rerun campaigns or widen budgets. Solver inputs exclude golden
+answers, SQL, values, and observation row IDs.

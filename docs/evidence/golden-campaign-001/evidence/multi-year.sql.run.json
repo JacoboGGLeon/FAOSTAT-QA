@@ -1,0 +1,466 @@
+{
+  "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}",
+  "final": {
+    "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}"
+  },
+  "data": {
+    "action": "query",
+    "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'",
+    "parameters": [
+      "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+      2019,
+      2020
+    ]
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "total_tokens": 1295,
+    "completion_tokens": 127,
+    "prompt_tokens": 1168,
+    "input_tokens": 1168,
+    "output_tokens": 127,
+    "requests": 1,
+    "client_duration_ms": 6104.066,
+    "inference_requests": 1,
+    "tool_calls": 0
+  },
+  "engine": "ollama-runtime",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2SQL_controlled_context",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+      "series_cards": [
+        {
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1"
+        }
+      ],
+      "available_measures": [
+        {
+          "table_code": "GT",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1"
+        },
+        {
+          "table_code": "GT",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3051",
+          "source": "UNFCCC"
+        },
+        {
+          "table_code": "GT",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1"
+        },
+        {
+          "table_code": "GT",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3051",
+          "source": "UNFCCC"
+        },
+        {
+          "table_code": "GT",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1"
+        },
+        {
+          "table_code": "GT",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3051",
+          "source": "UNFCCC"
+        },
+        {
+          "table_code": "QI",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": ""
+        },
+        {
+          "table_code": "QI",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": ""
+        }
+      ]
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-0146e68de6504e1aab32da812ae9d1b6"
+    ],
+    "writes": [
+      "action",
+      "parameters",
+      "sql"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 1,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 2205,
+      "max_lineage_refs": 1
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-fac7d8bf8d4746f4b4a3473c539a0428",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}",
+      "final": {
+        "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}"
+      },
+      "data": {
+        "output": {
+          "action": "query",
+          "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'",
+          "parameters": [
+            "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            2019,
+            2020
+          ]
+        },
+        "result_ref": "run-4df038bad7e443249fde85ebb6f21cbc"
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "total_tokens": 1295,
+        "completion_tokens": 127,
+        "prompt_tokens": 1168,
+        "input_tokens": 1168,
+        "output_tokens": 127,
+        "requests": 1,
+        "client_duration_ms": 6104.066,
+        "inference_requests": 1,
+        "tool_calls": 0
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "actor",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2SQL_controlled_context"
+      },
+      "execution_id": "run-0146e68de6504e1aab32da812ae9d1b6",
+      "parent_execution_id": "run-fac7d8bf8d4746f4b4a3473c539a0428",
+      "children": [
+        {
+          "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}",
+          "final": {
+            "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}"
+          },
+          "data": {
+            "action": "query",
+            "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'",
+            "parameters": [
+              "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+              2019,
+              2020
+            ]
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [],
+          "raw_responses": [],
+          "usage": {
+            "total_tokens": 1295,
+            "completion_tokens": 127,
+            "prompt_tokens": 1168,
+            "input_tokens": 1168,
+            "output_tokens": 127,
+            "requests": 1,
+            "client_duration_ms": 6104.066,
+            "inference_requests": 1,
+            "tool_calls": 0
+          },
+          "engine": "ollama-runtime",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "mode": "default",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "name": "NL2SQL_controlled_context",
+            "kind": "model",
+            "framework": "native"
+          },
+          "execution_id": "run-4df038bad7e443249fde85ebb6f21cbc",
+          "parent_execution_id": "run-0146e68de6504e1aab32da812ae9d1b6",
+          "children": [
+            {
+              "text": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}",
+              "final": {
+                "final_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'\",\n  \"parameters\": [\n    \"9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515\",\n    2019,\n    2020\n  ]\n}"
+              },
+              "data": {
+                "action": "query",
+                "sql": "SELECT row_id FROM observations WHERE series_id = ? AND year IN (?, ?) AND unit = 'kt' AND element_code = '7225'",
+                "parameters": [
+                  "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+                  2019,
+                  2020
+                ]
+              },
+              "ok": true,
+              "messages": [],
+              "tool_events": [],
+              "raw_responses": [],
+              "usage": {
+                "total_tokens": 1295,
+                "completion_tokens": 127,
+                "prompt_tokens": 1168,
+                "input_tokens": 1168,
+                "output_tokens": 127,
+                "requests": 1,
+                "client_duration_ms": 6104.066,
+                "scheduler": {
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 6336.77
+                },
+                "inference_requests": 1,
+                "tool_calls": 0
+              },
+              "engine": "ollama-runtime",
+              "model": "qwen3:4b-instruct-2507-q4_K_M",
+              "mode": "eval",
+              "trace_schema_version": "agentic_systems.trace.v1",
+              "validation": {
+                "ok": true,
+                "issues": []
+              },
+              "errors": [],
+              "meta": {
+                "source_result_type": "ollama.openai_compatible.chat.completions",
+                "runtime_engine": "ollama-runtime",
+                "execution_engine": "ollama-runtime",
+                "contract_repairs": 0,
+                "rejected_tool_calls": [],
+                "framework": "native",
+                "framework_requested": "native",
+                "framework_adapter": "native",
+                "runtime": {
+                  "provider": "ollama-runtime",
+                  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                  "region_name": null,
+                  "endpoint": "http://127.0.0.1:11434/v1",
+                  "metadata": {},
+                  "provider_priority": [
+                    "bedrock-runtime",
+                    "openai-runtime",
+                    "vllm-runtime",
+                    "ollama-runtime"
+                  ],
+                  "allow_python_fallback": false,
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  }
+                },
+                "scheduler": {
+                  "max_turns": 1,
+                  "max_tool_calls": 1,
+                  "timeout_s": 150,
+                  "max_concurrency": 1,
+                  "max_retries": 0,
+                  "backoff_s": 0.0
+                },
+                "scheduler_execution": {
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "attempts": 1,
+                  "retries": 0,
+                  "timed_out": false,
+                  "latency_ms": 6336.77
+                },
+                "framework_config": {
+                  "name": "native",
+                  "agent_kwargs": {},
+                  "run_kwargs": {}
+                },
+                "agent_name": "NL2SQL_controlled_context",
+                "input": {
+                  "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+                  "series_cards": [
+                    {
+                      "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+                      "table_code": "GT",
+                      "area_code": "138",
+                      "area": "Mexico",
+                      "item_code": "5060",
+                      "item": "Rice Cultivation",
+                      "element_code": "7225",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source_code": "3050",
+                      "source": "FAO TIER 1"
+                    }
+                  ],
+                  "available_measures": [
+                    {
+                      "table_code": "GT",
+                      "item": "Rice Cultivation",
+                      "element_code": "7225",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source_code": "3050",
+                      "source": "FAO TIER 1"
+                    },
+                    {
+                      "table_code": "GT",
+                      "item": "Rice Cultivation",
+                      "element_code": "7225",
+                      "element": "Emissions (CH4)",
+                      "unit": "kt",
+                      "source_code": "3051",
+                      "source": "UNFCCC"
+                    },
+                    {
+                      "table_code": "GT",
+                      "item": "Rice Cultivation",
+                      "element_code": "723113",
+                      "element": "Emissions (CO2eq) (AR5)",
+                      "unit": "kt",
+                      "source_code": "3050",
+                      "source": "FAO TIER 1"
+                    },
+                    {
+                      "table_code": "GT",
+                      "item": "Rice Cultivation",
+                      "element_code": "723113",
+                      "element": "Emissions (CO2eq) (AR5)",
+                      "unit": "kt",
+                      "source_code": "3051",
+                      "source": "UNFCCC"
+                    },
+                    {
+                      "table_code": "GT",
+                      "item": "Rice Cultivation",
+                      "element_code": "724413",
+                      "element": "Emissions (CO2eq) from CH4 (AR5)",
+                      "unit": "kt",
+                      "source_code": "3050",
+                      "source": "FAO TIER 1"
+                    },
+                    {
+                      "table_code": "GT",
+                      "item": "Rice Cultivation",
+                      "element_code": "724413",
+                      "element": "Emissions (CO2eq) from CH4 (AR5)",
+                      "unit": "kt",
+                      "source_code": "3051",
+                      "source": "UNFCCC"
+                    },
+                    {
+                      "table_code": "QI",
+                      "item": "Rice",
+                      "element_code": "432",
+                      "element": "Gross Production Index Number (2014-2016 = 100)",
+                      "unit": "",
+                      "source_code": "",
+                      "source": ""
+                    },
+                    {
+                      "table_code": "QI",
+                      "item": "Rice",
+                      "element_code": "434",
+                      "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+                      "unit": "",
+                      "source_code": "",
+                      "source": ""
+                    }
+                  ]
+                },
+                "requested_engine": "ollama-runtime"
+              },
+              "execution_id": "run-86460aa68a51428f86b73fa39b2b6a99",
+              "parent_execution_id": "run-4df038bad7e443249fde85ebb6f21cbc",
+              "children": [],
+              "status": "completed",
+              "interrupts": [],
+              "continuation": null
+            }
+          ],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

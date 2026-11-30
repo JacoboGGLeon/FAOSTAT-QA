@@ -4,7 +4,7 @@ Target SDK: agentic-systems==2.1.9. Reviewed wheel SHA-256:
 `c0e8f7046dd4a839225f2673de8d5cceecef7d8ba7cecbc00bd706fa5311c233`.
 The matching authoring skill is installed in `.agents/skills/agentic-systems`.
 
-20 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
+22 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
 sdist passed twine check.
 
 Local tests cover the synthetic positive comparison, equal SQL/evidence, omitted
@@ -40,3 +40,10 @@ supporting records were reread from original CSVs. No additional model evaluatio
 was run. The initial context-label draft was corrected before the final freeze;
 local draft directories remain preserved. External human adjudication and an
 independent FAOSTAT edition comparison remain pending.
+
+
+The first real ten-case campaign ran with exactly 20 transport attempts. All
+NL2Context calls were rejected for context-window overflow before retrieval;
+flat/HKB accuracy is therefore unavailable. Isolated SQL passed 5/10 cases.
+Original failures and a separate diagnostic analysis are preserved under
+evidence/golden-campaign-001. No corrected campaign has been executed.

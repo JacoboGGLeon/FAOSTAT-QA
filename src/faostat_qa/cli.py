@@ -63,7 +63,23 @@ def main():
     verify.add_argument("reference", type=Path)
     verify.add_argument("gt_zip", type=Path)
     verify.add_argument("qi_zip", type=Path)
+    campaign = sub.add_parser("golden-campaign")
+    campaign.add_argument("reference", type=Path)
+    campaign.add_argument("database", type=Path)
+    campaign.add_argument("destination", type=Path)
+    campaign.add_argument("--project-entities", action="store_true")
+    campaign.add_argument("--context-only", action="store_true")
     args = parser.parse_args()
+    if args.command == "golden-campaign":
+        from .golden_campaign import run_golden_campaign
+
+        print(
+            json.dumps(
+                run_golden_campaign(args.reference, args.database, args.destination),
+                indent=2,
+            )
+        )
+        return
     if args.command == "verify-reference":
         from .reference_validation import verify_ground_truth
 

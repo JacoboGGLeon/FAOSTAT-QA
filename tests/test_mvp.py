@@ -335,3 +335,53 @@ def test_frozen_golden_distinguishes_ambiguity_missing_and_incomplete():
     assert partial["unresolved_measures"] == ["production_volume", "production_value"]
     assert not cases["unavailable-unit"]["expected_series"]
     assert json.loads((root / "verification.json").read_text())["passed"]
+
+
+def test_generated_sql_is_read_only_and_schema_scoped(tmp_path):
+    import sqlite3
+
+    from faostat_qa.golden_campaign import SQLDraft, execute_model_sql
+
+    path = tmp_path / "source.sqlite"
+    with sqlite3.connect(path) as db:
+        db.execute(
+            "CREATE TABLE observations(row_id TEXT,series_id TEXT,year INTEGER,value TEXT)"
+        )
+        db.execute("INSERT INTO observations VALUES ('r1','s1',2020,'5.459100')")
+    assert execute_model_sql(
+        path,
+        SQLDraft(
+            action="query",
+            sql="SELECT row_id FROM observations WHERE series_id=? AND year=?",
+            parameters=["s1", 2020],
+        ),
+    ) == ["r1"]
+    with pytest.raises(sqlite3.DatabaseError):
+        execute_model_sql(
+            path,
+            SQLDraft(action="query", sql="DELETE FROM observations", parameters=[]),
+        )
+    with pytest.raises(sqlite3.DatabaseError):
+        execute_model_sql(
+            path,
+            SQLDraft(
+                action="query", sql="SELECT value FROM observations", parameters=[]
+            ),
+        )
+
+
+def test_catalog_projection_uses_question_not_reference():
+    from faostat_qa.golden_campaign import project_catalog
+
+    catalog = {
+        "areas": [
+            {"area": "Mexico", "area_code": "138"},
+            {"area": "India", "area_code": "100"},
+        ],
+        "measures": [{"element": "CH4"}],
+    }
+    assert project_catalog("Rice emissions in Mexico", catalog)["areas"] == [
+        catalog["areas"][0]
+    ]
+    assert project_catalog("India and Mexico in 2020", catalog) == catalog
+    assert project_catalog("Unknown location", catalog)["areas"] == []

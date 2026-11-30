@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"id\":\"chatcmpl-135\",\"object\":\"chat.completion\",\"created\":1796007009,\"model\":\"qwen3:4b-instruct-2507-q4_K_M\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"action\\\": \\\"query\\\",\\n  \\\"sql\\\": \\\"SELECT row_id FROM observations WHERE series_id = ? AND year = 2020\\\",\\n  \\\"parameters\\\": [\\n    \\\"74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1163,\"prompt_tokens_details\":{\"cached_tokens\":332},\"completion_tokens\":99,\"total_tokens\":1262}}\n"
+}
