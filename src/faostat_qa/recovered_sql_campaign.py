@@ -16,13 +16,13 @@ from .coverage import validate_coverage
 from .golden_campaign import SQLDraft, execute_model_sql
 from .ollama import LANGUAGE_MODEL
 from .sql_binding import (
-    SQLTemplate,
-    bind_sql_parameters,
+    SQLSelectionPlan,
+    compile_sql_selection,
+    selection_plan_schema,
     symbolic_input,
-    template_schema,
 )
 
-INSTRUCTIONS = """Generate SQLite SQL using symbolic parameter references. Return JSON only. Table: observations(row_id TEXT,series_id TEXT,year INTEGER). Select only row_id. Bind filters with ?; parameter_refs gives their order. Every series_ref and year_ref must appear exactly once. Use IN lists for multiple series or years and combine the two filters with AND. Native IDs are bound by a Tool; never invent or copy IDs into SQL. select requires query for every supplied series/year, including absent years; incomplete queries all available series. clarify/unresolved require empty SQL and refs. No row values or reference SQL are provided."""
+INSTRUCTIONS = """Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution."""
 
 
 def declare_generator(payload, runtime):
@@ -31,7 +31,7 @@ def declare_generator(payload, runtime):
         runtime=runtime,
         framework=toolkit.framework("native"),
         instructions=INSTRUCTIONS,
-        contract={"output_schema": template_schema(payload)},
+        contract={"output_schema": selection_plan_schema(payload)},
     )
 
 
@@ -76,7 +76,7 @@ def message_size(payload):
     system = (
         INSTRUCTIONS
         + "\nReturn a JSON object satisfying this JSON Schema: "
-        + json.dumps(template_schema(payload))
+        + json.dumps(selection_plan_schema(payload))
     )
     return len(
         json.dumps(
@@ -171,6 +171,7 @@ def prepare_inputs(reference, database, context_root):
                     case_id=case["case_id"],
                     method=method,
                     payload=payload,
+                    actor_schema=selection_plan_schema(payload),
                     recovered_context=recovered_context,
                     bindings=bindings,
                     context_sha256=filehash(path),
@@ -210,7 +211,7 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
     )
 
     frozen = dict(
-        composition="recovered-context-sql-v2-symbolic-bindings",
+        composition="recovered-context-sql-v3-compiled-selection",
         sdk=toolkit.__version__,
         model=LANGUAGE_MODEL,
         digest=digest,
@@ -218,7 +219,7 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         request_cap=20,
         input_budget_bytes=3300,
         instructions=INSTRUCTIONS,
-        schema_template=SQLTemplate.model_json_schema(),
+        schema_template=SQLSelectionPlan.model_json_schema(),
         binding_implementation_sha256=filehash(
             Path(__file__).with_name("sql_binding.py")
         ),
@@ -227,7 +228,7 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         parent_context_frozen_sha256=filehash(Path(context_root) / "frozen.json"),
         generator_implementation_sha256=filehash(__file__),
         inputs=inputs,
-        scope="Twenty independent common-generator calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers.",
+        scope="Twenty independent common selection-plan actor calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers.",
     )
     (root / "frozen.json").write_text(json.dumps(frozen, indent=2), encoding="utf-8")
     cases = {c["case_id"]: c for c in json.loads(Path(reference).read_text())["cases"]}
@@ -250,21 +251,21 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
             try:
                 if not result.ok:
                     raise ValueError("SQL actor failed; raw evidence retained")
-                template = SQLTemplate.model_validate(result.data)
-                report["template"] = template.model_dump()
-                binding = bind_sql_parameters.run(
+                plan = SQLSelectionPlan.model_validate(result.data)
+                report["plan"] = plan.model_dump()
+                compiled = compile_sql_selection.run(
                     {
-                        "template": template.model_dump(),
+                        "plan": plan.model_dump(),
                         "actor_input": payload,
                         "bindings": entry["bindings"],
                     }
                 )
-                (root / "evidence" / f"{name}.binding.run.json").write_text(
-                    json.dumps(binding.evidence(), indent=2), encoding="utf-8"
+                (root / "evidence" / f"{name}.compiler.run.json").write_text(
+                    json.dumps(compiled.evidence(), indent=2), encoding="utf-8"
                 )
-                if not binding.ok:
-                    raise ValueError("SQL binding Tool rejected the template")
-                draft = SQLDraft.model_validate(binding.data["bound_draft"])
+                if not compiled.ok:
+                    raise ValueError("SQL compiler Tool rejected the selection plan")
+                draft = SQLDraft.model_validate(compiled.data["bound_draft"])
                 report["draft"] = draft.model_dump()
                 observed = execute_scoped(database, draft, entry["recovered_context"])
                 case = cases[entry["case_id"]]

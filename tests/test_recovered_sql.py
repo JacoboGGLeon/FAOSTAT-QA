@@ -203,10 +203,14 @@ def test_scope_check_rejects_omitted_measure_even_if_all_parameters_present(sql_
         execute_scoped(sql_source, draft, recovered)
 
 
+@pytest.mark.parametrize(
+    "resolution,action", [("select", "query"), ("incomplete", "incomplete")]
+)
 @pytest.mark.parametrize("compliant", [True, False])
 def test_actual_sql_actor_wire_hides_native_ids_and_checks_reference_coverage(
-    monkeypatch, compliant
+    monkeypatch, compliant, resolution, action
 ):
+    pytest.importorskip("openai")
     import agentic_systems as toolkit
     import httpx
 
@@ -214,7 +218,7 @@ def test_actual_sql_actor_wire_hides_native_ids_and_checks_reference_coverage(
     from faostat_qa.recovered_sql_campaign import declare_generator
     from faostat_qa.sql_binding import symbolic_input
 
-    recovered = payload(years=[2019, 2020])
+    recovered = payload(resolution=resolution, years=[2019, 2020])
     recovered["series_cards"][0]["series_id"] = "NATIVE_ID_NEVER_IN_PROMPT"
     actor, _ = symbolic_input(recovered)
     requests = []
@@ -226,8 +230,7 @@ def test_actual_sql_actor_wire_hides_native_ids_and_checks_reference_coverage(
         assert len(json.dumps(body["messages"]).encode()) <= 3300
         assert "parameter_refs" in body["messages"][0]["content"]
         content = dict(
-            action="query",
-            sql="SELECT row_id FROM observations WHERE series_id=? AND year IN (?,?)",
+            action=action,
             parameter_refs=["s0", "y0", "y1"] if compliant else ["s0", "y0"],
         )
         return httpx.Response(
@@ -261,3 +264,59 @@ def test_actual_sql_actor_wire_hides_native_ids_and_checks_reference_coverage(
     assert result.ok is compliant and len(requests) == 1
     if not compliant:
         assert "output_schema_mismatch" in json.dumps(result.evidence())
+
+
+@pytest.mark.parametrize(
+    "resolution,series_ids,refs,expected_rows",
+    [
+        ("select", ["s1", "s2"], ["y0", "s1", "s0"], {"r1", "r2"}),
+        ("incomplete", ["s1"], ["y0", "s0"], {"r1"}),
+        ("clarify", ["s1", "s2"], [], set()),
+    ],
+)
+def test_compile_sql_preserves_recovered_evidence(
+    sql_source, resolution, series_ids, refs, expected_rows
+):
+    from faostat_qa.sql_binding import compile_sql_selection, symbolic_input
+
+    recovered = payload(resolution)
+    recovered["series_cards"] = [dict(series_id=key) for key in series_ids]
+    actor, bindings = symbolic_input(recovered)
+    action = "query" if resolution == "select" else resolution
+    result = compile_sql_selection.run(
+        dict(
+            plan=dict(action=action, parameter_refs=refs),
+            actor_input=actor,
+            bindings=bindings,
+        )
+    )
+    assert result.ok and result.check_invariants().ok
+    assert any(
+        e.name == "compile_sql_selection" and e.ok
+        for r in result.walk()
+        for e in r.tool_events
+    )
+    draft = SQLDraft.model_validate(result.data["bound_draft"])
+    assert draft.action == action
+    assert draft.sql.count("?") == len(draft.parameters) == len(refs)
+    assert bool(draft.sql) == bool(refs)
+    assert set(execute_scoped(sql_source, draft, recovered)) == expected_rows
+
+
+def test_compiler_rejects_missing_measure_reference():
+    from faostat_qa.sql_binding import compile_sql_selection, symbolic_input
+
+    recovered = payload()
+    recovered["series_cards"].append(dict(series_id="s2"))
+    actor, bindings = symbolic_input(recovered)
+    result = compile_sql_selection.run(
+        dict(
+            plan=dict(action="query", parameter_refs=["s0", "y0"]),
+            actor_input=actor,
+            bindings=bindings,
+        )
+    )
+    assert not result.ok
+    assert "every recovered series and year exactly once" in json.dumps(
+        result.evidence()
+    )

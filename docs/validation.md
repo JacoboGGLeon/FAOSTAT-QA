@@ -90,3 +90,6 @@ Recovered SQL V2 symbolic binding: 81 offline tests passed; twenty real-context 
 
 
 Recovered SQL V2 live: twenty attempts without retries, flat 8/10 and HKB 8/10. Complete reference lists 20/20; eighteen schema-accepted templates/binding Tool results, ten successful reads and six abstentions. Two multi-context placeholder-arity failures and two partial-evidence empty-SQL schema failures retained. Actual messages max 1,995 bytes; no native IDs exposed. Evidence: recovered-sql-v2-live-001; comparisons are descriptive across profiles.
+
+
+Recovered SQL V3 validates an actor selection plan and compiles parameterized SQL with an Agentic Systems Tool. 87 installed-wheel tests and all 20 offline archived-context checks passed, including replay of the action and references from four V2 failures. Zero inference requests. See docs/evidence/recovered-sql-v3-offline-001.
