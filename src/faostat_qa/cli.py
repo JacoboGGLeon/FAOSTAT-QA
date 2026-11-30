@@ -77,6 +77,11 @@ def main():
     sql_campaign = sub.add_parser("recovered-sql-campaign")
     for name in ("reference", "database", "context_root", "destination"):
         sql_campaign.add_argument(name, type=Path)
+    sql_campaign.add_argument(
+        "--record-rejections",
+        action="store_true",
+        help="Count rejected retrievals in the result without sending them to SQL",
+    )
     args = parser.parse_args()
     if args.command == "recovered-sql-campaign":
         from .recovered_sql_campaign import run_recovered_sql_campaign
@@ -84,7 +89,11 @@ def main():
         print(
             json.dumps(
                 run_recovered_sql_campaign(
-                    args.reference, args.database, args.context_root, args.destination
+                    args.reference,
+                    args.database,
+                    args.context_root,
+                    args.destination,
+                    record_rejections=args.record_rejections,
                 ),
                 indent=2,
             )

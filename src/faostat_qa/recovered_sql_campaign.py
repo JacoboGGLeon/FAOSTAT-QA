@@ -145,7 +145,7 @@ def execute_scoped(database, draft, payload):
     return rows
 
 
-def prepare_inputs(reference, database, context_root):
+def prepare_inputs(reference, database, context_root, *, record_rejections=False):
     context_root = Path(context_root)
     frozen = json.loads((context_root / "frozen.json").read_text())
     if (
@@ -159,9 +159,29 @@ def prepare_inputs(reference, database, context_root):
         for method in method_order(case, "sql"):
             name = f"evidence/{case['case_id']}.{method}.run.json"
             path = context_root / name
-            if filehash(path) != checks[name]:
+            context_hash = filehash(path)
+            if context_hash != checks[name]:
                 raise ValueError("Archived context checksum mismatch")
-            payload = recovered_input(json.loads(path.read_text()))
+            trace = json.loads(path.read_text())
+            if record_rejections and (
+                not trace.get("ok") or not trace["data"].get("model_ok")
+            ):
+                if trace["meta"]["input"]["question"] != case["question"]:
+                    raise ValueError("Question differs from archived recovery")
+                inputs.append(
+                    dict(
+                        case_id=case["case_id"],
+                        method=method,
+                        context_sha256=context_hash,
+                        upstream_rejected=True,
+                        upstream_errors=trace.get("errors", []),
+                        upstream_validation_errors=trace["data"].get(
+                            "validation_errors", []
+                        ),
+                    )
+                )
+                continue
+            payload = recovered_input(trace)
             if payload["question"] != case["question"]:
                 raise ValueError("Question differs from archived recovery")
             recovered_context = payload
@@ -176,7 +196,7 @@ def prepare_inputs(reference, database, context_root):
                     actor_schema=selection_plan_schema(payload),
                     recovered_context=recovered_context,
                     bindings=bindings,
-                    context_sha256=filehash(path),
+                    context_sha256=context_hash,
                     input_sha256=input_hash(payload),
                 )
             )
@@ -185,21 +205,28 @@ def prepare_inputs(reference, database, context_root):
     return inputs
 
 
-def run_recovered_sql_campaign(reference, database, context_root, destination):
+def run_recovered_sql_campaign(
+    reference, database, context_root, destination, *, record_rejections=False
+):
     if toolkit.__version__ != "2.1.9":
         raise ValueError("SDK 2.1.9 required")
-    inputs = prepare_inputs(reference, database, context_root)
+    inputs = prepare_inputs(
+        reference, database, context_root, record_rejections=record_rejections
+    )
+    request_cap = sum(not entry.get("upstream_rejected") for entry in inputs)
     root = Path(destination)
     root.mkdir(parents=True, exist_ok=False)
     (root / "evidence").mkdir()
     profile = json.loads(Path("configs/ollama.adapter.verified.json").read_text())
-    with urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as response:
-        inventory = json.load(response)
-    digest = next(
-        m["digest"] for m in inventory["models"] if m["name"] == LANGUAGE_MODEL
-    )
-    if digest != profile["digest"]:
-        raise ValueError("Pinned model changed")
+    digest = profile["digest"]
+    if request_cap:
+        with urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as response:
+            inventory = json.load(response)
+        actual = next(
+            m["digest"] for m in inventory["models"] if m["name"] == LANGUAGE_MODEL
+        )
+        if digest != actual:
+            raise ValueError("Pinned model changed")
     runtime = toolkit.runtime(
         provider="ollama-runtime",
         model=LANGUAGE_MODEL,
@@ -218,7 +245,8 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         model=LANGUAGE_MODEL,
         digest=digest,
         runtime=runtime.model_dump(),
-        request_cap=20,
+        request_cap=request_cap,
+        record_rejections=record_rejections,
         input_budget_bytes=3300,
         instructions=INSTRUCTIONS,
         schema_template=SQLSelectionPlan.model_json_schema(),
@@ -230,83 +258,108 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         parent_context_frozen_sha256=filehash(Path(context_root) / "frozen.json"),
         generator_implementation_sha256=filehash(__file__),
         inputs=inputs,
-        scope="Twenty independent common selection-plan actor calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers.",
+        scope="Common V3 actor over accepted archived contexts. Recorded upstream rejections receive no SQL call and count as failed cases.",
     )
     (root / "frozen.json").write_text(json.dumps(frozen, indent=2), encoding="utf-8")
     cases = {c["case_id"]: c for c in json.loads(Path(reference).read_text())["cases"]}
     reports = []
-    with metered_transport(root, cap=20, max_message_bytes=3300):
+    with metered_transport(root, cap=request_cap, max_message_bytes=3300):
         for entry in inputs:
-            name = f"{entry['case_id']}.{entry['method']}"
-            payload = entry["payload"]
-            started = time.perf_counter()
-            result = declare_generator(payload, runtime).run(payload, timeout_s=150)
-            (root / "evidence" / f"{name}.run.json").write_text(
-                json.dumps(result.evidence(), indent=2), encoding="utf-8"
-            )
-            report = dict(
-                case_id=entry["case_id"],
-                method=entry["method"],
-                passed=False,
-                model_ok=result.ok,
-                input_sha256=entry["input_sha256"],
-            )
-            try:
-                if not result.ok:
-                    raise ValueError("SQL actor failed; raw evidence retained")
-                plan = SQLSelectionPlan.model_validate(result.data)
-                report["plan"] = plan.model_dump()
-                compiled = compile_sql_selection.run(
-                    {
-                        "plan": plan.model_dump(),
-                        "actor_input": payload,
-                        "bindings": entry["bindings"],
-                    }
+            if entry.get("upstream_rejected"):
+                report = dict(
+                    case_id=entry["case_id"],
+                    method=entry["method"],
+                    passed=False,
+                    sql_status="upstream_rejected",
+                    elapsed_ms=None,
+                    model_ok=None,
+                    context_sha256=entry["context_sha256"],
+                    upstream_errors=entry["upstream_errors"],
+                    upstream_validation_errors=entry["upstream_validation_errors"],
                 )
-                (root / "evidence" / f"{name}.compiler.run.json").write_text(
-                    json.dumps(compiled.evidence(), indent=2), encoding="utf-8"
+            else:
+                name = f"{entry['case_id']}.{entry['method']}"
+                payload = entry["payload"]
+                started = time.perf_counter()
+                result = declare_generator(payload, runtime).run(payload, timeout_s=150)
+                (root / "evidence" / f"{name}.run.json").write_text(
+                    json.dumps(result.evidence(), indent=2), encoding="utf-8"
                 )
-                if not compiled.ok:
-                    raise ValueError("SQL compiler Tool rejected the selection plan")
-                draft = SQLDraft.model_validate(compiled.data["bound_draft"])
-                report["draft"] = draft.model_dump()
-                observed = execute_scoped(database, draft, entry["recovered_context"])
-                case = cases[entry["case_id"]]
-                expected_action = {
-                    "answer": "query",
-                    "missing_observation": "query",
-                    "unresolved_series": "unresolved",
-                    "clarify": "clarify",
-                    "incomplete": "incomplete",
-                }[case["expected_action"]]
-                metrics = dict(
-                    action_exact=draft.action == expected_action,
-                    rows_exact=Counter(observed)
-                    == Counter(r["row_id"] for r in case["expected_rows"]),
-                    scope_valid=True,
+                report = dict(
+                    case_id=entry["case_id"],
+                    method=entry["method"],
+                    passed=False,
+                    model_ok=result.ok,
+                    sql_status="attempted",
+                    input_sha256=entry["input_sha256"],
                 )
-                report.update(
-                    passed=all(metrics.values()), metrics=metrics, row_ids=observed
-                )
-            except Exception as exc:
-                report["error"] = str(exc)
-            report["elapsed_ms"] = (time.perf_counter() - started) * 1000
+                try:
+                    if not result.ok:
+                        raise ValueError("SQL actor failed; raw evidence retained")
+                    plan = SQLSelectionPlan.model_validate(result.data)
+                    report["plan"] = plan.model_dump()
+                    compiled = compile_sql_selection.run(
+                        {
+                            "plan": plan.model_dump(),
+                            "actor_input": payload,
+                            "bindings": entry["bindings"],
+                        }
+                    )
+                    (root / "evidence" / f"{name}.compiler.run.json").write_text(
+                        json.dumps(compiled.evidence(), indent=2), encoding="utf-8"
+                    )
+                    if not compiled.ok:
+                        raise ValueError(
+                            "SQL compiler Tool rejected the selection plan"
+                        )
+                    draft = SQLDraft.model_validate(compiled.data["bound_draft"])
+                    report["draft"] = draft.model_dump()
+                    observed = execute_scoped(
+                        database, draft, entry["recovered_context"]
+                    )
+                    case = cases[entry["case_id"]]
+                    expected_action = {
+                        "answer": "query",
+                        "missing_observation": "query",
+                        "unresolved_series": "unresolved",
+                        "clarify": "clarify",
+                        "incomplete": "incomplete",
+                    }[case["expected_action"]]
+                    metrics = dict(
+                        action_exact=draft.action == expected_action,
+                        rows_exact=Counter(observed)
+                        == Counter(r["row_id"] for r in case["expected_rows"]),
+                        scope_valid=True,
+                    )
+                    report.update(
+                        passed=all(metrics.values()), metrics=metrics, row_ids=observed
+                    )
+                except Exception as exc:
+                    report["error"] = str(exc)
+                report["elapsed_ms"] = (time.perf_counter() - started) * 1000
             reports.append(report)
             (root / "results.json").write_text(
                 json.dumps(reports, indent=2), encoding="utf-8"
             )
-    with closing(sqlite3.connect(root / "budget.sqlite")) as db:
-        attempts = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+    attempts = 0
+    if (root / "budget.sqlite").exists():
+        with closing(sqlite3.connect(root / "budget.sqlite")) as db:
+            attempts = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
     pairs = [
-        inputs[i]["input_sha256"] == inputs[i + 1]["input_sha256"]
-        for i in range(0, 20, 2)
+        (first, second)
+        for first, second in zip(inputs[::2], inputs[1::2])
+        if "input_sha256" in first and "input_sha256" in second
     ]
     summary = dict(
         attempts=attempts,
         results=len(reports),
         flat_passed=sum(r["passed"] for r in reports if r["method"] == "flat"),
         hkb_passed=sum(r["passed"] for r in reports if r["method"] == "hkb"),
-        identical_input_pairs=sum(pairs),
+        identical_input_pairs=sum(
+            a["input_sha256"] == b["input_sha256"] for a, b in pairs
+        ),
+        eligible_pairs=len(pairs),
+        upstream_rejections=len(inputs) - request_cap,
         new_recovery_calls=0,
     )
     (root / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

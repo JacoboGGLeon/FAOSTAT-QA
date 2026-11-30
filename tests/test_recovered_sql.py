@@ -120,7 +120,10 @@ def test_clarification_cannot_execute_sql(sql_source):
         )
 
 
-def test_recovered_sql_cli_forwards_without_inference(monkeypatch, capsys):
+@pytest.mark.parametrize("record_rejections", [False, True])
+def test_recovered_sql_cli_forwards_without_inference(
+    monkeypatch, capsys, record_rejections
+):
     import sys
 
     import faostat_qa.recovered_sql_campaign as campaign
@@ -130,7 +133,7 @@ def test_recovered_sql_cli_forwards_without_inference(monkeypatch, capsys):
     monkeypatch.setattr(
         campaign,
         "run_recovered_sql_campaign",
-        lambda *args: calls.append(args) or {"attempts": 20},
+        lambda *args, **kwargs: calls.append((args, kwargs)) or {"attempts": 20},
     )
     monkeypatch.setattr(
         sys,
@@ -142,10 +145,16 @@ def test_recovered_sql_cli_forwards_without_inference(monkeypatch, capsys):
             "source",
             "contexts",
             "new-dir",
+            *(["--record-rejections"] if record_rejections else []),
         ],
     )
     main()
-    assert calls == [(Path("gold"), Path("source"), Path("contexts"), Path("new-dir"))]
+    assert calls == [
+        (
+            (Path("gold"), Path("source"), Path("contexts"), Path("new-dir")),
+            {"record_rejections": record_rejections},
+        )
+    ]
     assert "20" in capsys.readouterr().out
 
 
@@ -320,3 +329,74 @@ def test_compiler_rejects_missing_measure_reference():
     assert "every recovered series and year exactly once" in json.dumps(
         result.evidence()
     )
+
+
+def test_upstream_rejections_keep_their_slot_and_consume_no_sql_attempt(tmp_path):
+    from faostat_qa.recovered_sql_campaign import (
+        filehash,
+        prepare_inputs,
+        run_recovered_sql_campaign,
+    )
+
+    # Use a real graph rejection to exercise the archived RunResult contract.
+    archive = (
+        Path(__file__).resolve().parents[1]
+        / "docs/evidence/rice-expanded-v1-offline-001"
+    )
+    rejected = archive / "evidence/brazil-three-tables.hkb.context.run.json"
+    trace = json.loads(rejected.read_text())
+    question = trace["meta"]["input"]["question"]
+    database = tmp_path / "source.sqlite"
+    database.touch()
+    reference = tmp_path / "reference.json"
+    cases = [
+        dict(case_id=f"case-{i}", question=question, sql_order=["hkb", "flat"])
+        for i in range(10)
+    ]
+    reference.write_text(json.dumps({"cases": cases}))
+    context = tmp_path / "context"
+    (context / "evidence").mkdir(parents=True)
+    (context / "frozen.json").write_text(
+        json.dumps(
+            {
+                "reference_sha256": filehash(reference),
+                "source_sha256": filehash(database),
+            }
+        )
+    )
+    paths = [
+        context / "evidence" / f"{case['case_id']}.{method}.run.json"
+        for case in cases
+        for method in case["sql_order"]
+    ]
+    for path in paths:
+        path.write_bytes(rejected.read_bytes())
+    (context / "checksums.json").write_text(
+        json.dumps(
+            {path.relative_to(context).as_posix(): filehash(path) for path in paths}
+        )
+    )
+    with pytest.raises(ValueError, match="Recovered context was not accepted"):
+        prepare_inputs(reference, database, context)
+    entries = prepare_inputs(reference, database, context, record_rejections=True)
+    assert len(entries) == 20 and entries[0]["method"] == "hkb"
+    assert all(
+        entry["upstream_rejected"] and "payload" not in entry for entry in entries
+    )
+    # Test suite socket guard also proves that the runner skips Ollama inventory here.
+    destination = tmp_path / "sql"
+    summary = run_recovered_sql_campaign(
+        reference, database, context, destination, record_rejections=True
+    )
+    assert summary["attempts"] == summary["flat_passed"] == summary["hkb_passed"] == 0
+    assert summary["results"] == summary["upstream_rejections"] == 20
+    results = json.loads((destination / "results.json").read_text())
+    assert all(
+        r["sql_status"] == "upstream_rejected" and r["elapsed_ms"] is None
+        for r in results
+    )
+    assert not list((destination / "evidence").iterdir())
+
+    paths[0].write_text("{}")
+    with pytest.raises(ValueError, match="checksum"):
+        prepare_inputs(reference, database, context, record_rejections=True)
