@@ -1,11 +1,12 @@
 {
   "agentic_systems": "2.1.9",
   "endpoint": "http://127.0.0.1:11434",
-  "language_model": "qwen3:4b",
+  "language_model": "qwen3:4b-instruct-2507-q4_K_M",
   "embedding_model": "qwen3-embedding:0.6b",
   "framework": "native",
   "live_inference_enabled": false,
   "request_cap": 0,
   "max_concurrency": 1,
-  "note": "Recommendation, not a validated live profile. Freeze model digests and obtain a request budget before inference."
+  "note": "Selected for initial local smoke tests. Record model digests and set a persistent request budget before inference.",
+  "output_language": "en-US"
 }

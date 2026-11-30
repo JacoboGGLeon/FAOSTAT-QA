@@ -100,7 +100,8 @@ def test_conflict_retained(fixture, tmp_path):
 
 
 def test_ollama_declares_without_inference():
-    agent = declare_language_agent("qwen3:4b")
+    agent = declare_language_agent()
+    assert agent.runtime.model == "qwen3:4b-instruct-2507-q4_K_M"
     assert agent.runtime.provider == "ollama-runtime"
     with pytest.raises(ValueError):
         declare_language_agent("qwen3.5:cloud")

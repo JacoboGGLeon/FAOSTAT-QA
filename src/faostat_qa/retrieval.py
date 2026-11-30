@@ -12,7 +12,7 @@ class FlatRetriever:
         self.cards = cards
 
     def pool(self, measure):
-        return self.cards, ("flat catalogue",)
+        return self.cards, ("flat catalog",)
 
     def retrieve(self, query: QuerySpec) -> Retrieval:
         selections = []

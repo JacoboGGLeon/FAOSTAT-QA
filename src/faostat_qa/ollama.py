@@ -12,6 +12,9 @@ from urllib.request import Request, urlopen
 
 import agentic_systems as toolkit
 
+LANGUAGE_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
+EMBEDDING_MODEL = "qwen3-embedding:0.6b"
+
 
 def local_endpoint(endpoint: str):
     parsed = urlparse(endpoint)
@@ -29,7 +32,9 @@ def local_endpoint(endpoint: str):
     return endpoint.rstrip("/")
 
 
-def declare_language_agent(model: str, endpoint="http://127.0.0.1:11434", skills=()):
+def declare_language_agent(
+    model: str = LANGUAGE_MODEL, endpoint="http://127.0.0.1:11434", skills=()
+):
     """Declaration only. Live execution needs a separately approved, metered campaign."""
     if "cloud" in model.casefold():
         raise ValueError("A local model tag is required")
@@ -49,7 +54,7 @@ def declare_language_agent(model: str, endpoint="http://127.0.0.1:11434", skills
         ),
         framework=toolkit.framework("native"),
         skills=skills,
-        instructions="Return structured tabular query specifications. Preserve source codes and units. Do not invent observations.",
+        instructions="Write explanations and user-facing output in American English (en-US). Return structured tabular query specifications. Preserve source codes and units. Do not invent observations.",
     )
 
 

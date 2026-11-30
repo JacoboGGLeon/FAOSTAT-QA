@@ -11,11 +11,14 @@ question + frozen QuerySpec -> NL2Context [flat | HKB]
                            -> SQLite -> answer with source evidence
 ```
 
+Project-authored text and model explanations use **American English (en-US)**.
+Original source evidence retains its published language and spelling.
+
 ## Current alpha
 
 - Agentic Systems **2.1.9**, with its matching bundled authoring skill.
 - Typed QuerySpec, Retriever, ObservationStore and BenchmarkCase contracts.
-- Flat catalogue and HKB context-first retrieval over exactly the same cards.
+- Flat catalog and HKB context-first retrieval over exactly the same cards.
 - Exact measure matching plus entity, context, unit and source filters. This
   initial profile does not yet implement BM25, dense ranking or natural-language
   QuerySpec generation; context restrictions are frozen benchmark inputs.
@@ -56,8 +59,9 @@ belongs outside solver Context. Existing database destinations are not overwritt
 
 ## Ollama and model selection
 
-Start with `qwen3-embedding:0.6b` for embeddings and `qwen3:4b` for language.
-A locally installed Qwen3 4B Instruct quantization can also be selected explicitly.
+The selected initial profile uses `qwen3-embedding:0.6b` for embeddings and
+`qwen3:4b-instruct-2507-q4_K_M` for language. The language tag already exists on
+the development machine; other machines need the same artifact/tag.
 See [model options](docs/models.md) and [the example profile](configs/ollama.local.json).
 Model file sizes are not peak VRAM requirements. Freeze digests, prompt versions,
 context limits and a persistent request budget before a live campaign.
