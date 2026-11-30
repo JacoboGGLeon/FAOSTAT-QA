@@ -94,7 +94,6 @@ def test_tools_precede_bounded_model_projection(catalog, method):
             "action": "select",
             "selected_ids": ["c0"],
             "ambiguity_ids": [],
-            "years": [2020],
             "unsupported": [],
         }
 
@@ -133,7 +132,6 @@ def test_out_of_packet_selection_is_rejected(catalog):
             "action": "select",
             "selected_ids": ["invented"],
             "ambiguity_ids": [],
-            "years": [2020],
             "unsupported": [],
         }
 
@@ -161,7 +159,6 @@ def test_actual_sdk_wire_contains_only_bounded_payload(catalog, monkeypatch):
             "action": "select",
             "selected_ids": ["c0"],
             "ambiguity_ids": [],
-            "years": [2020],
             "unsupported": [],
         }
         return httpx.Response(
@@ -305,7 +302,6 @@ def test_packing_preserves_multicountry_candidates(catalog, method):
             action="select",
             selected_ids=["c0"],
             ambiguity_ids=[],
-            years=[2020],
             unsupported=[],
         )
 
@@ -315,3 +311,53 @@ def test_packing_preserves_multicountry_candidates(catalog, method):
     assert result.ok and result.data["model_ok"]
     found = {c["series_id"] for c in result.data["retrieval_evidence"]["candidates"]}
     assert found == set(result.data["packet"]["mapping"].values())
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Mexico rice latest",
+        "Mexico rice since 2020",
+        "Mexico rice 2020 to 2021",
+        "Mexico rice 2100",
+        "Mexico rice 2020.5",
+    ],
+)
+def test_unsupported_temporal_scope_rejected(question):
+    from faostat_qa.catalog_context import requested_years
+
+    with pytest.raises(ValueError):
+        requested_years(question)
+
+
+@pytest.mark.parametrize("method", ["flat", "hkb"])
+def test_years_owned_by_tool_not_actor(catalog, method):
+    from faostat_qa.catalog_context import decision_schema
+
+    assert "years" not in decision_schema()["properties"]
+    result = build_nl2context(
+        method,
+        catalog,
+        lambda p: dict(
+            action="select", selected_ids=["c0"], ambiguity_ids=[], unsupported=[]
+        ),
+    ).run({"question": "Mexico CH4 in 2019 and 2020"}, timeout_s=20)
+    assert result.ok and result.data["model_ok"]
+    assert result.data["decision"]["years"] == [2019, 2020]
+    assert "years" not in result.data["actor_decision"]
+    assert result.data["temporal_scope"]["source"] == "question"
+
+
+def test_actor_cannot_override_tool_years(catalog):
+    result = build_nl2context(
+        "flat",
+        catalog,
+        lambda p: dict(
+            action="select",
+            selected_ids=["c0"],
+            ambiguity_ids=[],
+            unsupported=[],
+            years=[1999],
+        ),
+    ).run({"question": "Mexico CH4 in 2020"}, timeout_s=20)
+    assert not result.ok

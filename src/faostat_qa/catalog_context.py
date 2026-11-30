@@ -212,18 +212,21 @@ class Catalog:
         }
 
 
-class CandidateDecision(BaseModel):
+class SelectionDecision(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     action: Literal["select", "clarify", "unresolved", "incomplete"]
     selected_ids: list[str]
     ambiguity_ids: list[str]
-    years: list[int]
     unsupported: list[str]
+
+
+class CandidateDecision(SelectionDecision):
+    years: list[int]
 
 
 def decision_schema():
     """Drop display-only schema titles without weakening validation."""
-    schema = CandidateDecision.model_json_schema()
+    schema = SelectionDecision.model_json_schema()
 
     def strip(value):
         if isinstance(value, dict):
@@ -235,19 +238,23 @@ def decision_schema():
     return strip(schema)
 
 
-INSTRUCTIONS = """JSON only; supplied IDs only. Rows encode arrays in column order. Preserve requested countries, measures, years, source and unit; exclude index-base years. select: IDs/years, no alternatives. clarify: competing alternatives only. incomplete: available IDs plus unsupported measures. unresolved: no IDs. Missing observations do not invalidate identity. Truncation does not prove absence."""
+INSTRUCTIONS = """JSON only; supplied IDs only. Rows encode arrays in column order. Select requested countries, measures, source and unit. Observation years are owned by the temporal Tool; do not output years. select: IDs, no alternatives. clarify: competing alternatives only. incomplete: available IDs plus unsupported measures. unresolved: no IDs. Missing observations do not invalidate identity. Truncation does not prove absence."""
 
 
 def requested_years(question):
-    """Explicit year profile; exclude labeled index bases, reject implicit dates."""
-    text = re.sub(r"\(\d{4}-\d{4}\s*=\s*100\)", "", question)
+    """Explicit annual scope only; never infer observation availability."""
+    text = re.sub(r"\(\s*\d{4}\s*[-\u2013\u2014]\s*\d{4}\s*=\s*100\s*\)", "", question)
     if re.search(
-        r"\b\d{4}\s*[-ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ]\s*\d{4}\b", text
+        r"\b\d{4}\s*(?:[-\u2013\u2014]|to|through)\s*\d{4}\b|\b(?:from|between)\s+\d{4}\b|\b(?:latest|last|current|since|before|after|until)\b",
+        text,
+        re.I,
     ):
-        raise ValueError("Year ranges require an explicit temporal parser")
-    years = sorted(set(map(int, re.findall(r"\b(?:18|19|20)\d{2}\b", text))))
-    if not years:
-        raise ValueError("Explicit observation years required")
+        raise ValueError(
+            "Implicit dates and ranges require an explicit temporal parser"
+        )
+    years = sorted(set(map(int, re.findall(r"(?<![\w.])\d{4}(?![\w.])", text))))
+    if not years or any(y < 1800 or y > 2099 for y in years):
+        raise ValueError("Explicit observation years in 1800-2099 required")
     return years
 
 
@@ -353,6 +360,8 @@ class ContextState(BaseModel):
     model_evidence: dict | None = None
     selected_series: list[str] = Field(default_factory=list)
     retrieval_evidence: dict | None = None
+    temporal_scope: dict | None = None
+    actor_decision: dict | None = None
     validation_errors: list[str] = Field(default_factory=list)
 
 
@@ -407,11 +416,17 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
 
     @toolkit.tool(input_schema=PackInput)
     def compact_candidates(request: PackInput) -> dict:
+        years = requested_years(request.question)
         packet = pack_candidates(
             request.question,
             records[request.retrieval["handle"]],
             max_input_bytes=max_input_bytes,
         )
+        packet["temporal_scope"] = {
+            "years": years,
+            "owner": "explicit-year-tool-v1",
+            "source": "question",
+        }
         return {
             "packet": {"handle": retain(packet), "count": packet["candidates_included"]}
         }
@@ -458,7 +473,7 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
                 + json.dumps(context.to_dict())
             )
         system += "\nReturn a JSON object satisfying this JSON Schema: " + json.dumps(
-            CandidateDecision.model_json_schema()
+            decision_schema()
         )
 
         def wire_size():
@@ -484,7 +499,9 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
         packet["candidates_included"] = len(packet["payload"]["rows"])
         # Explicit projection is mandatory: never hand the actor the parent graph state.
         if decision_runner is not None:
-            decision = CandidateDecision.model_validate(decision_runner(model_input))
+            actor_decision = SelectionDecision.model_validate(
+                decision_runner(model_input)
+            )
             evidence = {"profile": "offline fixture"}
         else:
             result = selector.run(model_input)
@@ -497,14 +514,19 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
                     "packet": packet,
                     "retrieval_evidence": records.pop(state.retrieval["handle"]),
                 }
-            decision = CandidateDecision.model_validate(result.data)
+            actor_decision = SelectionDecision.model_validate(result.data)
         records.pop(state.packet["handle"], None)
+        decision = CandidateDecision(
+            **actor_decision.model_dump(), years=packet["temporal_scope"]["years"]
+        )
         try:
             decision = validate_decision(state.question, decision, packet["mapping"])
         except ValueError as exc:
             return {
                 "model_ok": False,
                 "decision": decision.model_dump(),
+                "actor_decision": actor_decision.model_dump(),
+                "temporal_scope": packet["temporal_scope"],
                 "packet": packet,
                 "retrieval_evidence": records.pop(state.retrieval["handle"]),
                 "model_evidence": evidence,
@@ -515,6 +537,8 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
             "packet": packet,
             "retrieval_evidence": records.pop(state.retrieval["handle"]),
             "decision": decision.model_dump(),
+            "actor_decision": actor_decision.model_dump(),
+            "temporal_scope": packet["temporal_scope"],
             "model_ok": True,
             "model_evidence": evidence,
             "selected_series": [packet["mapping"][i] for i in decision.selected_ids],

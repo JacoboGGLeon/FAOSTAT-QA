@@ -1,0 +1,750 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+    "context_selection": {
+      "contexts": [
+        "QI"
+      ],
+      "context_truncated": false,
+      "examined_contexts": 2,
+      "scores": {
+        "GT": 0,
+        "QI": 6
+      }
+    },
+    "retrieval": {
+      "handle": "068368c5e81d44eda3660a0abced5093",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+          "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+        ],
+        "truncated": false
+      },
+      "mapping": {
+        "c0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "c1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af"
+      },
+      "input_bytes_upper_bound": 2444,
+      "input_budget_bytes": 3300,
+      "candidates_included": 2,
+      "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -9.767087594731361
+        },
+        {
+          "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "score": -9.204282016980285
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "138",
+          "area": "Mexico"
+        }
+      ],
+      "truncated": false,
+      "examined": 2,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"100\" OR \"2014\" OR \"2016\" OR \"2020\" OR \"gross\" OR \"index\" OR \"mexico\" OR \"production\" OR \"s\"",
+        "area_codes": [
+          "138"
+        ],
+        "contexts": [
+          "QI"
+        ],
+        "candidate_limit": 8
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "unresolved",
+      "selected_ids": [],
+      "ambiguity_ids": [],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 0,
+    "tool_calls": 3
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_hkb",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-19827a0a7744459488e5bd94dc4f3689",
+      "run-4be49649089a4c5491829ace7076902a",
+      "run-02c7e731ad4146ac8cb92a21bcdf5611",
+      "run-5b6a70221c10482eb2b71954b7c9a0de"
+    ],
+    "writes": [
+      "actor_decision",
+      "context_selection",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 4,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 2698,
+      "max_lineage_refs": 4
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-afa77e21650449debd3d6d54b424c45d",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 2,
+          "scores": {
+            "GT": 0,
+            "QI": 6
+          }
+        }
+      },
+      "data": {
+        "context_selection": {
+          "contexts": [
+            "QI"
+          ],
+          "context_truncated": false,
+          "examined_contexts": 2,
+          "scores": {
+            "GT": 0,
+            "QI": 6
+          }
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_l3_contexts",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-19827a0a7744459488e5bd94dc4f3689",
+      "parent_execution_id": "run-afa77e21650449debd3d6d54b424c45d",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 6
+              }
+            }
+          },
+          "data": {
+            "context_selection": {
+              "contexts": [
+                "QI"
+              ],
+              "context_truncated": false,
+              "examined_contexts": 2,
+              "scores": {
+                "GT": 0,
+                "QI": 6
+              }
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-356065c748dc4a338b3c802c83deea67",
+              "name": "select_l3_contexts",
+              "input": {
+                "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?"
+              },
+              "output": {
+                "data": {
+                  "context_selection": {
+                    "contexts": [
+                      "QI"
+                    ],
+                    "context_truncated": false,
+                    "examined_contexts": 2,
+                    "scores": {
+                      "GT": 0,
+                      "QI": 6
+                    }
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?"
+            },
+            "tool_input": {
+              "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?"
+            },
+            "name": "select_l3_contexts",
+            "kind": "tool"
+          },
+          "execution_id": "run-dbcf9636a805456cb2cea53c90a0a6f2",
+          "parent_execution_id": "run-19827a0a7744459488e5bd94dc4f3689",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "068368c5e81d44eda3660a0abced5093",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "068368c5e81d44eda3660a0abced5093",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_l2_series",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-4be49649089a4c5491829ace7076902a",
+      "parent_execution_id": "run-afa77e21650449debd3d6d54b424c45d",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "068368c5e81d44eda3660a0abced5093",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "068368c5e81d44eda3660a0abced5093",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-eb5c25dd810f4e56b89deeab527a5d08",
+              "name": "search_l2_series",
+              "input": {
+                "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+                "context_selection": {
+                  "contexts": [
+                    "QI"
+                  ],
+                  "context_truncated": false,
+                  "examined_contexts": 2,
+                  "scores": {
+                    "GT": 0,
+                    "QI": 6
+                  }
+                }
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "068368c5e81d44eda3660a0abced5093",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 2,
+                "scores": {
+                  "GT": 0,
+                  "QI": 6
+                }
+              }
+            },
+            "tool_input": {
+              "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+              "context_selection": {
+                "contexts": [
+                  "QI"
+                ],
+                "context_truncated": false,
+                "examined_contexts": 2,
+                "scores": {
+                  "GT": 0,
+                  "QI": 6
+                }
+              }
+            },
+            "name": "search_l2_series",
+            "kind": "tool"
+          },
+          "execution_id": "run-d251f74d356f4145b0209f946f7d1174",
+          "parent_execution_id": "run-4be49649089a4c5491829ace7076902a",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "0814f6c1689c43528186ec5649ecab04",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "0814f6c1689c43528186ec5649ecab04",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-02c7e731ad4146ac8cb92a21bcdf5611",
+      "parent_execution_id": "run-afa77e21650449debd3d6d54b424c45d",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "0814f6c1689c43528186ec5649ecab04",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "0814f6c1689c43528186ec5649ecab04",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-cc7ca97b3e7a45aea0659fe3d7b1aacc",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+                "retrieval": {
+                  "handle": "068368c5e81d44eda3660a0abced5093",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "0814f6c1689c43528186ec5649ecab04",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+              "retrieval": {
+                "handle": "068368c5e81d44eda3660a0abced5093",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+              "retrieval": {
+                "handle": "068368c5e81d44eda3660a0abced5093",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-a76e62a1e7b449cd8269d0b14a764af6",
+          "parent_execution_id": "run-02c7e731ad4146ac8cb92a21bcdf5611",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"QI\",\"Mexico\",\"Rice\",\"Gross Production Index Number (2014-2016 = 100)\",\"\",\"\"]",
+              "[\"c1\",\"QI\",\"Mexico\",\"Rice\",\"Gross per capita Production Index Number (2014-2016 = 100)\",\"\",\"\"]"
+            ],
+            "truncated": false
+          },
+          "mapping": {
+            "c0": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "c1": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af"
+          },
+          "input_bytes_upper_bound": 2444,
+          "input_budget_bytes": 3300,
+          "candidates_included": 2,
+          "schema_sha256": "b82c05f919cba77d0a0310c1005aa06d0acf45afaf57b056e2d7da31dee4d29d",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "432",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -9.767087594731361
+            },
+            {
+              "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+              "table_code": "QI",
+              "area_code": "138",
+              "area": "Mexico",
+              "item": "Rice",
+              "element_code": "434",
+              "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source_code": "",
+              "source": "",
+              "score": -9.204282016980285
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "138",
+              "area": "Mexico"
+            }
+          ],
+          "truncated": false,
+          "examined": 2,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"100\" OR \"2014\" OR \"2016\" OR \"2020\" OR \"gross\" OR \"index\" OR \"mexico\" OR \"production\" OR \"s\"",
+            "area_codes": [
+              "138"
+            ],
+            "contexts": [
+              "QI"
+            ],
+            "candidate_limit": 8
+          }
+        },
+        "decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "unresolved",
+          "selected_ids": [],
+          "ambiguity_ids": [],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-5b6a70221c10482eb2b71954b7c9a0de",
+      "parent_execution_id": "run-afa77e21650449debd3d6d54b424c45d",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

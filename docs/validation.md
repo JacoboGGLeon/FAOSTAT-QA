@@ -63,3 +63,6 @@ Tool-first v2: 37 offline tests passed. All twenty real-catalog fixture runs ret
 
 
 Corrected live v2 campaign: 20 attempts, flat 2/10 and HKB 1/10 full acceptance. Every required identity retained in 20/20 packets. Fourteen year-validation failures and one inconsistent select decision; five semantically valid decisions. Comparison is descriptive across changed profiles. Evidence: tool-first-v2-live-001; see ADR.
+
+
+V3 temporal ownership: 45 offline tests and twenty real-catalog fixture traversals passed, maximum 3,020 message bytes. Years are Tool-produced, not model-extracted. No new inference. Evidence: temporal-owner-offline-001.

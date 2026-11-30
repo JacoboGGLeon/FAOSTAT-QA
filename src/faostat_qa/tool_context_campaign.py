@@ -56,7 +56,7 @@ def run_tool_context_campaign(
     build_catalog(database, root / "catalog.sqlite")
     catalog = Catalog(root / "catalog.sqlite", max_candidates=max_candidates)
     frozen = {
-        "composition": "tool-first-v2-offline-validated",
+        "composition": "tool-first-v3-tool-owned-years",
         "sdk": "2.1.9",
         "provider": "ollama-runtime",
         "framework": "native",
@@ -74,6 +74,7 @@ def run_tool_context_campaign(
         "concurrency": 1,
         "instructions": INSTRUCTIONS,
         "schema": decision_schema(),
+        "temporal_owner": "explicit-year-tool-v1; not model extraction",
         "scope": "Independent question -> flat catalog Tool or L3/L2 Tools -> compact payload -> model selection. Metadata FTS5 profile; no embeddings or NL2SQL calls.",
     }
     (root / "frozen.json").write_text(json.dumps(frozen, indent=2), encoding="utf-8")
