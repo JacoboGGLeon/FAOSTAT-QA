@@ -29,7 +29,9 @@ def build():
     if checksums[SOURCE.name] != source_hash:
         raise ValueError("Unexpected source snapshot hash")
     cases = []
-    with closing(sqlite3.connect(SOURCE.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+    with closing(
+        sqlite3.connect(SOURCE.resolve().as_uri() + "?mode=ro", uri=True)
+    ) as db:
         db.row_factory = sqlite3.Row
 
         def add(case_id, question, area, years, measures, action, group):
@@ -50,42 +52,76 @@ def build():
                 series.extend(row["series_id"] for row in ids)
                 if action != "clarify":
                     for year in years:
-                        rows.extend(dict(r) for r in db.execute(
-                            f"SELECT row_id,series_id,year,value FROM observations WHERE {predicate} AND year=?",
-                            [*bindings, year],
-                        ))
+                        rows.extend(
+                            dict(r)
+                            for r in db.execute(
+                                f"SELECT row_id,series_id,year,value FROM observations WHERE {predicate} AND year=?",
+                                [*bindings, year],
+                            )
+                        )
             cardinality = len(measures) if action != "clarify" else 2
             if len(set(series)) != cardinality:
                 raise ValueError(f"Unexpected series cardinality in {case_id}")
             if len(rows) != (len(series) * len(years) if action == "answer" else 0):
                 raise ValueError(f"Unexpected row cardinality in {case_id}")
-            cases.append(dict(
-                case_id=case_id, question=question, expected_action=action,
-                expected_series=sorted(series) if action != "clarify" else [],
-                candidate_series=sorted(series),
-                expected_rows=sorted(rows, key=lambda r: r["row_id"]),
-                unresolved_measures=[], group=group, reference_years=years,
-                source_predicates=predicates,
-            ))
+            cases.append(
+                dict(
+                    case_id=case_id,
+                    question=question,
+                    expected_action=action,
+                    expected_series=sorted(series) if action != "clarify" else [],
+                    candidate_series=sorted(series),
+                    expected_rows=sorted(rows, key=lambda r: r["row_id"]),
+                    unresolved_measures=[],
+                    group=group,
+                    reference_years=years,
+                    source_predicates=predicates,
+                )
+            )
 
         for key, name, area, years, source, index_code, index_label in PAIR_SPECS:
             date = " and ".join(map(str, years))
-            for wording, emission in (("explicit", "CH4 emissions"), ("synonym", "methane")):
+            for wording, emission in (
+                ("explicit", "CH4 emissions"),
+                ("synonym", "methane"),
+            ):
                 question = (
-                    f"Report {name}'s rice {emission} in kt using {source} "
-                    f"and its {index_label} production index for {date}."
+                    f"For {date}, report {name}'s rice {emission} in kt using {source} "
+                    f"and its {index_label} production index."
                 )
-                add(f"{key}-{wording}", question, area, years,
-                    [("GT", "7225", source), ("QI", index_code, "")], "answer", key)
+                add(
+                    f"{key}-{wording}",
+                    question,
+                    area,
+                    years,
+                    [("GT", "7225", source), ("QI", index_code, "")],
+                    "answer",
+                    key,
+                )
 
-        add("japan-source-ambiguity", "What were Japan's rice methane emissions in kt in 2020?",
-            "110", [2020], [("GT", "7225", None)], "clarify", "control")
-        add("thailand-missing-year", "What was Thailand's rice gross production index in 1800?",
-            "216", [1800], [("QI", "432", "")], "missing_observation", "control")
+        add(
+            "japan-source-ambiguity",
+            "What were Japan's rice methane emissions in kt in 2020?",
+            "110",
+            [2020],
+            [("GT", "7225", None)],
+            "clarify",
+            "control",
+        )
+        add(
+            "thailand-missing-year",
+            "What was Thailand's rice gross production index in 1800?",
+            "216",
+            [1800],
+            [("QI", "432", "")],
+            "missing_observation",
+            "control",
+        )
     return dict(
         version="rice-routing-v1",
         source_snapshot_id=json.loads(PARENT.read_text())["source_snapshot_id"],
-        source_sha256=source_hash, cases=cases,
+        source_sha256=source_hash,
+        cases=cases,
     )
 
 
