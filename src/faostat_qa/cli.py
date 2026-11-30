@@ -52,11 +52,21 @@ def main():
     evaluate.add_argument("database", type=Path)
     evaluate.add_argument("case", type=Path)
     evaluate.add_argument("--output", type=Path)
-    for command in ("scaffold", "smoke"):
+    for command in ("scaffold", "smoke", "adapter-smoke"):
         experiment = sub.add_parser(command)
         experiment.add_argument("destination", type=Path)
     args = parser.parse_args()
-    if args.command in ("scaffold", "smoke"):
+    if args.command in ("scaffold", "smoke", "adapter-smoke"):
+        if args.command == "adapter-smoke":
+            from .adapter_experiment import adapter_smoke
+
+            report = adapter_smoke(args.destination)
+            print(json.dumps(report, indent=2))
+            if not all(
+                report[name]["passed"] for name in ("structured", "required-tool")
+            ):
+                raise SystemExit(1)
+            return
         from .experiments import scaffold, smoke
 
         report = (

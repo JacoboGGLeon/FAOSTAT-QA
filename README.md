@@ -103,3 +103,18 @@ checks, timing, and summary.json. Existing projects and attempted runs are never
 overwritten. These native Ollama endpoint checks are separate from acceptance of
 the SDK's ollama-runtime actor adapter. See the experiment scaffolding decision
 in ADR-0001 and the recorded local evidence under docs/evidence/local-smoke-001.
+
+
+## Adapter and Vector Index Acceptance
+
+`faostat-qa adapter-smoke PATH` exercises the actual `ollama-runtime`/`native`
+route. The first recorded campaign passed structured output and executed the
+required Tool, but finalization failed because its one-turn configuration was
+insufficient. A corrected three-request/two-turn profile is prepared, not yet
+run. See ADR-0001 and docs/evidence/ollama-adapter-001 for the original failure.
+Do not rerun a live campaign without a separately approved persistent budget.
+
+The local open-weight profile uses SQLite plus sqlite-vec 0.1.9.
+`SQLiteVecIndex` provides exact cosine search with context/key filters; FAISS is a
+possible alternate index, independent of the flat/HKB retrieval strategy. Dense
+ranking is not yet wired into the metadata retrievers.

@@ -213,3 +213,49 @@ def test_structured_smoke_contract_rejects_invalid_output():
                 "invented": True,
             }
         )
+
+
+def test_sqlite_vec_exact_and_filtered_search(tmp_path):
+    from faostat_qa.vectors import SQLiteVecIndex
+
+    index = SQLiteVecIndex(tmp_path / "vectors.sqlite", 2, "snapshot", "model-digest")
+    index.add("rice-emissions", "GT", [1.0, 0.0])
+    index.add("rice-index", "QI", [0.0, 1.0])
+    assert index.search([1.0, 0.0], k=1)[0]["series_key"] == "rice-emissions"
+    assert index.search([1.0, 0.0], contexts=("QI",))[0]["series_key"] == "rice-index"
+    assert index.search([1.0, 0.0], allowed_keys=()) == []
+    with pytest.raises(ValueError):
+        index.search([1.0])
+    with pytest.raises(ValueError):
+        SQLiteVecIndex(tmp_path / "vectors.sqlite", 2, "other-snapshot", "model-digest")
+
+
+def test_adapter_transport_cap_counts_actual_attempts(tmp_path, monkeypatch):
+    import httpx
+
+    from faostat_qa.adapter_experiment import metered_transport
+    from faostat_qa.ollama import LANGUAGE_MODEL
+
+    calls = []
+
+    def transport(self, request):
+        calls.append(request)
+        return httpx.Response(200, json={"ok": True})
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", transport)
+    (tmp_path / "evidence").mkdir()
+    with metered_transport(tmp_path, cap=1), httpx.Client() as client:
+        assert (
+            client.post(
+                "http://127.0.0.1:11434/v1/chat/completions",
+                json={"model": LANGUAGE_MODEL},
+            ).status_code
+            == 200
+        )
+        with pytest.raises(RuntimeError, match="budget"):
+            client.post(
+                "http://127.0.0.1:11434/v1/chat/completions",
+                json={"model": LANGUAGE_MODEL},
+            )
+    assert len(calls) == 1
+    assert (tmp_path / "evidence/transport-1.request.json").exists()
