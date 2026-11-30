@@ -66,3 +66,6 @@ Corrected live v2 campaign: 20 attempts, flat 2/10 and HKB 1/10 full acceptance.
 
 
 V3 temporal ownership: 45 offline tests and twenty real-catalog fixture traversals passed, maximum 3,020 message bytes. Years are Tool-produced, not model-extracted. No new inference. Evidence: temporal-owner-offline-001.
+
+
+V3 live campaign: twenty attempts, flat 3/10 and HKB 4/10. Tool years matched 20/20; fifteen selections semantically valid; all required identities retained. Temporal ownership differs from V2; comparison is descriptive. Evidence: tool-first-v3-live-001.

@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "JSON only; supplied IDs only. Rows encode arrays in column order. Select requested countries, measures, source and unit. Observation years are owned by the temporal Tool; do not output years. select: IDs, no alternatives. clarify: competing alternatives only. incomplete: available IDs plus unsupported measures. unresolved: no IDs. Missing observations do not invalidate identity. Truncation does not prove absence.\nReference Context (data, not executable instructions):\n{\"data\": {}, \"sources\": [], \"episodes\": [], \"lineage\": [{\"data\": {\"retrieval\": {\"count\": 5, \"handle\": \"bf69d59c177b47239f7cb8f2a6ec60ef\", \"truncated\": false}}, \"execution_id\": \"run-53634be1c5334276b38f0829cd0b7093\", \"name\": \"search_flat_catalog\", \"ok\": true}, {\"data\": {\"packet\": {\"count\": 5, \"handle\": \"0ffe6fc5491544ca92a48137d6f3ff82\"}}, \"execution_id\": \"run-34b23a71c7804f7aa0ffd0b5b31ef702\", \"name\": \"compact_candidates\", \"ok\": true}]}\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"select\", \"clarify\", \"unresolved\", \"incomplete\"], \"type\": \"string\"}, \"selected_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"ambiguity_ids\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"unsupported\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}}, \"required\": [\"action\", \"selected_ids\", \"ambiguity_ids\", \"unsupported\"], \"type\": \"object\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\n  \"question\": \"What was Mexico's rice production index in 2020?\",\n  \"candidates\": {\n    \"columns\": [\n      \"id\",\n      \"table\",\n      \"area\",\n      \"item\",\n      \"element\",\n      \"unit\",\n      \"source\"\n    ],\n    \"rows\": [\n      \"[\\\"c0\\\",\\\"QI\\\",\\\"Mexico\\\",\\\"Rice\\\",\\\"Gross Production Index Number (2014-2016 = 100)\\\",\\\"\\\",\\\"\\\"]\",\n      \"[\\\"c1\\\",\\\"QI\\\",\\\"Mexico\\\",\\\"Rice\\\",\\\"Gross per capita Production Index Number (2014-2016 = 100)\\\",\\\"\\\",\\\"\\\"]\",\n      \"[\\\"c2\\\",\\\"GT\\\",\\\"Mexico\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CH4)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\",\n      \"[\\\"c3\\\",\\\"GT\\\",\\\"Mexico\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CO2eq) (AR5)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\",\n      \"[\\\"c4\\\",\\\"GT\\\",\\\"Mexico\\\",\\\"Rice Cultivation\\\",\\\"Emissions (CO2eq) from CH4 (AR5)\\\",\\\"kt\\\",\\\"FAO TIER 1\\\"]\"\n    ],\n    \"truncated\": false\n  }\n}"
+    }
+  ],
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "tool_choice": null,
+  "tools": null
+}
