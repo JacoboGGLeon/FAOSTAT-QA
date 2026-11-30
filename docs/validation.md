@@ -60,3 +60,6 @@ Tool-first live campaign 002: 20/20 schema-valid decisions without context overf
 
 
 Tool-first v2: 37 offline tests passed. All twenty real-catalog fixture runs retained every retrieved and required candidate, maximum 3,237 message bytes. Evidence: tool-first-v2-offline-003. No new live inference; ADR records temporal-profile limits and semantic rejection rules.
+
+
+Corrected live v2 campaign: 20 attempts, flat 2/10 and HKB 1/10 full acceptance. Every required identity retained in 20/20 packets. Fourteen year-validation failures and one inconsistent select decision; five semantically valid decisions. Comparison is descriptive across changed profiles. Evidence: tool-first-v2-live-001; see ADR.
