@@ -1,0 +1,689 @@
+{
+  "text": "",
+  "final": null,
+  "data": {
+    "question": "What were Japan's rice methane emissions in kt in 2020?",
+    "retrieval": {
+      "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+      "count": 2,
+      "truncated": false
+    },
+    "packet": {
+      "actor_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "clarify"
+            ],
+            "type": "string"
+          },
+          "selected_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          },
+          "ambiguity_ids": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "c0",
+                "c1"
+              ]
+            },
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "action",
+          "selected_ids",
+          "ambiguity_ids",
+          "unsupported"
+        ],
+        "type": "object"
+      },
+      "payload": {
+        "columns": [
+          "id",
+          "table",
+          "area",
+          "item",
+          "element",
+          "unit",
+          "source"
+        ],
+        "rows": [
+          "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]",
+          "[\"c1\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+        ],
+        "truncated": false,
+        "coverage": [
+          {
+            "area": "Japan",
+            "measure": "ch4",
+            "options": [
+              "c0",
+              "c1"
+            ]
+          }
+        ]
+      },
+      "mapping": {
+        "c0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+        "c1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89"
+      },
+      "input_bytes_upper_bound": 2344,
+      "input_budget_bytes": 3300,
+      "candidates_included": 2,
+      "schema_sha256": "86843defcb3c504e50d6159f9cafaad62c32db0fbc1cbf4f08728b91c3680261",
+      "temporal_scope": {
+        "years": [
+          2020
+        ],
+        "owner": "explicit-year-tool-v1",
+        "source": "question"
+      }
+    },
+    "decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": [],
+      "years": [
+        2020
+      ]
+    },
+    "model_ok": true,
+    "model_evidence": {
+      "profile": "offline fixture"
+    },
+    "selected_series": [],
+    "retrieval_evidence": {
+      "candidates": [
+        {
+          "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "table_code": "GT",
+          "area_code": "110",
+          "area": "Japan",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3051",
+          "source": "UNFCCC",
+          "score": -5.132498201531554
+        },
+        {
+          "series_id": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+          "table_code": "GT",
+          "area_code": "110",
+          "area": "Japan",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "score": -4.827976316739841
+        }
+      ],
+      "entities": [
+        {
+          "area_code": "110",
+          "area": "Japan"
+        }
+      ],
+      "truncated": false,
+      "examined": 8,
+      "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+      "query_trace": {
+        "fts_query": "\"2020\" OR \"emissions\" OR \"japan\" OR \"kt\" OR \"methane\" OR \"s\"",
+        "area_codes": [
+          "110"
+        ],
+        "contexts": null,
+        "candidate_limit": 8,
+        "measure_profile": "rice-metadata-obligations-v1",
+        "matched_after_semantic_filter": 2
+      }
+    },
+    "temporal_scope": {
+      "years": [
+        2020
+      ],
+      "owner": "explicit-year-tool-v1",
+      "source": "question"
+    },
+    "actor_decision": {
+      "action": "clarify",
+      "selected_ids": [],
+      "ambiguity_ids": [
+        "c0",
+        "c1"
+      ],
+      "unsupported": []
+    }
+  },
+  "ok": true,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 2,
+    "inference_requests": 0,
+    "tool_calls": 2
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [],
+  "meta": {
+    "name": "NL2Context_flat",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "What were Japan's rice methane emissions in kt in 2020?"
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-dea994a7b63f4bf1b663f4cbbc52451b",
+      "run-2d9d873d598b4793992bd4b378097e26",
+      "run-665c5757ca5a489e8c72cc4818f94790"
+    ],
+    "writes": [
+      "actor_decision",
+      "decision",
+      "model_evidence",
+      "model_ok",
+      "packet",
+      "retrieval",
+      "retrieval_evidence",
+      "selected_series",
+      "temporal_scope"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 1,
+      "max_bytes": 3169,
+      "max_lineage_refs": 3
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-f6ae18470f564c6080a913c7ccddeebf",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+          "count": 2,
+          "truncated": false
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_flat_catalog",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-dea994a7b63f4bf1b663f4cbbc52451b",
+      "parent_execution_id": "run-f6ae18470f564c6080a913c7ccddeebf",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+              "count": 2,
+              "truncated": false
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-c15d83d4628f466189a6547cf821da84",
+              "name": "search_flat_catalog",
+              "input": {
+                "question": "What were Japan's rice methane emissions in kt in 2020?"
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+                    "count": 2,
+                    "truncated": false
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What were Japan's rice methane emissions in kt in 2020?"
+            },
+            "tool_input": {
+              "question": "What were Japan's rice methane emissions in kt in 2020?"
+            },
+            "name": "search_flat_catalog",
+            "kind": "tool"
+          },
+          "execution_id": "run-9d5edb47850e4a26bd56c664e6afde55",
+          "parent_execution_id": "run-dea994a7b63f4bf1b663f4cbbc52451b",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "packet": {
+          "handle": "d2901cde97a544b8a6917df755aceb8a",
+          "count": 2
+        }
+      },
+      "data": {
+        "packet": {
+          "handle": "d2901cde97a544b8a6917df755aceb8a",
+          "count": 2
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-2d9d873d598b4793992bd4b378097e26",
+      "parent_execution_id": "run-f6ae18470f564c6080a913c7ccddeebf",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "packet": {
+              "handle": "d2901cde97a544b8a6917df755aceb8a",
+              "count": 2
+            }
+          },
+          "data": {
+            "packet": {
+              "handle": "d2901cde97a544b8a6917df755aceb8a",
+              "count": 2
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-1236fffa098f4544af2fb7957d66f6e3",
+              "name": "compact_candidates",
+              "input": {
+                "question": "What were Japan's rice methane emissions in kt in 2020?",
+                "retrieval": {
+                  "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+                  "count": 2,
+                  "truncated": false
+                }
+              },
+              "output": {
+                "data": {
+                  "packet": {
+                    "handle": "d2901cde97a544b8a6917df755aceb8a",
+                    "count": 2
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "What were Japan's rice methane emissions in kt in 2020?",
+              "retrieval": {
+                "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "tool_input": {
+              "question": "What were Japan's rice methane emissions in kt in 2020?",
+              "retrieval": {
+                "handle": "17d7816af9d74715baec5af8ec2fc4a9",
+                "count": 2,
+                "truncated": false
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-15ccd729441e4dd7ad956751e8b255d6",
+          "parent_execution_id": "run-2d9d873d598b4793992bd4b378097e26",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": null,
+      "data": {
+        "packet": {
+          "actor_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "clarify"
+                ],
+                "type": "string"
+              },
+              "selected_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              },
+              "ambiguity_ids": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "c0",
+                    "c1"
+                  ]
+                },
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "unsupported": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "action",
+              "selected_ids",
+              "ambiguity_ids",
+              "unsupported"
+            ],
+            "type": "object"
+          },
+          "payload": {
+            "columns": [
+              "id",
+              "table",
+              "area",
+              "item",
+              "element",
+              "unit",
+              "source"
+            ],
+            "rows": [
+              "[\"c0\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"UNFCCC\"]",
+              "[\"c1\",\"GT\",\"Japan\",\"Rice Cultivation\",\"Emissions (CH4)\",\"kt\",\"FAO TIER 1\"]"
+            ],
+            "truncated": false,
+            "coverage": [
+              {
+                "area": "Japan",
+                "measure": "ch4",
+                "options": [
+                  "c0",
+                  "c1"
+                ]
+              }
+            ]
+          },
+          "mapping": {
+            "c0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "c1": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89"
+          },
+          "input_bytes_upper_bound": 2344,
+          "input_budget_bytes": 3300,
+          "candidates_included": 2,
+          "schema_sha256": "86843defcb3c504e50d6159f9cafaad62c32db0fbc1cbf4f08728b91c3680261",
+          "temporal_scope": {
+            "years": [
+              2020
+            ],
+            "owner": "explicit-year-tool-v1",
+            "source": "question"
+          }
+        },
+        "retrieval_evidence": {
+          "candidates": [
+            {
+              "series_id": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+              "table_code": "GT",
+              "area_code": "110",
+              "area": "Japan",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3051",
+              "source": "UNFCCC",
+              "score": -5.132498201531554
+            },
+            {
+              "series_id": "31fb561f9ec1e4ec37025f82e3c0173658390ee385516c158496f3fa192ceb89",
+              "table_code": "GT",
+              "area_code": "110",
+              "area": "Japan",
+              "item": "Rice Cultivation",
+              "element_code": "7225",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source_code": "3050",
+              "source": "FAO TIER 1",
+              "score": -4.827976316739841
+            }
+          ],
+          "entities": [
+            {
+              "area_code": "110",
+              "area": "Japan"
+            }
+          ],
+          "truncated": false,
+          "examined": 8,
+          "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
+          "query_trace": {
+            "fts_query": "\"2020\" OR \"emissions\" OR \"japan\" OR \"kt\" OR \"methane\" OR \"s\"",
+            "area_codes": [
+              "110"
+            ],
+            "contexts": null,
+            "candidate_limit": 8,
+            "measure_profile": "rice-metadata-obligations-v1",
+            "matched_after_semantic_filter": 2
+          }
+        },
+        "decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1"
+          ],
+          "unsupported": [],
+          "years": [
+            2020
+          ]
+        },
+        "actor_decision": {
+          "action": "clarify",
+          "selected_ids": [],
+          "ambiguity_ids": [
+            "c0",
+            "c1"
+          ],
+          "unsupported": []
+        },
+        "temporal_scope": {
+          "years": [
+            2020
+          ],
+          "owner": "explicit-year-tool-v1",
+          "source": "question"
+        },
+        "model_ok": true,
+        "model_evidence": {
+          "profile": "offline fixture"
+        },
+        "selected_series": []
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {},
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_flat"
+      },
+      "execution_id": "run-665c5757ca5a489e8c72cc4818f94790",
+      "parent_execution_id": "run-f6ae18470f564c6080a913c7ccddeebf",
+      "children": [],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "completed",
+  "interrupts": [],
+  "continuation": null
+}

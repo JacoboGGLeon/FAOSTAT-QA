@@ -1,0 +1,534 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return a JSON selection plan with action and parameter_refs. For select use query. For incomplete keep action=incomplete and include all available series and requested years, even when other measures are unsupported. For both read actions include each series_ref and each key of year_refs exactly once. For clarify or unresolved use the matching action and an empty reference list. The compiler writes the SQL and binds the references. Observation availability is determined at execution.\nReturn a JSON object satisfying this JSON Schema: {\"additionalProperties\": false, \"properties\": {\"action\": {\"enum\": [\"query\"], \"title\": \"Action\", \"type\": \"string\"}, \"parameter_refs\": {\"items\": {\"type\": \"string\", \"enum\": [\"s0\", \"s1\", \"y0\"]}, \"title\": \"Parameter Refs\", \"type\": \"array\", \"minItems\": 3, \"maxItems\": 3, \"uniqueItems\": true}}, \"required\": [\"action\", \"parameter_refs\"], \"title\": \"SQLSelectionPlan\", \"type\": \"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "{\n  \"question\": \"For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.\",\n  \"resolution\": \"select\",\n  \"unsupported\": [],\n  \"series_cards\": [\n    {\n      \"series_ref\": \"s0\",\n      \"area\": \"Japan\",\n      \"element\": \"Emissions (CH4)\",\n      \"unit\": \"kt\",\n      \"source\": \"UNFCCC\"\n    },\n    {\n      \"series_ref\": \"s1\",\n      \"area\": \"Japan\",\n      \"element\": \"Gross Production Index Number (2014-2016 = 100)\",\n      \"unit\": \"\",\n      \"source\": \"\"\n    }\n  ],\n  \"year_refs\": {\n    \"y0\": 2020\n  }\n}"
+      }
+    ],
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "tool_choice": null,
+    "tools": null
+  },
+  "actor": {
+    "text": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}",
+    "final": {
+      "final_output": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}"
+    },
+    "data": {
+      "action": "query",
+      "parameter_refs": [
+        "s0",
+        "s1",
+        "y0"
+      ]
+    },
+    "ok": true,
+    "messages": [],
+    "tool_events": [],
+    "raw_responses": [],
+    "usage": {
+      "total_tokens": 2,
+      "completion_tokens": 1,
+      "prompt_tokens": 1,
+      "input_tokens": 1,
+      "output_tokens": 1,
+      "requests": 1,
+      "client_duration_ms": 1.426,
+      "inference_requests": 1,
+      "tool_calls": 0
+    },
+    "engine": "ollama-runtime",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "mode": "default",
+    "trace_schema_version": "agentic_systems.trace.v1",
+    "validation": null,
+    "errors": [],
+    "meta": {
+      "name": "NL2SQL_recovered_context",
+      "kind": "agent",
+      "engine_name": "langgraph",
+      "input": {
+        "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+        "resolution": "select",
+        "unsupported": [],
+        "series_cards": [
+          {
+            "series_ref": "s0",
+            "area": "Japan",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source": "UNFCCC"
+          },
+          {
+            "series_ref": "s1",
+            "area": "Japan",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source": ""
+          }
+        ],
+        "year_refs": {
+          "y0": 2020
+        }
+      },
+      "internal": false,
+      "lineage_refs": [
+        "run-d241e4cf7af54cf19a1dd793d0b8f22e"
+      ],
+      "writes": [
+        "action",
+        "parameter_refs"
+      ],
+      "context": {
+        "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+        "sources": [],
+        "memory_revision": null,
+        "episode_ids": []
+      },
+      "nodes_observed": 1,
+      "state_metrics": {
+        "snapshots": 1,
+        "max_bytes": 610,
+        "max_lineage_refs": 1
+      },
+      "resumes_execution_id": null
+    },
+    "execution_id": "run-354a4f7000084a0a90427f73dd1ab7c4",
+    "parent_execution_id": null,
+    "children": [
+      {
+        "text": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}",
+        "final": {
+          "final_output": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}"
+        },
+        "data": {
+          "output": {
+            "action": "query",
+            "parameter_refs": [
+              "s0",
+              "s1",
+              "y0"
+            ]
+          },
+          "result_ref": "run-902a8c9c69b748759ed7372d64abf600"
+        },
+        "ok": true,
+        "messages": [],
+        "tool_events": [],
+        "raw_responses": [],
+        "usage": {
+          "total_tokens": 2,
+          "completion_tokens": 1,
+          "prompt_tokens": 1,
+          "input_tokens": 1,
+          "output_tokens": 1,
+          "requests": 1,
+          "client_duration_ms": 1.426,
+          "inference_requests": 1,
+          "tool_calls": 0
+        },
+        "engine": "python-runtime",
+        "model": "",
+        "mode": "default",
+        "trace_schema_version": "agentic_systems.trace.v1",
+        "validation": null,
+        "errors": [],
+        "meta": {
+          "name": "actor",
+          "kind": "node",
+          "owner_kind": "agent",
+          "owner_name": "NL2SQL_recovered_context"
+        },
+        "execution_id": "run-d241e4cf7af54cf19a1dd793d0b8f22e",
+        "parent_execution_id": "run-354a4f7000084a0a90427f73dd1ab7c4",
+        "children": [
+          {
+            "text": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}",
+            "final": {
+              "final_output": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}"
+            },
+            "data": {
+              "action": "query",
+              "parameter_refs": [
+                "s0",
+                "s1",
+                "y0"
+              ]
+            },
+            "ok": true,
+            "messages": [],
+            "tool_events": [],
+            "raw_responses": [],
+            "usage": {
+              "total_tokens": 2,
+              "completion_tokens": 1,
+              "prompt_tokens": 1,
+              "input_tokens": 1,
+              "output_tokens": 1,
+              "requests": 1,
+              "client_duration_ms": 1.426,
+              "inference_requests": 1,
+              "tool_calls": 0
+            },
+            "engine": "ollama-runtime",
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "mode": "default",
+            "trace_schema_version": "agentic_systems.trace.v1",
+            "validation": null,
+            "errors": [],
+            "meta": {
+              "name": "NL2SQL_recovered_context",
+              "kind": "model",
+              "framework": "native"
+            },
+            "execution_id": "run-902a8c9c69b748759ed7372d64abf600",
+            "parent_execution_id": "run-d241e4cf7af54cf19a1dd793d0b8f22e",
+            "children": [
+              {
+                "text": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}",
+                "final": {
+                  "final_output": "{\"action\": \"query\", \"parameter_refs\": [\"s0\", \"s1\", \"y0\"]}"
+                },
+                "data": {
+                  "action": "query",
+                  "parameter_refs": [
+                    "s0",
+                    "s1",
+                    "y0"
+                  ]
+                },
+                "ok": true,
+                "messages": [],
+                "tool_events": [],
+                "raw_responses": [],
+                "usage": {
+                  "total_tokens": 2,
+                  "completion_tokens": 1,
+                  "prompt_tokens": 1,
+                  "input_tokens": 1,
+                  "output_tokens": 1,
+                  "requests": 1,
+                  "client_duration_ms": 1.426,
+                  "scheduler": {
+                    "attempts": 1,
+                    "retries": 0,
+                    "timed_out": false,
+                    "latency_ms": 275.386
+                  },
+                  "inference_requests": 1,
+                  "tool_calls": 0
+                },
+                "engine": "ollama-runtime",
+                "model": "qwen3:4b-instruct-2507-q4_K_M",
+                "mode": "eval",
+                "trace_schema_version": "agentic_systems.trace.v1",
+                "validation": {
+                  "ok": true,
+                  "issues": []
+                },
+                "errors": [],
+                "meta": {
+                  "source_result_type": "ollama.openai_compatible.chat.completions",
+                  "runtime_engine": "ollama-runtime",
+                  "execution_engine": "ollama-runtime",
+                  "contract_repairs": 0,
+                  "rejected_tool_calls": [],
+                  "framework": "native",
+                  "framework_requested": "native",
+                  "framework_adapter": "native",
+                  "runtime": {
+                    "provider": "ollama-runtime",
+                    "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+                    "region_name": null,
+                    "endpoint": "http://127.0.0.1:11434/v1",
+                    "metadata": {},
+                    "provider_priority": [
+                      "bedrock-runtime",
+                      "openai-runtime",
+                      "vllm-runtime",
+                      "ollama-runtime"
+                    ],
+                    "allow_python_fallback": false,
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    }
+                  },
+                  "scheduler": {
+                    "max_turns": 1,
+                    "max_tool_calls": 1,
+                    "timeout_s": 150,
+                    "max_concurrency": 1,
+                    "max_retries": 0,
+                    "backoff_s": 0.0
+                  },
+                  "scheduler_execution": {
+                    "scheduler": {
+                      "max_turns": 1,
+                      "max_tool_calls": 1,
+                      "timeout_s": 150,
+                      "max_concurrency": 1,
+                      "max_retries": 0,
+                      "backoff_s": 0.0
+                    },
+                    "attempts": 1,
+                    "retries": 0,
+                    "timed_out": false,
+                    "latency_ms": 275.386
+                  },
+                  "framework_config": {
+                    "name": "native",
+                    "agent_kwargs": {},
+                    "run_kwargs": {}
+                  },
+                  "agent_name": "NL2SQL_recovered_context",
+                  "input": {
+                    "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+                    "resolution": "select",
+                    "unsupported": [],
+                    "series_cards": [
+                      {
+                        "series_ref": "s0",
+                        "area": "Japan",
+                        "element": "Emissions (CH4)",
+                        "unit": "kt",
+                        "source": "UNFCCC"
+                      },
+                      {
+                        "series_ref": "s1",
+                        "area": "Japan",
+                        "element": "Gross Production Index Number (2014-2016 = 100)",
+                        "unit": "",
+                        "source": ""
+                      }
+                    ],
+                    "year_refs": {
+                      "y0": 2020
+                    }
+                  },
+                  "requested_engine": "ollama-runtime"
+                },
+                "execution_id": "run-ea31196913f74b61bf28176c758645b8",
+                "parent_execution_id": "run-902a8c9c69b748759ed7372d64abf600",
+                "children": [],
+                "status": "completed",
+                "interrupts": [],
+                "continuation": null
+              }
+            ],
+            "status": "completed",
+            "interrupts": [],
+            "continuation": null
+          }
+        ],
+        "status": "completed",
+        "interrupts": [],
+        "continuation": null
+      }
+    ],
+    "status": "completed",
+    "interrupts": [],
+    "continuation": null
+  },
+  "compiler": {
+    "text": "",
+    "final": {
+      "bound_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+        "parameters": [
+          "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+          2020
+        ]
+      }
+    },
+    "data": {
+      "bound_draft": {
+        "action": "query",
+        "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+        "parameters": [
+          "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+          2020
+        ]
+      }
+    },
+    "ok": true,
+    "messages": [],
+    "tool_events": [
+      {
+        "id": "tool-1249d7cacb484f46a3264db8e6783541",
+        "name": "compile_sql_selection",
+        "input": {
+          "plan": {
+            "action": "query",
+            "parameter_refs": [
+              "s0",
+              "s1",
+              "y0"
+            ]
+          },
+          "actor_input": {
+            "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+            "resolution": "select",
+            "unsupported": [],
+            "series_cards": [
+              {
+                "series_ref": "s0",
+                "area": "Japan",
+                "element": "Emissions (CH4)",
+                "unit": "kt",
+                "source": "UNFCCC"
+              },
+              {
+                "series_ref": "s1",
+                "area": "Japan",
+                "element": "Gross Production Index Number (2014-2016 = 100)",
+                "unit": "",
+                "source": ""
+              }
+            ],
+            "year_refs": {
+              "y0": 2020
+            }
+          },
+          "bindings": {
+            "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+            "s1": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+            "y0": 2020
+          }
+        },
+        "output": {
+          "data": {
+            "bound_draft": {
+              "action": "query",
+              "sql": "SELECT row_id FROM observations WHERE series_id IN (?, ?) AND year IN (?)",
+              "parameters": [
+                "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+                "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+                2020
+              ]
+            }
+          }
+        },
+        "ok": true,
+        "error": null,
+        "duration_ms": null,
+        "meta": {}
+      }
+    ],
+    "raw_responses": [],
+    "usage": {
+      "requests": 1,
+      "inference_requests": 0,
+      "tool_calls": 1
+    },
+    "engine": "python-runtime",
+    "model": "",
+    "mode": "tool",
+    "trace_schema_version": "agentic_systems.trace.v1",
+    "validation": null,
+    "errors": [],
+    "meta": {
+      "tool_name": "",
+      "input": {
+        "plan": {
+          "action": "query",
+          "parameter_refs": [
+            "s0",
+            "s1",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+          "resolution": "select",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "UNFCCC"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Japan",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "s1": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+          "y0": 2020
+        }
+      },
+      "tool_input": {
+        "plan": {
+          "action": "query",
+          "parameter_refs": [
+            "s0",
+            "s1",
+            "y0"
+          ]
+        },
+        "actor_input": {
+          "question": "For 2020, report Japan's rice methane in kt using UNFCCC and its gross production index.",
+          "resolution": "select",
+          "unsupported": [],
+          "series_cards": [
+            {
+              "series_ref": "s0",
+              "area": "Japan",
+              "element": "Emissions (CH4)",
+              "unit": "kt",
+              "source": "UNFCCC"
+            },
+            {
+              "series_ref": "s1",
+              "area": "Japan",
+              "element": "Gross Production Index Number (2014-2016 = 100)",
+              "unit": "",
+              "source": ""
+            }
+          ],
+          "year_refs": {
+            "y0": 2020
+          }
+        },
+        "bindings": {
+          "s0": "0cead1f65d65961f42963c32b0b85e1a6f310f1b63aaaec687f685149f94e41f",
+          "s1": "bcefd9835377f2709fd9baf3a0281057233479a80431065d78e9927601d0156c",
+          "y0": 2020
+        }
+      },
+      "name": "compile_sql_selection",
+      "kind": "tool"
+    },
+    "execution_id": "run-6a06cf3057bc443cb33169a75fc5f797",
+    "parent_execution_id": null,
+    "children": [],
+    "status": "completed",
+    "interrupts": [],
+    "continuation": null
+  }
+}

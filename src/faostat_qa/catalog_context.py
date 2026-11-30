@@ -24,6 +24,8 @@ from .coverage import (
 )
 from .ollama import LANGUAGE_MODEL
 
+L3_ROUTING_PROFILE = "measure-compatible-metadata-v1"
+
 METADATA = (
     "series_id",
     "table_code",
@@ -89,7 +91,32 @@ def build_catalog(source, destination):
         db.execute(
             "CREATE TABLE contexts AS SELECT table_code,group_concat(DISTINCT element) AS description FROM series GROUP BY table_code"
         )
+        db.execute(
+            "CREATE TABLE context_signatures AS "
+            "SELECT DISTINCT table_code, element, unit FROM series"
+        )
     return str(destination)
+
+
+def route_contexts(signatures, requirements, compatible, *, limit):
+    """Select compatible catalog contexts using an injected matching policy."""
+    requirements = tuple(requirements)
+    covered = {}
+    for signature in signatures:
+        measures = covered.setdefault(signature["table_code"], set())
+        measures.update(
+            requirement
+            for requirement in requirements
+            if compatible(signature, requirement)
+        )
+    scores = {table: len(covered[table]) for table in sorted(covered)}
+    selected = [table for table, score in scores.items() if score > 0]
+    return {
+        "contexts": selected[:limit],
+        "context_truncated": len(selected) > limit,
+        "examined_contexts": len(scores),
+        "scores": scores,
+    }
 
 
 class Catalog:
@@ -109,23 +136,22 @@ class Catalog:
             yield db
 
     def contexts(self, question):
+        """Route to each table with metadata compatible with a requested measure."""
         with self.connection() as db:
-            rows = [
-                dict(r)
-                for r in db.execute("SELECT * FROM contexts ORDER BY table_code")
-            ]
-        vocab = [words(row["description"]) for row in rows]
-        common = set.intersection(*vocab) if vocab else set()
-        scores = [len(words(question) & (terms - common)) for terms in vocab]
-        selected = [row["table_code"] for row, score in zip(rows, scores) if score > 0]
-        if not selected:
-            selected = [r["table_code"] for r in rows]
-        return {
-            "contexts": selected[:2],
-            "context_truncated": len(selected) > 2,
-            "examined_contexts": len(rows),
-            "scores": dict(zip([r["table_code"] for r in rows], scores)),
-        }
+            materialized = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='context_signatures'"
+            ).fetchone()
+            query = (
+                "SELECT table_code, element, unit FROM context_signatures"
+                if materialized
+                else "SELECT DISTINCT table_code, element, unit FROM series"
+            )
+            return route_contexts(
+                db.execute(query),
+                measure_specs(question),
+                lambda card, spec: matches(card, spec, question),
+                limit=2,
+            )
 
     def search(self, question, contexts=None):
         with self.connection() as db:

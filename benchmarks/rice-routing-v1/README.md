@@ -14,4 +14,4 @@ Run offline with Agentic Systems 2.1.9 and the Ollama extra installed. The sourc
 python benchmarks/rice-routing-v1/validate_offline.py runs/rice-routing-v1-offline-new
 ```
 
-Expected fixture results are Flat 10/10, HKB 6/10, and four differing inputs to the common V3 SQL actor. The SDK actor uses mocked HTTP responses. The production compiler and read-only execution run against the local source with sockets disabled.
+The original lexical router scored Flat 10/10 and HKB 6/10. The measure-compatible router scores 10/10 for both methods in this offline run. See ADR-0001 for the comparison. The SDK actor uses mocked HTTP responses. The production compiler and read-only execution run against the local source with sockets disabled.

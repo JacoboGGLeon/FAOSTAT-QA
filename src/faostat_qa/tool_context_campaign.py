@@ -13,6 +13,7 @@ import agentic_systems as toolkit
 from .adapter_experiment import metered_transport
 from .catalog_context import (
     INSTRUCTIONS,
+    L3_ROUTING_PROFILE,
     Catalog,
     build_catalog,
     build_nl2context,
@@ -76,6 +77,10 @@ def run_tool_context_campaign(
         "instructions": INSTRUCTIONS,
         "schema_template": decision_schema(),
         "schema_policy": "Per-query admissible action/ID/measure domains and cardinalities derived from metadata obligations; actual schema archived per packet",
+        "l3_routing_profile": L3_ROUTING_PROFILE,
+        "catalog_implementation_sha256": filehash(
+            Path(__file__).with_name("catalog_context.py")
+        ),
         "coverage_profile": PROFILE,
         "coverage_implementation_sha256": filehash(
             Path(__file__).with_name("coverage.py")

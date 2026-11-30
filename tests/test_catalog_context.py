@@ -595,3 +595,56 @@ def test_mixed_ambiguous_and_missing_scope_stays_unsupported():
                 dict(options=[], measure="production_volume"),
             ]
         )
+
+
+def test_l3_routes_methane_by_measure_compatibility_not_table_code(catalog):
+    with sqlite3.connect(catalog.path) as db:
+        db.execute("DROP TABLE context_signatures")
+        db.execute(
+            "UPDATE series SET table_code='EMISSION_SOURCE' WHERE table_code='GT'"
+        )
+        db.execute("UPDATE series SET table_code='INDEX_SOURCE' WHERE table_code='QI'")
+
+    synonym = catalog.contexts("Mexico methane and gross production index for 2020?")
+    explicit = catalog.contexts(
+        "Mexico CH4 emissions and gross production index for 2020?"
+    )
+    assert synonym == explicit
+    assert synonym["contexts"] == ["EMISSION_SOURCE", "INDEX_SOURCE"]
+    assert catalog.contexts("Mexico gross production index for 2020?")["contexts"] == [
+        "INDEX_SOURCE"
+    ]
+    assert catalog.contexts("Mexico methane in USD for 2020?")["contexts"] == []
+
+
+def test_l3_marks_incomplete_route_when_compatible_tables_exceed_cap(catalog):
+    with sqlite3.connect(catalog.path) as db:
+        db.execute("DROP TABLE context_signatures")
+        db.execute(
+            "UPDATE series SET table_code='THIRD_SOURCE' WHERE series_id='native-india'"
+        )
+
+    route = catalog.contexts("Mexico methane and gross production index for 2020?")
+    assert len(route["contexts"]) == 2
+    assert route["examined_contexts"] == 3
+    assert route["context_truncated"]
+
+
+def test_l3_router_accepts_an_independent_domain_policy():
+    from faostat_qa.catalog_context import route_contexts
+
+    signatures = [
+        {"table_code": "land", "kind": "temperature"},
+        {"table_code": "ocean", "kind": "salinity"},
+        {"table_code": "land", "kind": "temperature"},
+        {"table_code": "weather", "kind": "precipitation"},
+    ]
+    route = route_contexts(
+        signatures,
+        ["salinity", "temperature"],
+        lambda entry, requirement: entry["kind"] == requirement,
+        limit=2,
+    )
+    assert route["contexts"] == ["land", "ocean"]
+    assert route["scores"] == {"land": 1, "ocean": 1, "weather": 0}
+    assert not route["context_truncated"]

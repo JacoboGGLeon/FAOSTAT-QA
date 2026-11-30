@@ -102,3 +102,6 @@ Rice Routing V1 distinguishes the current Flat and HKB routes on four of ten new
 
 
 Rice Routing V1 live validation reproduced all 20 offline case/method outcomes. Flat passed 10/10 and HKB 6/10 at both stages. The same V3 actor and compiler ran under Agentic Systems 2.1.9. The live campaigns consumed 20 recovery and 20 SQL requests with zero retries. All 20 SQL inputs, compiled drafts, and observed row sets matched their offline counterparts. See docs/evidence/rice-routing-v1-sql-live-001/comparison.json.
+
+
+Measure-compatible HKB L3 routing passed Rice Routing V1 offline with Flat 10/10 and HKB 10/10. The unchanged NL2SQL V3 actor used mocked responses, and the compiler ran against the pinned source. The suite passed 90 installed-wheel tests. Evidence is in docs/evidence/rice-routing-v1-offline-004.
