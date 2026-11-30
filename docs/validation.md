@@ -111,3 +111,6 @@ Rice Routing V1 with corrected L3 and Ollama passed 10/10 for both methods at re
 
 
 Rice Heldout V1 passed 10/10 per method at retrieval and through the common V3 SQL chain. The 40 Ollama calls used Agentic Systems 2.1.9, five first starts per method per stage, and zero retries. Median paired stage elapsed was 4.15 s for Flat and 4.37 s for HKB. See the ADR and docs/evidence/rice-heldout-v1-sql-live-001/comparison.json for the order-stratified timings and scope. The installed-wheel test suite passed 90 tests before inference.
+
+
+Rice Expanded V1 offline validation used 17,229 series across seven tables. Flat passed 10/10 and HKB 7/10. Three HKB contexts exceeded the L3 table cap and were blocked upstream. The common V3 SQL path compiled 17 valid fixture plans. The medians for local catalog lookup in the seven common successful cases were 17.39 ms for Flat and 17.29 ms for HKB. Zero live inference requests. See docs/evidence/rice-expanded-v1-offline-001.

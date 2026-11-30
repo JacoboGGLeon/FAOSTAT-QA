@@ -1,0 +1,650 @@
+{
+  "text": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+  "final": {
+    "category": "provider",
+    "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+    "provider": "python-runtime",
+    "framework": "native",
+    "code": "ValueError",
+    "retryable": false,
+    "cause_type": "ValueError",
+    "details": {},
+    "error_type": "ValueError"
+  },
+  "data": {},
+  "ok": false,
+  "messages": [],
+  "tool_events": [],
+  "raw_responses": [],
+  "usage": {
+    "requests": 3,
+    "inference_requests": 0,
+    "tool_calls": 3
+  },
+  "engine": "python-runtime",
+  "model": "",
+  "mode": "default",
+  "trace_schema_version": "agentic_systems.trace.v1",
+  "validation": null,
+  "errors": [
+    {
+      "code": "_NodeFailure",
+      "message": "Required node failed: compact_candidates"
+    },
+    {
+      "code": "run_failed",
+      "message": "Incomplete retrieval scope cannot establish coverage or ambiguity"
+    },
+    {
+      "code": "tool_failed",
+      "tool": "compact_candidates",
+      "tool_event_id": "tool-a321c0287f334c4c9dc3472dbe94fd96",
+      "error": {
+        "category": "provider",
+        "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+        "provider": "python-runtime",
+        "framework": "native",
+        "code": "ValueError",
+        "retryable": false,
+        "cause_type": "ValueError",
+        "details": {},
+        "error_type": "ValueError"
+      },
+      "resolved": false
+    }
+  ],
+  "meta": {
+    "name": "NL2Context_hkb",
+    "kind": "agent",
+    "engine_name": "langgraph",
+    "input": {
+      "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+    },
+    "internal": false,
+    "lineage_refs": [
+      "run-2c1bdc29d9bd4263a4bcbeee14fe8e11",
+      "run-822575f689b946379df7daa4a81f92be",
+      "run-2dbb6f6819d34489907cd8a5c935dd2d"
+    ],
+    "writes": [
+      "category",
+      "cause_type",
+      "code",
+      "context_selection",
+      "details",
+      "error_type",
+      "framework",
+      "message",
+      "provider",
+      "retrieval",
+      "retryable"
+    ],
+    "context": {
+      "fingerprint": "664bdcf50b0cc5d0afc8b9b4b9af2bd34a287f27edb4d89c4671837180cd1ee1",
+      "sources": [],
+      "memory_revision": null,
+      "episode_ids": []
+    },
+    "nodes_observed": 3,
+    "state_metrics": {
+      "snapshots": 0,
+      "max_bytes": 0,
+      "max_lineage_refs": 0
+    },
+    "resumes_execution_id": null
+  },
+  "execution_id": "run-1c46618299314afc9e6e4d0cfe6341c1",
+  "parent_execution_id": null,
+  "children": [
+    {
+      "text": "",
+      "final": {
+        "context_selection": {
+          "contexts": [
+            "GT",
+            "QCL"
+          ],
+          "context_truncated": true,
+          "examined_contexts": 7,
+          "scores": {
+            "AUX-DEFLATORS": 0,
+            "AUX-LAND": 0,
+            "AUX-POPULATION": 0,
+            "AUX-TEMPERATURE": 0,
+            "GT": 1,
+            "QCL": 1,
+            "QI": 1
+          }
+        }
+      },
+      "data": {
+        "context_selection": {
+          "contexts": [
+            "GT",
+            "QCL"
+          ],
+          "context_truncated": true,
+          "examined_contexts": 7,
+          "scores": {
+            "AUX-DEFLATORS": 0,
+            "AUX-LAND": 0,
+            "AUX-POPULATION": 0,
+            "AUX-TEMPERATURE": 0,
+            "GT": 1,
+            "QCL": 1,
+            "QI": 1
+          }
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "select_l3_contexts",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-2c1bdc29d9bd4263a4bcbeee14fe8e11",
+      "parent_execution_id": "run-1c46618299314afc9e6e4d0cfe6341c1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "context_selection": {
+              "contexts": [
+                "GT",
+                "QCL"
+              ],
+              "context_truncated": true,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 1,
+                "QI": 1
+              }
+            }
+          },
+          "data": {
+            "context_selection": {
+              "contexts": [
+                "GT",
+                "QCL"
+              ],
+              "context_truncated": true,
+              "examined_contexts": 7,
+              "scores": {
+                "AUX-DEFLATORS": 0,
+                "AUX-LAND": 0,
+                "AUX-POPULATION": 0,
+                "AUX-TEMPERATURE": 0,
+                "GT": 1,
+                "QCL": 1,
+                "QI": 1
+              }
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-3ef1bda06a664f97b518fe84a5402fe7",
+              "name": "select_l3_contexts",
+              "input": {
+                "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+              },
+              "output": {
+                "data": {
+                  "context_selection": {
+                    "contexts": [
+                      "GT",
+                      "QCL"
+                    ],
+                    "context_truncated": true,
+                    "examined_contexts": 7,
+                    "scores": {
+                      "AUX-DEFLATORS": 0,
+                      "AUX-LAND": 0,
+                      "AUX-POPULATION": 0,
+                      "AUX-TEMPERATURE": 0,
+                      "GT": 1,
+                      "QCL": 1,
+                      "QI": 1
+                    }
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+            },
+            "tool_input": {
+              "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index."
+            },
+            "name": "select_l3_contexts",
+            "kind": "tool"
+          },
+          "execution_id": "run-7ae60b7d272b4ded9187216183189c4b",
+          "parent_execution_id": "run-2c1bdc29d9bd4263a4bcbeee14fe8e11",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "",
+      "final": {
+        "retrieval": {
+          "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+          "count": 2,
+          "truncated": true
+        }
+      },
+      "data": {
+        "retrieval": {
+          "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+          "count": 2,
+          "truncated": true
+        }
+      },
+      "ok": true,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [],
+      "meta": {
+        "name": "search_l2_series",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-822575f689b946379df7daa4a81f92be",
+      "parent_execution_id": "run-1c46618299314afc9e6e4d0cfe6341c1",
+      "children": [
+        {
+          "text": "",
+          "final": {
+            "retrieval": {
+              "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+              "count": 2,
+              "truncated": true
+            }
+          },
+          "data": {
+            "retrieval": {
+              "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+              "count": 2,
+              "truncated": true
+            }
+          },
+          "ok": true,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-7e9feb414e364cafa6b2ebc5f02be83c",
+              "name": "search_l2_series",
+              "input": {
+                "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+                "context_selection": {
+                  "contexts": [
+                    "GT",
+                    "QCL"
+                  ],
+                  "context_truncated": true,
+                  "examined_contexts": 7,
+                  "scores": {
+                    "AUX-DEFLATORS": 0,
+                    "AUX-LAND": 0,
+                    "AUX-POPULATION": 0,
+                    "AUX-TEMPERATURE": 0,
+                    "GT": 1,
+                    "QCL": 1,
+                    "QI": 1
+                  }
+                }
+              },
+              "output": {
+                "data": {
+                  "retrieval": {
+                    "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+                    "count": 2,
+                    "truncated": true
+                  }
+                }
+              },
+              "ok": true,
+              "error": null,
+              "duration_ms": null,
+              "meta": {}
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+              "context_selection": {
+                "contexts": [
+                  "GT",
+                  "QCL"
+                ],
+                "context_truncated": true,
+                "examined_contexts": 7,
+                "scores": {
+                  "AUX-DEFLATORS": 0,
+                  "AUX-LAND": 0,
+                  "AUX-POPULATION": 0,
+                  "AUX-TEMPERATURE": 0,
+                  "GT": 1,
+                  "QCL": 1,
+                  "QI": 1
+                }
+              }
+            },
+            "tool_input": {
+              "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+              "context_selection": {
+                "contexts": [
+                  "GT",
+                  "QCL"
+                ],
+                "context_truncated": true,
+                "examined_contexts": 7,
+                "scores": {
+                  "AUX-DEFLATORS": 0,
+                  "AUX-LAND": 0,
+                  "AUX-POPULATION": 0,
+                  "AUX-TEMPERATURE": 0,
+                  "GT": 1,
+                  "QCL": 1,
+                  "QI": 1
+                }
+              }
+            },
+            "name": "search_l2_series",
+            "kind": "tool"
+          },
+          "execution_id": "run-733766da908f4115bb8524a1e92aab2e",
+          "parent_execution_id": "run-822575f689b946379df7daa4a81f92be",
+          "children": [],
+          "status": "completed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "completed",
+      "interrupts": [],
+      "continuation": null
+    },
+    {
+      "text": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+      "final": {
+        "category": "provider",
+        "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+        "provider": "python-runtime",
+        "framework": "native",
+        "code": "ValueError",
+        "retryable": false,
+        "cause_type": "ValueError",
+        "details": {},
+        "error_type": "ValueError"
+      },
+      "data": {
+        "category": "provider",
+        "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+        "provider": "python-runtime",
+        "framework": "native",
+        "code": "ValueError",
+        "retryable": false,
+        "cause_type": "ValueError",
+        "details": {},
+        "error_type": "ValueError"
+      },
+      "ok": false,
+      "messages": [],
+      "tool_events": [],
+      "raw_responses": [],
+      "usage": {
+        "requests": 1,
+        "inference_requests": 0,
+        "tool_calls": 1
+      },
+      "engine": "python-runtime",
+      "model": "",
+      "mode": "default",
+      "trace_schema_version": "agentic_systems.trace.v1",
+      "validation": null,
+      "errors": [
+        {
+          "code": "run_failed",
+          "message": "Incomplete retrieval scope cannot establish coverage or ambiguity"
+        },
+        {
+          "code": "tool_failed",
+          "tool": "compact_candidates",
+          "tool_event_id": "tool-a321c0287f334c4c9dc3472dbe94fd96",
+          "error": {
+            "category": "provider",
+            "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "resolved": false
+        }
+      ],
+      "meta": {
+        "name": "compact_candidates",
+        "kind": "node",
+        "owner_kind": "agent",
+        "owner_name": "NL2Context_hkb"
+      },
+      "execution_id": "run-2dbb6f6819d34489907cd8a5c935dd2d",
+      "parent_execution_id": "run-1c46618299314afc9e6e4d0cfe6341c1",
+      "children": [
+        {
+          "text": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+          "final": {
+            "category": "provider",
+            "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "data": {
+            "category": "provider",
+            "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+            "provider": "python-runtime",
+            "framework": "native",
+            "code": "ValueError",
+            "retryable": false,
+            "cause_type": "ValueError",
+            "details": {},
+            "error_type": "ValueError"
+          },
+          "ok": false,
+          "messages": [],
+          "tool_events": [
+            {
+              "id": "tool-a321c0287f334c4c9dc3472dbe94fd96",
+              "name": "compact_candidates",
+              "input": {
+                "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+                "retrieval": {
+                  "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+                  "count": 2,
+                  "truncated": true
+                }
+              },
+              "output": {
+                "data": {
+                  "category": "provider",
+                  "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+                  "provider": "python-runtime",
+                  "framework": "native",
+                  "code": "ValueError",
+                  "retryable": false,
+                  "cause_type": "ValueError",
+                  "details": {},
+                  "error_type": "ValueError"
+                }
+              },
+              "ok": false,
+              "error": {
+                "category": "provider",
+                "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+                "provider": "python-runtime",
+                "framework": "native",
+                "code": "ValueError",
+                "retryable": false,
+                "cause_type": "ValueError",
+                "details": {},
+                "error_type": "ValueError"
+              },
+              "duration_ms": null,
+              "meta": {
+                "retryable": false
+              }
+            }
+          ],
+          "raw_responses": [],
+          "usage": {
+            "requests": 1,
+            "inference_requests": 0,
+            "tool_calls": 1
+          },
+          "engine": "python-runtime",
+          "model": "",
+          "mode": "tool",
+          "trace_schema_version": "agentic_systems.trace.v1",
+          "validation": null,
+          "errors": [
+            {
+              "code": "run_failed",
+              "message": "Incomplete retrieval scope cannot establish coverage or ambiguity"
+            },
+            {
+              "code": "tool_failed",
+              "tool": "compact_candidates",
+              "tool_event_id": "tool-a321c0287f334c4c9dc3472dbe94fd96",
+              "error": {
+                "category": "provider",
+                "message": "Incomplete retrieval scope cannot establish coverage or ambiguity",
+                "provider": "python-runtime",
+                "framework": "native",
+                "code": "ValueError",
+                "retryable": false,
+                "cause_type": "ValueError",
+                "details": {},
+                "error_type": "ValueError"
+              },
+              "resolved": false
+            }
+          ],
+          "meta": {
+            "tool_name": "",
+            "input": {
+              "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+              "retrieval": {
+                "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+                "count": 2,
+                "truncated": true
+              }
+            },
+            "tool_input": {
+              "question": "For 2019 and 2020, give India's rice production volume, methane in kt using FAO TIER 1, and gross production index.",
+              "retrieval": {
+                "handle": "8e2b39dc5df14dee86a24e7045c4b14d",
+                "count": 2,
+                "truncated": true
+              }
+            },
+            "name": "compact_candidates",
+            "kind": "tool"
+          },
+          "execution_id": "run-c5c1bcbc4baf46b7948b239cf6734615",
+          "parent_execution_id": "run-2dbb6f6819d34489907cd8a5c935dd2d",
+          "children": [],
+          "status": "failed",
+          "interrupts": [],
+          "continuation": null
+        }
+      ],
+      "status": "failed",
+      "interrupts": [],
+      "continuation": null
+    }
+  ],
+  "status": "failed",
+  "interrupts": [],
+  "continuation": null
+}
