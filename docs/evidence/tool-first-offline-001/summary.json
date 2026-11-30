@@ -1,0 +1,166 @@
+{
+  "live_inference_requests": 0,
+  "scope": "20 Tool/graph/payload infrastructure checks; fixture decisions are not reasoning or accuracy results",
+  "runs": [
+    {
+      "case": "exact-methane",
+      "method": "flat",
+      "input_bytes": 3288,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "exact-methane",
+      "method": "hkb",
+      "input_bytes": 3110,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "exact-index",
+      "method": "flat",
+      "input_bytes": 3284,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "exact-index",
+      "method": "hkb",
+      "input_bytes": 3103,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "multi-country",
+      "method": "flat",
+      "input_bytes": 3296,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "multi-country",
+      "method": "hkb",
+      "input_bytes": 3119,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "multi-year",
+      "method": "flat",
+      "input_bytes": 3295,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "multi-year",
+      "method": "hkb",
+      "input_bytes": 3117,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "multi-context",
+      "method": "flat",
+      "input_bytes": 3146,
+      "candidates": 2,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "multi-context",
+      "method": "hkb",
+      "input_bytes": 3186,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "flat",
+      "input_bytes": 3272,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "ambiguous-emissions",
+      "method": "hkb",
+      "input_bytes": 3094,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "flat",
+      "input_bytes": 3260,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "ambiguous-index",
+      "method": "hkb",
+      "input_bytes": 3079,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "missing-year",
+      "method": "flat",
+      "input_bytes": 3288,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "missing-year",
+      "method": "hkb",
+      "input_bytes": 3110,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "flat",
+      "input_bytes": 3288,
+      "candidates": 3,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "unavailable-unit",
+      "method": "hkb",
+      "input_bytes": 3110,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "flat",
+      "input_bytes": 3131,
+      "candidates": 2,
+      "truncated": true,
+      "offline_fixture_only": true
+    },
+    {
+      "case": "unavailable-measure",
+      "method": "hkb",
+      "input_bytes": 3171,
+      "candidates": 1,
+      "truncated": true,
+      "offline_fixture_only": true
+    }
+  ]
+}

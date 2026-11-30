@@ -4,7 +4,7 @@ Target SDK: agentic-systems==2.1.9. Reviewed wheel SHA-256:
 `c0e8f7046dd4a839225f2673de8d5cceecef7d8ba7cecbc00bd706fa5311c233`.
 The matching authoring skill is installed in `.agents/skills/agentic-systems`.
 
-23 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
+30 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
 sdist passed twine check.
 
 Local tests cover the synthetic positive comparison, equal SQL/evidence, omitted
@@ -47,3 +47,10 @@ NL2Context calls were rejected for context-window overflow before retrieval;
 flat/HKB accuracy is therefore unavailable. Isolated SQL passed 5/10 cases.
 Original failures and a separate diagnostic analysis are preserved under
 evidence/golden-campaign-001. No corrected campaign has been executed.
+
+
+Tool-first composition checks: 20 offline graph runs on the ten questions passed
+with deterministic fixture decisions, plus mocked-transport SDK serialization
+checks. Maximum computed input size was 3,296 bytes. These checks are infrastructure
+acceptance only; no new live model results or retrieval accuracy were measured.
+The notebook was read statically as design input and was not executed or copied.

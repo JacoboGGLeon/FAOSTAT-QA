@@ -67,10 +67,33 @@ def main():
     campaign.add_argument("reference", type=Path)
     campaign.add_argument("database", type=Path)
     campaign.add_argument("destination", type=Path)
+    campaign.add_argument(
+        "--composition", choices=("tool-first", "legacy"), default="tool-first"
+    )
     campaign.add_argument("--project-entities", action="store_true")
     campaign.add_argument("--context-only", action="store_true")
+    campaign.add_argument("--max-candidates", type=int, default=8)
+    campaign.add_argument("--input-budget-bytes", type=int, default=3300)
     args = parser.parse_args()
     if args.command == "golden-campaign":
+        if args.composition == "tool-first":
+            if args.project_entities:
+                parser.error("--project-entities belongs to the legacy composition")
+            from .tool_context_campaign import run_tool_context_campaign
+
+            print(
+                json.dumps(
+                    run_tool_context_campaign(
+                        args.reference,
+                        args.database,
+                        args.destination,
+                        max_candidates=args.max_candidates,
+                        max_input_bytes=args.input_budget_bytes,
+                    ),
+                    indent=2,
+                )
+            )
+            return
         from .golden_campaign import run_golden_campaign
 
         print(

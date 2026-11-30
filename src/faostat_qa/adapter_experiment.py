@@ -18,7 +18,7 @@ _TRANSPORT_LOCK = threading.Lock()
 
 
 @contextmanager
-def metered_transport(root, cap=2):
+def metered_transport(root, cap=2, max_message_bytes=None):
     """Exclusive synchronous HTTPX scope; count each actual transport attempt."""
     import httpx
 
@@ -29,6 +29,14 @@ def metered_transport(root, cap=2):
             if str(request.url) != "http://127.0.0.1:11434/v1/chat/completions":
                 raise RuntimeError("Unapproved inference route")
             payload = json.loads(request.content)
+            if (
+                max_message_bytes is not None
+                and len(json.dumps(payload.get("messages", [])).encode("utf-8"))
+                > max_message_bytes
+            ):
+                raise RuntimeError(
+                    "Actual actor messages exceed the bounded input budget"
+                )
             if payload.get("model") != LANGUAGE_MODEL:
                 raise RuntimeError("Unapproved model")
             with closing(sqlite3.connect(root / "budget.sqlite")) as db, db:

@@ -409,6 +409,8 @@ def test_context_only_cli_preserves_campaign_budget_scope(monkeypatch, capsys):
             "ref.json",
             "source.sqlite",
             "new-dir",
+            "--composition",
+            "legacy",
             "--context-only",
             "--project-entities",
         ],

@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install '.[dev]' build twine
+      - run: python -m pip install '.[dev,ollama]' build twine
       - run: python -m compileall -q src/faostat_qa
       - run: python -m ruff check src tests
       - run: python -m pytest -q

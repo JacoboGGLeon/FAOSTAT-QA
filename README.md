@@ -148,3 +148,27 @@ cases with reference-selected metadata; this is not an end-to-end score for each
 retriever. See ADR-0001 and docs/evidence/golden-campaign-001/analysis.json.
 Do not silently rerun campaigns or widen budgets. Solver inputs exclude golden
 answers, SQL, values, and observation row IDs.
+
+
+## Tool-First NL2Context
+
+The default `golden-campaign` now uses two independent tool-first compositions:
+
+```text
+Flat: question -> catalog search Tool -> bounded payload Tool -> model selection
+HKB:  question -> L3 Tool -> scoped L2 Tool -> bounded payload Tool -> model selection
+```
+
+The catalog is a separate metadata-only SQLite database, with a shared global
+FTS5 BM25 index. No observations, golden answers, or full catalog enter the actor.
+The SDK's automatic lineage carries bounded handles/statistics rather than raw
+lookup records. Both the packer and transport guard constrain actual model input.
+`--max-candidates` (default 8, maximum 16) and `--input-budget-bytes` (default and
+maximum 3300) are explicit experiment parameters. Oversized requests fail closed.
+
+This new runner is NL2Context-only; SQL quality under recovered context remains a
+separate campaign. Use `--composition legacy` only to reproduce the original
+shared-interpretation/isolated-SQL experiment. Do not compare its scores as if its
+composition were identical. The notebook design reference and new composition
+are recorded in ADR-0001 before any live retest. Only offline infrastructure and
+simulated-transport checks have been run for this change; no accuracy is claimed.
