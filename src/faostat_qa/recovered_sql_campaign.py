@@ -145,7 +145,9 @@ def execute_scoped(database, draft, payload):
     return rows
 
 
-def prepare_inputs(reference, database, context_root, *, record_rejections=False):
+def prepare_inputs(
+    reference, database, context_root, *, record_rejections=False, max_input_bytes=3300
+):
     context_root = Path(context_root)
     frozen = json.loads((context_root / "frozen.json").read_text())
     if (
@@ -186,7 +188,7 @@ def prepare_inputs(reference, database, context_root, *, record_rejections=False
                 raise ValueError("Question differs from archived recovery")
             recovered_context = payload
             payload, bindings = symbolic_input(recovered_context)
-            if message_size(payload) > 3300:
+            if max_input_bytes is not None and message_size(payload) > max_input_bytes:
                 raise ValueError("SQL input exceeds frozen budget")
             inputs.append(
                 dict(
@@ -206,12 +208,22 @@ def prepare_inputs(reference, database, context_root, *, record_rejections=False
 
 
 def run_recovered_sql_campaign(
-    reference, database, context_root, destination, *, record_rejections=False
+    reference,
+    database,
+    context_root,
+    destination,
+    *,
+    record_rejections=False,
+    max_input_bytes=3300,
 ):
     if toolkit.__version__ != "2.1.9":
         raise ValueError("SDK 2.1.9 required")
     inputs = prepare_inputs(
-        reference, database, context_root, record_rejections=record_rejections
+        reference,
+        database,
+        context_root,
+        record_rejections=record_rejections,
+        max_input_bytes=max_input_bytes,
     )
     request_cap = sum(not entry.get("upstream_rejected") for entry in inputs)
     root = Path(destination)
@@ -247,7 +259,7 @@ def run_recovered_sql_campaign(
         runtime=runtime.model_dump(),
         request_cap=request_cap,
         record_rejections=record_rejections,
-        input_budget_bytes=3300,
+        input_budget_bytes=max_input_bytes,
         instructions=INSTRUCTIONS,
         schema_template=SQLSelectionPlan.model_json_schema(),
         binding_implementation_sha256=filehash(
@@ -263,7 +275,7 @@ def run_recovered_sql_campaign(
     (root / "frozen.json").write_text(json.dumps(frozen, indent=2), encoding="utf-8")
     cases = {c["case_id"]: c for c in json.loads(Path(reference).read_text())["cases"]}
     reports = []
-    with metered_transport(root, cap=request_cap, max_message_bytes=3300):
+    with metered_transport(root, cap=request_cap, max_message_bytes=max_input_bytes):
         for entry in inputs:
             if entry.get("upstream_rejected"):
                 report = dict(

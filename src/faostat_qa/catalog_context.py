@@ -121,7 +121,7 @@ def route_contexts(signatures, requirements, compatible, *, limit=None):
 
 class Catalog:
     def __init__(self, path, max_candidates=8):
-        if not 1 <= max_candidates <= 16:
+        if max_candidates is not None and not 1 <= max_candidates <= 16:
             raise ValueError("Candidate cap must be between 1 and 16")
         self.path = Path(path)
         self.max_candidates = max_candidates
@@ -171,7 +171,7 @@ class Catalog:
                     "examined": 0,
                     "reason": "No exact entity name resolved",
                 }
-            if len(entities) > 8:
+            if self.max_candidates is not None and len(entities) > 8:
                 return {
                     "candidates": [],
                     "entities": [],
@@ -242,7 +242,8 @@ class Catalog:
         return {
             "candidates": rows[: self.max_candidates],
             "entities": entities,
-            "truncated": len(rows) > self.max_candidates,
+            "truncated": self.max_candidates is not None
+            and len(rows) > self.max_candidates,
             "examined": total,
             "ranking": "SQLite FTS5 BM25; same global index for flat and HKB",
             "query_trace": {
@@ -371,7 +372,7 @@ def pack_candidates(question, retrieval, max_input_bytes=3300):
             ).encode("utf-8")
         )
 
-    if size() > max_input_bytes:
+    if max_input_bytes is not None and size() > max_input_bytes:
         raise ValueError(
             "Question and fixed schema exceed input budget; no inference allowed"
         )
@@ -387,14 +388,14 @@ def pack_candidates(question, retrieval, max_input_bytes=3300):
             card["source"],
         ]
         rows.append(json.dumps(row, separators=(",", ":")))
-        if size() > max_input_bytes:
+        if max_input_bytes is not None and size() > max_input_bytes:
             raise ValueError(
                 "Candidate packet exceeds budget; no candidates silently removed"
             )
         mapping[alias] = card["series_id"]
     payload["coverage"] = coverage_groups(question, retrieval, mapping)
     schema = decision_schema(payload["coverage"])
-    if size() > max_input_bytes:
+    if max_input_bytes is not None and size() > max_input_bytes:
         raise ValueError("Coverage packet exceeds budget")
     return {
         "actor_schema": schema,
@@ -436,7 +437,7 @@ class PackInput(BaseModel):
 
 def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300):
     """Independent tool-first graphs. Inject decision_runner for zero-inference acceptance."""
-    if not 1 <= max_input_bytes <= 3300:
+    if max_input_bytes is not None and not 1 <= max_input_bytes <= 3300:
         raise ValueError("Input budget must not exceed the verified-window byte guard")
     if method not in ("flat", "hkb"):
         raise ValueError("Unknown retrieval method")
@@ -546,7 +547,7 @@ def build_nl2context(method, catalog, decision_runner=None, max_input_bytes=3300
 
         # Preserve candidate information: reject an oversized packet instead of
         # silently deleting ranked rows after Tool execution.
-        if wire_size() > max_input_bytes:
+        if max_input_bytes is not None and wire_size() > max_input_bytes:
             return {
                 "model_ok": False,
                 "packet": packet,

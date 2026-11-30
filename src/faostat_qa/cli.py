@@ -82,6 +82,12 @@ def main():
         action="store_true",
         help="Count rejected retrievals in the result without sending them to SQL",
     )
+    for stage in (campaign, sql_campaign):
+        stage.add_argument(
+            "--free-mode",
+            action="store_true",
+            help="Use the model window without benchmark candidate or byte caps",
+        )
     args = parser.parse_args()
     if args.command == "recovered-sql-campaign":
         from .recovered_sql_campaign import run_recovered_sql_campaign
@@ -94,6 +100,7 @@ def main():
                     args.context_root,
                     args.destination,
                     record_rejections=args.record_rejections,
+                    **({"max_input_bytes": None} if args.free_mode else {}),
                 ),
                 indent=2,
             )
@@ -111,8 +118,10 @@ def main():
                         args.reference,
                         args.database,
                         args.destination,
-                        max_candidates=args.max_candidates,
-                        max_input_bytes=args.input_budget_bytes,
+                        max_candidates=None if args.free_mode else args.max_candidates,
+                        max_input_bytes=None
+                        if args.free_mode
+                        else args.input_budget_bytes,
                     ),
                     indent=2,
                 )
