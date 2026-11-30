@@ -7,7 +7,8 @@ The selected initial profile for an 8 GiB GPU and approximately 16 GiB system RA
 - **Output language:** American English (`en-US`).
 
 This pair is for initial smoke tests of model connectivity, structured output, and
-evidence flow. It has not yet been validated through live FAOSTAT-QA inference.
+evidence flow. It passed the native Ollama embedding and structured extraction smoke tests;
+see evidence/local-smoke-001. SDK actor-adapter acceptance remains pending.
 A smoke test does not establish retrieval or answer accuracy. The same pair must
 be used for both retrieval methods.
 
@@ -34,7 +35,8 @@ Official catalog sources, consulted 2026-11-29:
 
 The development machine already has `qwen3:4b`, `qwen3:8b` and local Qwen3 4B
 Instruct Q4/Q8 tags. Custom/local tags are not guaranteed to be pullable by others.
-No embedding model was listed in its Ollama inventory. Cloud aliases are not local
+No embedding model was listed at initial inventory inspection; the selected
+embedding model was subsequently downloaded for the recorded smoke test. Cloud aliases are not local
 inference and are excluded from this profile.
 
 Start with a 4B language model, a bounded context and concurrency one. Initially

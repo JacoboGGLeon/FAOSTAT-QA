@@ -27,8 +27,9 @@ Original source evidence retains its published language and spelling.
   conflicting observations. An unresolved identity keeps the comparison incomplete.
 - External Eval checks contexts, series, full observation evidence and answer status;
   reports omissions, false positives, examined cards and stage latency.
-- Local Ollama actor declarations and a budgeted embedding client. No live
-  inference or embedding retrieval result has been validated yet.
+- Local Ollama actor declarations and a budgeted embedding client. The native
+  endpoint smoke tests passed; dense retrieval and SDK actor-adapter acceptance
+  remain pending.
 
 ## Install and run locally
 
