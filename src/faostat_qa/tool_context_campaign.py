@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sqlite3
+import time
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
@@ -11,6 +12,7 @@ from urllib.request import urlopen
 import agentic_systems as toolkit
 
 from .adapter_experiment import metered_transport
+from .campaign_order import method_order
 from .catalog_context import (
     INSTRUCTIONS,
     L3_ROUTING_PROFILE,
@@ -68,6 +70,9 @@ def run_tool_context_campaign(
         "source_sha256": filehash(database),
         "catalog_sha256": filehash(root / "catalog.sqlite"),
         "request_cap": 20,
+        "case_order": {
+            c["case_id"]: method_order(c, "context") for c in golden["cases"]
+        },
         "max_candidates": max_candidates,
         "input_budget_bytes": max_input_bytes,
         "output_tokens": 512,
@@ -98,7 +103,8 @@ def run_tool_context_campaign(
     ):
         db.row_factory = sqlite3.Row
         for case in golden["cases"]:
-            for method in ("flat", "hkb"):
+            for method in method_order(case, "context"):
+                started = time.perf_counter()
                 result = build_nl2context(
                     method, catalog, max_input_bytes=max_input_bytes
                 ).run({"question": case["question"]}, timeout_s=150)
@@ -177,6 +183,7 @@ def run_tool_context_campaign(
                         truncated=data["packet"]["payload"]["truncated"],
                         input_bytes=data["packet"]["input_bytes_upper_bound"],
                     )
+                report["elapsed_ms"] = (time.perf_counter() - started) * 1000
                 reports.append(report)
                 (root / "results.json").write_text(
                     json.dumps(reports, indent=2), encoding="utf-8"

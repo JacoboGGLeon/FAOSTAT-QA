@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sqlite3
+import time
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
@@ -11,6 +12,7 @@ from urllib.request import urlopen
 import agentic_systems as toolkit
 
 from .adapter_experiment import metered_transport
+from .campaign_order import method_order
 from .catalog_context import validate_decision
 from .coverage import validate_coverage
 from .golden_campaign import SQLDraft, execute_model_sql
@@ -154,7 +156,7 @@ def prepare_inputs(reference, database, context_root):
     checks = json.loads((context_root / "checksums.json").read_text())
     inputs = []
     for case in json.loads(Path(reference).read_text())["cases"]:
-        for method in ("flat", "hkb"):
+        for method in method_order(case, "sql"):
             name = f"evidence/{case['case_id']}.{method}.run.json"
             path = context_root / name
             if filehash(path) != checks[name]:
@@ -237,6 +239,7 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
         for entry in inputs:
             name = f"{entry['case_id']}.{entry['method']}"
             payload = entry["payload"]
+            started = time.perf_counter()
             result = declare_generator(payload, runtime).run(payload, timeout_s=150)
             (root / "evidence" / f"{name}.run.json").write_text(
                 json.dumps(result.evidence(), indent=2), encoding="utf-8"
@@ -287,6 +290,7 @@ def run_recovered_sql_campaign(reference, database, context_root, destination):
                 )
             except Exception as exc:
                 report["error"] = str(exc)
+            report["elapsed_ms"] = (time.perf_counter() - started) * 1000
             reports.append(report)
             (root / "results.json").write_text(
                 json.dumps(reports, indent=2), encoding="utf-8"
