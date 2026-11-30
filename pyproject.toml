@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faostat-qa"
+version = "0.1.0a1"
+description = "Evidence-based evaluation of interchangeable tabular retrieval methods."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Jacobo Gerardo González León"}]
+dependencies = ["agentic-systems==2.1.9", "pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+ollama = ["agentic-systems[openai]==2.1.9"]
+dev = ["pytest>=8", "ruff>=0.9", "build", "twine"]
+
+[project.urls]
+Repository = "https://github.com/JacoboGGLeon/FAOSTAT-QA"
+Issues = "https://github.com/JacoboGGLeon/FAOSTAT-QA/issues"
+
+[project.scripts]
+faostat-qa = "faostat_qa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

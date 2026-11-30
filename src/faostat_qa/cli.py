@@ -1,0 +1,74 @@
+from __future__ import annotations
+import argparse
+import json
+import tempfile
+from pathlib import Path
+from .application import build_system
+from .contracts import BenchmarkCase
+from .corpus import import_hkb_v2
+from .evaluation import build_eval, score
+from .fixtures import synthetic_fixture
+from .retrieval import FlatRetriever, HKBRetriever
+from .store import SQLiteObservationStore
+
+
+def compare(path, case):
+    store = SQLiteObservationStore(path)
+    if case.snapshot_id != store.snapshot_id:
+        raise ValueError("Case/store snapshot mismatch")
+    results = {}
+    for name, kind in [("flat", FlatRetriever), ("hkb", HKBRetriever)]:
+        system = build_system(kind(store.cards), store)
+        result = system.run(
+            {"question": case.question, "query": case.query.model_dump()}, timeout_s=30
+        )
+        acceptance = build_eval(system, case, store.snapshot_id).run(timeout_s=30)
+        results[name] = {
+            "metrics": score(result, case),
+            "eval_ok": acceptance.ok,
+            "evidence": result.evidence(),
+        }
+    return {
+        "case_id": case.case_id,
+        "provenance_status": case.provenance_status,
+        "snapshot_id": store.snapshot_id,
+        "results": results,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="faostat-qa")
+    sub = parser.add_subparsers(dest="command", required=True)
+    demo = sub.add_parser(
+        "demo", help="Offline synthetic control: not a real FAOSTAT benchmark result"
+    )
+    demo.add_argument("--output", type=Path)
+    ingest = sub.add_parser("import-hkb-v2")
+    ingest.add_argument("snapshot", type=Path)
+    ingest.add_argument("database", type=Path)
+    evaluate = sub.add_parser("evaluate")
+    evaluate.add_argument("database", type=Path)
+    evaluate.add_argument("case", type=Path)
+    evaluate.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.command == "import-hkb-v2":
+        report = import_hkb_v2(args.snapshot, args.database)
+    elif args.command == "demo":
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture.sqlite"
+            _, _, case = synthetic_fixture(path)
+            report = compare(path, case)
+    else:
+        report = compare(
+            args.database,
+            BenchmarkCase.model_validate_json(args.case.read_text(encoding="utf-8")),
+        )
+    text = json.dumps(report, ensure_ascii=False, indent=2)
+    if getattr(args, "output", None):
+        args.output.write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    if "results" in report and not all(
+        r["metrics"]["passed"] and r["eval_ok"] for r in report["results"].values()
+    ):
+        raise SystemExit(1)

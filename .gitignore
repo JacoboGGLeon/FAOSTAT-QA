@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Corpus and run evidence (published separately)
+data/
+runs/
+*.sqlite
+*.sqlite-journal
+*.jsonl
+demo.json

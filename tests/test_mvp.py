@@ -1,0 +1,179 @@
+import sqlite3
+import pytest
+from faostat_qa.application import build_system
+from faostat_qa.cli import compare
+from faostat_qa.contracts import SQLPlan, Observation
+from faostat_qa.evaluation import build_eval, score
+from faostat_qa.fixtures import synthetic_fixture
+from faostat_qa.ollama import OllamaEmbeddings, declare_language_agent
+from faostat_qa.retrieval import FlatRetriever, HKBRetriever
+from faostat_qa.store import SQLiteObservationStore, build_sql, create_database
+
+
+@pytest.fixture
+def fixture(tmp_path):
+    path = tmp_path / "test.sqlite"
+    cards, rows, case = synthetic_fixture(path)
+    return path, cards, rows, case
+
+
+def test_same_series_sql_and_rows(fixture):
+    path, cards, rows, case = fixture
+    report = compare(path, case)
+    assert all(
+        result["metrics"]["passed"] and result["eval_ok"]
+        for result in report["results"].values()
+    )
+    flat, hkb = (report["results"][name] for name in ("flat", "hkb"))
+    assert flat["evidence"]["data"]["sql_plan"] == hkb["evidence"]["data"]["sql_plan"]
+    assert (
+        flat["metrics"]["candidates_examined"] > hkb["metrics"]["candidates_examined"]
+    )
+
+
+@pytest.mark.parametrize("kind", [FlatRetriever, HKBRetriever])
+def test_omitted_identity_is_pending_not_absent(fixture, kind):
+    path, cards, rows, case = fixture
+    store = SQLiteObservationStore(path)
+    result = build_system(
+        kind(tuple(c for c in cards if c.series_key != "rice-fao")), store
+    ).run({"question": case.question, "query": case.query.model_dump()})
+    assert result.ok and result.data["answer_status"] == "incomplete"
+    assert (
+        result.data["answer"]["pending_identities"][0]["status"] == "unresolved_series"
+    )
+    assert result.data["answer"]["missing_observations"] == []
+    assert not score(result, case)["passed"]
+
+
+def test_verified_identity_missing_year(fixture):
+    path, cards, rows, case = fixture
+    store = SQLiteObservationStore(path)
+    query = case.query.model_copy(update={"years": (2006,)})
+    result = build_system(FlatRetriever(cards), store).run(
+        {"question": "missing year", "query": query.model_dump()}
+    )
+    assert result.ok and result.data["answer_status"] == "incomplete"
+    assert not result.data["answer"]["pending_identities"]
+    assert len(result.data["answer"]["missing_observations"]) == 1
+
+
+def test_source_ambiguity(fixture):
+    _, cards, _, case = fixture
+    measure = case.query.measures[0].model_copy(update={"source_code": None})
+    result = FlatRetriever(cards).retrieve(
+        case.query.model_copy(update={"measures": (measure,)})
+    )
+    assert result.selections[0].status == "ambiguous_series"
+    assert len(result.selections[0].candidates) == 2
+
+
+def test_store_read_only_and_parameterization(fixture):
+    path, _, _, _ = fixture
+    store = SQLiteObservationStore(path)
+    with pytest.raises(sqlite3.OperationalError):
+        store.execute(SQLPlan(sql="DELETE FROM observations", parameters=()), (), ())
+    keys = ("x'); DROP TABLE observations; --",)
+    assert not store.execute(build_sql(keys, (2005,)), keys, (2005,)).rows
+
+
+def test_eval_rejects_snapshot_mismatch(fixture):
+    path, cards, _, case = fixture
+    store = SQLiteObservationStore(path)
+    with pytest.raises(ValueError, match="snapshot"):
+        build_eval(build_system(FlatRetriever(cards), store), case, "other")
+
+
+def test_conflict_retained(fixture, tmp_path):
+    _, cards, rows, case = fixture
+    other = rows[0].model_copy(update={"observation_id": "conflict", "value": "9.0"})
+    path = tmp_path / "conflict.sqlite"
+    create_database(path, "synthetic-v1", cards, (*rows, other))
+    result = build_system(FlatRetriever(cards), SQLiteObservationStore(path)).run(
+        {"question": case.question, "query": case.query.model_dump()}
+    )
+    assert result.ok and result.data["answer_status"] == "incomplete"
+    assert len(result.data["answer"]["observations"]) == 2
+    assert len(result.data["answer"]["conflict_periods"]) == 1
+
+
+def test_ollama_declares_without_inference():
+    agent = declare_language_agent("qwen3:4b")
+    assert agent.runtime.provider == "ollama-runtime"
+    with pytest.raises(ValueError):
+        declare_language_agent("qwen3.5:cloud")
+
+
+def test_embedding_cap_survives_client_recreation(tmp_path, monkeypatch):
+    path = tmp_path / "budget.sqlite"
+
+    def transport(self, route, payload=None):
+        if route == "/api/tags":
+            return {"models": [{"name": "embed:local", "digest": "pinned"}]}
+        return {"embeddings": [[0.1, 0.2]]}
+
+    monkeypatch.setattr(OllamaEmbeddings, "_request", transport)
+    client = OllamaEmbeddings("embed:local", "pinned", path, max_requests=1)
+    assert client.embed(["rice"]) == [[0.1, 0.2]]
+    with pytest.raises(RuntimeError):
+        OllamaEmbeddings("embed:local", "pinned", path, max_requests=1).embed(["rice"])
+    with pytest.raises(ValueError):
+        OllamaEmbeddings("embed:local", "pinned", path, max_requests=2)
+
+
+def test_actual_tool_events_and_lineage(fixture):
+    path, cards, _, case = fixture
+    result = build_system(FlatRetriever(cards), SQLiteObservationStore(path)).run(
+        {"question": case.question, "query": case.query.model_dump()}, timeout_s=20
+    )
+    names = {
+        event.name for run in result.walk() for event in run.tool_events if event.ok
+    }
+    assert {"retrieve", "construct_sql", "execute", "answer"} <= names
+    assert all(run.check_invariants().ok for run in result.walk())
+    assert result.evidence() == result.to_dict()
+
+
+def test_finite_value_contract():
+    with pytest.raises(ValueError):
+        Observation(
+            observation_id="x",
+            series_key="x",
+            year=2005,
+            value="NaN",
+            provenance=({"fixture": "synthetic"},),
+        )
+
+
+def test_embedding_failure_consumes_attempt(tmp_path, monkeypatch):
+    def broken(*args, **kwargs):
+        raise OSError("controlled transport failure")
+
+    monkeypatch.setattr(OllamaEmbeddings, "_request", broken)
+    path = tmp_path / "failed-budget.sqlite"
+    client = OllamaEmbeddings("embed:local", "pinned", path, max_requests=1)
+    with pytest.raises(OSError):
+        client.embed(["rice"])
+    with pytest.raises(RuntimeError):
+        client.embed(["rice"])
+
+
+def test_import_refuses_invalid_hashes(tmp_path):
+    import json
+    from faostat_qa.corpus import import_hkb_v2
+
+    source = tmp_path / "snapshot"
+    data = source / "artifacts/data"
+    data.mkdir(parents=True)
+    names = ("DOMAIN.jsonl", "SERIES.jsonl", "RECORDS.jsonl")
+    for name in names:
+        (data / name).write_text("{}\n", encoding="utf-8")
+    manifest = {
+        "schema_version": "2.0",
+        "files": {name: {"sha256": "wrong", "bytes": 3} for name in names},
+    }
+    (source / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    destination = tmp_path / "data.sqlite"
+    with pytest.raises(ValueError, match="checksum"):
+        import_hkb_v2(source, destination)
+    assert not destination.exists()

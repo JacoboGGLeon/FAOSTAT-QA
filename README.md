@@ -1,2 +1,81 @@
 # FAOSTAT-QA
-FAOSTAT-QA: evidence-based evaluation of interchangeable tabular retrieval methods, built with Agentic Systems and local Ollama.
+
+Evidence-based evaluation of interchangeable tabular retrieval methods.
+
+FAOSTAT-QA is the benchmark and Python package. HKB is one retrieval method;
+`fao2hkb` is a separate upstream data generator. The shared execution path is:
+
+```text
+question + frozen QuerySpec -> NL2Context [flat | HKB]
+                           -> NL2SQL [common parameterized builder]
+                           -> SQLite -> answer with source evidence
+```
+
+## Current alpha
+
+- Agentic Systems **2.1.9**, with its matching bundled authoring skill.
+- Typed QuerySpec, Retriever, ObservationStore and BenchmarkCase contracts.
+- Flat catalogue and HKB context-first retrieval over exactly the same cards.
+- Exact measure matching plus entity, context, unit and source filters. This
+  initial profile does not yet implement BM25, dense ranking or natural-language
+  QuerySpec generation; context restrictions are frozen benchmark inputs.
+- Source-aware observations, read-only SQLite and the same parameterized SQL.
+- Separate unresolved identities, ambiguous identities, missing observations and
+  conflicting observations. An unresolved identity keeps the comparison incomplete.
+- External Eval checks contexts, series, full observation evidence and answer status;
+  reports omissions, false positives, examined cards and stage latency.
+- Local Ollama actor declarations and a budgeted embedding client. No live
+  inference or embedding retrieval result has been validated yet.
+
+## Install and run locally
+
+From the repository root, using Python 3.10 or newer (3.12 recommended):
+
+```sh
+python -m venv .venv
+# Activate .venv using your shell's normal command.
+python -m pip install -e '.[dev,ollama]'
+python -m pytest -q
+faostat-qa demo --output demo.json
+```
+
+The demo is explicitly **synthetic**. Both methods should pass its evidence checks.
+The original question is retained, while the first experiment uses a supplied,
+frozen QuerySpec. This is not a demonstration of model-based NL understanding.
+
+Import a separately generated schema-2 snapshot:
+
+```sh
+faostat-qa import-hkb-v2 /path/to/snapshot faostat.sqlite
+faostat-qa evaluate faostat.sqlite /path/to/benchmark-case.json --output report.json
+```
+
+Import verifies file hashes and schema/domain/snapshot linkage. It does not certify
+the data against independent FAOSTAT source editions. The benchmark reference
+belongs outside solver Context. Existing database destinations are not overwritten.
+
+## Ollama and model selection
+
+Start with `qwen3-embedding:0.6b` for embeddings and `qwen3:4b` for language.
+A locally installed Qwen3 4B Instruct quantization can also be selected explicitly.
+See [model options](docs/models.md) and [the example profile](configs/ollama.local.json).
+Model file sizes are not peak VRAM requirements. Freeze digests, prompt versions,
+context limits and a persistent request budget before a live campaign.
+
+The embedding client uses `/api/embed`; language actors use Agentic Systems
+`ollama-runtime` with the `native` actor. The language factory only constructs an
+actor: a metered, consented live experiment runner remains future work. No cloud
+fallback or automatic model download is configured.
+
+## Development and release
+
+```sh
+python -m build
+python -m twine check dist/*
+```
+
+GitHub repository: https://github.com/JacoboGGLeon/FAOSTAT-QA
+Python distribution: `faostat-qa`; import: `faostat_qa`; CLI: `faostat-qa`.
+Version `0.1.0a1` is an initial candidate, not a PyPI publication claim.
+See [release setup](docs/release.md), [ADR-0001](docs/ADR-0001.md) and
+[validation scope](docs/validation.md).
