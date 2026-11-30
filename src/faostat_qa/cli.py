@@ -74,7 +74,22 @@ def main():
     campaign.add_argument("--context-only", action="store_true")
     campaign.add_argument("--max-candidates", type=int, default=8)
     campaign.add_argument("--input-budget-bytes", type=int, default=3300)
+    sql_campaign = sub.add_parser("recovered-sql-campaign")
+    for name in ("reference", "database", "context_root", "destination"):
+        sql_campaign.add_argument(name, type=Path)
     args = parser.parse_args()
+    if args.command == "recovered-sql-campaign":
+        from .recovered_sql_campaign import run_recovered_sql_campaign
+
+        print(
+            json.dumps(
+                run_recovered_sql_campaign(
+                    args.reference, args.database, args.context_root, args.destination
+                ),
+                indent=2,
+            )
+        )
+        return
     if args.command == "golden-campaign":
         if args.composition == "tool-first":
             if args.project_entities:

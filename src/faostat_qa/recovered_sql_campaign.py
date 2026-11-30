@@ -1,0 +1,268 @@
+"""Common NL2SQL actor over archived recovered context, without oracle cards."""
+
+import hashlib
+import json
+import sqlite3
+from collections import Counter
+from contextlib import closing
+from pathlib import Path
+from urllib.request import urlopen
+
+import agentic_systems as toolkit
+
+from .adapter_experiment import metered_transport
+from .catalog_context import validate_decision
+from .coverage import validate_coverage
+from .golden_campaign import SQLDraft, execute_model_sql
+from .ollama import LANGUAGE_MODEL
+
+INSTRUCTIONS = """Generate SQLite SQL from recovered context. Return JSON only. Authorized table: observations(row_id TEXT,series_id TEXT,year INTEGER). Return only row_id. Bind all supplied series IDs and observation years with ? parameters; use no other filters or tables. resolution=select means action=query and query every supplied series/year, even if a year may be absent. resolution=clarify means action=clarify, empty sql/parameters; never choose among alternatives. resolution=unresolved means action=unresolved and empty sql/parameters. resolution=incomplete means action=incomplete and query all available selected series/years while retaining the unresolved measures. Output sql and parameters in every case. Never infer observation availability or fabricate row IDs. No values or reference SQL are supplied."""
+
+
+def filehash(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def recovered_input(run):
+    if not run.get("ok") or not run["data"].get("model_ok"):
+        raise ValueError("Recovered context was not accepted")
+    data = run["data"]
+    packet = data["packet"]
+    decision = validate_decision(data["question"], data["decision"], packet["mapping"])
+    validate_coverage(decision, packet["payload"]["coverage"])
+    aliases = (
+        decision.ambiguity_ids
+        if decision.action == "clarify"
+        else decision.selected_ids
+    )
+    keys = {packet["mapping"][alias] for alias in aliases}
+    cards = [
+        {k: card[k] for k in ("series_id", "area", "element", "unit", "source")}
+        for card in data["retrieval_evidence"]["candidates"]
+        if card["series_id"] in keys
+    ]
+    if {c["series_id"] for c in cards} != keys:
+        raise ValueError("Recovered metadata missing")
+    return dict(
+        question=data["question"],
+        resolution=decision.action,
+        years=decision.years,
+        unsupported=decision.unsupported,
+        series_cards=sorted(cards, key=lambda c: c["series_id"]),
+    )
+
+
+def input_hash(payload):
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
+def message_size(payload):
+    system = (
+        INSTRUCTIONS
+        + "\nReturn a JSON object satisfying this JSON Schema: "
+        + json.dumps(SQLDraft.model_json_schema())
+    )
+    return len(
+        json.dumps(
+            [
+                dict(role="system", content=system),
+                dict(role="user", content=json.dumps(payload, indent=2)),
+            ]
+        ).encode()
+    )
+
+
+def execute_scoped(database, draft, payload):
+    """Strict action/parameter scope, read-only SQL, and returned-row membership."""
+    expected_action = {
+        "select": "query",
+        "clarify": "clarify",
+        "unresolved": "unresolved",
+        "incomplete": "incomplete",
+    }[payload["resolution"]]
+    if draft.action != expected_action:
+        raise ValueError("SQL action contradicts recovered resolution")
+    if expected_action in {"clarify", "unresolved"}:
+        if draft.sql.strip() or draft.parameters:
+            raise ValueError("Abstention must not execute SQL")
+        return []
+    keys = {c["series_id"] for c in payload["series_cards"]}
+    years = set(payload["years"])
+    if not keys or not years or not draft.sql.strip():
+        raise ValueError("Query requires recovered identities, years and SQL")
+    parameter_scope = {
+        int(p) if isinstance(p, str) and p.isdecimal() and int(p) in years else p
+        for p in draft.parameters
+    }
+    if parameter_scope != keys | years:
+        raise ValueError(
+            "SQL bound filters must exactly cover recovered identities and years"
+        )
+    rows = execute_model_sql(database, draft)
+    with closing(
+        sqlite3.connect(Path(database).resolve().as_uri() + "?mode=ro", uri=True)
+    ) as db:
+        for row_id in rows:
+            row = db.execute(
+                "SELECT series_id,year FROM observations WHERE row_id=?", (row_id,)
+            ).fetchone()
+            if row is None or row[0] not in keys or row[1] not in years:
+                raise ValueError("SQL returned a row outside recovered context")
+    return rows
+
+
+def prepare_inputs(reference, database, context_root):
+    context_root = Path(context_root)
+    frozen = json.loads((context_root / "frozen.json").read_text())
+    if (
+        filehash(reference) != frozen["reference_sha256"]
+        or filehash(database) != frozen["source_sha256"]
+    ):
+        raise ValueError("Reference/source differs from archived recovery")
+    checks = json.loads((context_root / "checksums.json").read_text())
+    inputs = []
+    for case in json.loads(Path(reference).read_text())["cases"]:
+        for method in ("flat", "hkb"):
+            name = f"evidence/{case['case_id']}.{method}.run.json"
+            path = context_root / name
+            if filehash(path) != checks[name]:
+                raise ValueError("Archived context checksum mismatch")
+            payload = recovered_input(json.loads(path.read_text()))
+            if payload["question"] != case["question"]:
+                raise ValueError("Question differs from archived recovery")
+            if message_size(payload) > 3300:
+                raise ValueError("SQL input exceeds frozen budget")
+            inputs.append(
+                dict(
+                    case_id=case["case_id"],
+                    method=method,
+                    payload=payload,
+                    context_sha256=filehash(path),
+                    input_sha256=input_hash(payload),
+                )
+            )
+    if len(inputs) != 20:
+        raise ValueError("Expected ten cases times two methods")
+    return inputs
+
+
+def run_recovered_sql_campaign(reference, database, context_root, destination):
+    if toolkit.__version__ != "2.1.9":
+        raise ValueError("SDK 2.1.9 required")
+    inputs = prepare_inputs(reference, database, context_root)
+    root = Path(destination)
+    root.mkdir(parents=True, exist_ok=False)
+    (root / "evidence").mkdir()
+    profile = json.loads(Path("configs/ollama.adapter.verified.json").read_text())
+    with urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as response:
+        inventory = json.load(response)
+    digest = next(
+        m["digest"] for m in inventory["models"] if m["name"] == LANGUAGE_MODEL
+    )
+    if digest != profile["digest"]:
+        raise ValueError("Pinned model changed")
+    runtime = toolkit.runtime(
+        provider="ollama-runtime",
+        model=LANGUAGE_MODEL,
+        endpoint=profile["endpoint"],
+        timeout_s=150,
+        max_retries=0,
+        max_turns=1,
+        max_tool_calls=1,
+        max_tokens=512,
+        max_concurrency=1,
+    )
+    generator = toolkit.Agent(
+        "NL2SQL_recovered_context",
+        runtime=runtime,
+        framework=toolkit.framework("native"),
+        instructions=INSTRUCTIONS,
+        contract={"output_schema": SQLDraft.model_json_schema()},
+    )
+    frozen = dict(
+        composition="recovered-context-sql-v1",
+        sdk=toolkit.__version__,
+        model=LANGUAGE_MODEL,
+        digest=digest,
+        runtime=runtime.model_dump(),
+        request_cap=20,
+        input_budget_bytes=3300,
+        instructions=INSTRUCTIONS,
+        schema=SQLDraft.model_json_schema(),
+        reference_sha256=filehash(reference),
+        source_sha256=filehash(database),
+        parent_context_frozen_sha256=filehash(Path(context_root) / "frozen.json"),
+        generator_implementation_sha256=filehash(__file__),
+        inputs=inputs,
+        scope="Twenty independent common-generator calls over archived V5 recovered contexts; no new recovery or oracle metadata. Identical projected inputs do not discriminate retrievers.",
+    )
+    (root / "frozen.json").write_text(json.dumps(frozen, indent=2), encoding="utf-8")
+    cases = {c["case_id"]: c for c in json.loads(Path(reference).read_text())["cases"]}
+    reports = []
+    with metered_transport(root, cap=20, max_message_bytes=3300):
+        for entry in inputs:
+            name = f"{entry['case_id']}.{entry['method']}"
+            payload = entry["payload"]
+            result = generator.run(payload, timeout_s=150)
+            (root / "evidence" / f"{name}.run.json").write_text(
+                json.dumps(result.evidence(), indent=2), encoding="utf-8"
+            )
+            report = dict(
+                case_id=entry["case_id"],
+                method=entry["method"],
+                passed=False,
+                model_ok=result.ok,
+                input_sha256=entry["input_sha256"],
+            )
+            try:
+                if not result.ok:
+                    raise ValueError("SQL actor failed; raw evidence retained")
+                draft = SQLDraft.model_validate(result.data)
+                report["draft"] = draft.model_dump()
+                observed = execute_scoped(database, draft, payload)
+                case = cases[entry["case_id"]]
+                expected_action = {
+                    "answer": "query",
+                    "missing_observation": "query",
+                    "unresolved_series": "unresolved",
+                    "clarify": "clarify",
+                    "incomplete": "incomplete",
+                }[case["expected_action"]]
+                metrics = dict(
+                    action_exact=draft.action == expected_action,
+                    rows_exact=Counter(observed)
+                    == Counter(r["row_id"] for r in case["expected_rows"]),
+                    scope_valid=True,
+                )
+                report.update(
+                    passed=all(metrics.values()), metrics=metrics, row_ids=observed
+                )
+            except Exception as exc:
+                report["error"] = str(exc)
+            reports.append(report)
+            (root / "results.json").write_text(
+                json.dumps(reports, indent=2), encoding="utf-8"
+            )
+    with closing(sqlite3.connect(root / "budget.sqlite")) as db:
+        attempts = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+    pairs = [
+        inputs[i]["input_sha256"] == inputs[i + 1]["input_sha256"]
+        for i in range(0, 20, 2)
+    ]
+    summary = dict(
+        attempts=attempts,
+        results=len(reports),
+        flat_passed=sum(r["passed"] for r in reports if r["method"] == "flat"),
+        hkb_passed=sum(r["passed"] for r in reports if r["method"] == "hkb"),
+        identical_input_pairs=sum(pairs),
+        new_recovery_calls=0,
+    )
+    (root / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (root / "checksums.json").write_text(
+        json.dumps(
+            {p.relative_to(root).as_posix(): filehash(p) for p in root.rglob("*.json")},
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return summary

@@ -184,3 +184,12 @@ V4 adds an explicit English rice-metadata obligation profile. Shared Tools filte
 
 
 V5 derives per-query admissible output domains/cardinalities from metadata obligations. Each actual schema is archived with its packet. Agentic Systems 2.1.9 native output_schema adds instructions and post-validation; this route does not request Ollama constrained decoding. The supported policy determines the result, so future V5 scores measure bounded policy compliance rather than unconstrained semantic selection. Offline acceptance only; see ADR.
+
+
+Generate SQL from archived accepted recovery with the same actor for both methods:
+
+```sh
+faostat-qa recovered-sql-campaign benchmarks/rice-v1/golden.json runs/ground-truth-004/source.sqlite docs/evidence/tool-first-v5-live-001 runs/new-sql-campaign
+```
+
+This command performs up to twenty independent local-model requests and must be explicitly authorized. It verifies archived context hashes and supplies only recovered metadata, resolution and years. SQL execution is read-only and scoped; golden rows/SQL never enter the generator. Identical projected contexts test generator repeatability rather than retriever differences.
