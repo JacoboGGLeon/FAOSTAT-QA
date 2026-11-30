@@ -118,3 +118,19 @@ The local open-weight profile uses SQLite plus sqlite-vec 0.1.9.
 `SQLiteVecIndex` provides exact cosine search with context/key filters; FAISS is a
 possible alternate index, independent of the flat/HKB retrieval strategy. Dense
 ranking is not yet wired into the metadata retrievers.
+
+
+## Source Ground Truth and Golden Reference
+
+The library generates method-independent references directly from original CSVs:
+
+```sh
+faostat-qa ground-truth GT.zip QI.zip runs/new-reference
+faostat-qa verify-reference runs/new-reference GT.zip QI.zip
+```
+
+It creates source.sqlite, observations.jsonl, coverage.json, manifest.json,
+golden.json, and checksums.json in a new directory. The initial frozen suite is
+[benchmarks/rice-v1](benchmarks/rice-v1/README.md). Model evaluation has not been
+run against it. Source-grounded SQL/CSV verification does not replace independent
+human adjudication or verification against a separate FAOSTAT edition.

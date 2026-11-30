@@ -4,7 +4,7 @@ Target SDK: agentic-systems==2.1.9. Reviewed wheel SHA-256:
 `c0e8f7046dd4a839225f2673de8d5cceecef7d8ba7cecbc00bd706fa5311c233`.
 The matching authoring skill is installed in `.agents/skills/agentic-systems`.
 
-19 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
+20 local tests passed on Python 3.14, including an installed-wheel run. Wheel and
 sdist passed twine check.
 
 Local tests cover the synthetic positive comparison, equal SQL/evidence, omitted
@@ -31,3 +31,12 @@ Not run: broad/repeated actor acceptance, embedding ranking in retrievers, langu
 Athena/ADA integration and the full original corpus. The first experiment uses
 frozen QuerySpecs. Returning observed rows is the initial answer contract;
 aggregation, country eligibility and derived calculations need explicit case rules.
+
+
+Ground-truth preparation: all 49,566 GT/QI rice records were read directly from
+source CSVs into a method-independent database. Ten reference cases were frozen
+in benchmarks/rice-v1. Hashes and reference SQL passed verification; eight unique
+supporting records were reread from original CSVs. No additional model evaluation
+was run. The initial context-label draft was corrected before the final freeze;
+local draft directories remain preserved. External human adjudication and an
+independent FAOSTAT edition comparison remain pending.

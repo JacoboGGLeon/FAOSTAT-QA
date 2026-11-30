@@ -2,3 +2,5 @@ include LICENSE README.md
 recursive-include docs *.md *.json
 recursive-include configs *.json
 recursive-include tests *.py
+
+recursive-include benchmarks *.json *.md

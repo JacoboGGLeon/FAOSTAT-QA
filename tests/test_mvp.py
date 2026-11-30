@@ -306,3 +306,32 @@ def test_recorded_adapter_campaigns_keep_failure_and_success_distinct():
         (root / "ollama-adapter-002/evidence/structured.run.json").read_text()
     )
     assert StructuredQuery.model_validate(structured["data"]).model_dump() == expected
+
+
+def test_frozen_golden_distinguishes_ambiguity_missing_and_incomplete():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "benchmarks/rice-v1"
+    gold = json.loads((root / "golden.json").read_text())
+    cases = {case["case_id"]: case for case in gold["cases"]}
+    assert len(cases) == 10
+    assert cases["exact-methane"]["expected_rows"][0]["value"] == "5.459100"
+    absent = cases["missing-year"]
+    assert (
+        absent["expected_series"]
+        and absent["expected_contexts"] == ["GT"]
+        and not absent["expected_rows"]
+    )
+    assert absent["verified_series_evidence"]
+    ambiguous = cases["ambiguous-emissions"]
+    assert len(ambiguous["candidate_series"]) == 3 and not ambiguous["expected_series"]
+    assert ambiguous["reference_response"]["clarification"]
+    partial = cases["unavailable-measure"]
+    assert (
+        partial["expected_action"] == "incomplete"
+        and len(partial["expected_rows"]) == 1
+    )
+    assert partial["unresolved_measures"] == ["production_volume", "production_value"]
+    assert not cases["unavailable-unit"]["expected_series"]
+    assert json.loads((root / "verification.json").read_text())["passed"]

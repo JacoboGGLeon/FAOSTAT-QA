@@ -55,7 +55,34 @@ def main():
     for command in ("scaffold", "smoke", "adapter-smoke"):
         experiment = sub.add_parser(command)
         experiment.add_argument("destination", type=Path)
+    truth = sub.add_parser("ground-truth")
+    truth.add_argument("gt_zip", type=Path)
+    truth.add_argument("qi_zip", type=Path)
+    truth.add_argument("destination", type=Path)
+    verify = sub.add_parser("verify-reference")
+    verify.add_argument("reference", type=Path)
+    verify.add_argument("gt_zip", type=Path)
+    verify.add_argument("qi_zip", type=Path)
     args = parser.parse_args()
+    if args.command == "verify-reference":
+        from .reference_validation import verify_ground_truth
+
+        print(
+            json.dumps(
+                verify_ground_truth(args.reference, [args.gt_zip, args.qi_zip]),
+                indent=2,
+            )
+        )
+        return
+    if args.command == "ground-truth":
+        from .ground_truth import build_ground_truth
+
+        print(
+            json.dumps(
+                build_ground_truth(args.gt_zip, args.qi_zip, args.destination), indent=2
+            )
+        )
+        return
     if args.command in ("scaffold", "smoke", "adapter-smoke"):
         if args.command == "adapter-smoke":
             from .adapter_experiment import adapter_smoke

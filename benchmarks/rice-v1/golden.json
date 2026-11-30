@@ -1,0 +1,1069 @@
+{
+  "schema_version": "golden-1",
+  "status": "source-grounded initial reference; not independently human-adjudicated",
+  "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+  "policy": {
+    "ambiguity": "Clarify when one requested measure has multiple possible element identities.",
+    "coverage": "Require every requested entity/year/measure. Never silently exclude a country.",
+    "units": "No implicit conversion. Blank QI unit is preserved; the index base is in the element label.",
+    "reference_independence": "Built directly from original CSVs using separate source SQL, never from HKB outputs or model answers."
+  },
+  "cases": [
+    {
+      "case_id": "exact-methane",
+      "language": "en-US",
+      "question": "What were Mexico's rice cultivation CH4 emissions in 2020, in kt, using FAO TIER 1?",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "answer",
+      "retrieval_difficulty": "exact",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_contexts": [
+        "GT"
+      ],
+      "expected_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        }
+      ],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "GT"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        }
+      ],
+      "reference_response": {
+        "action": "answer",
+        "observations": [
+          {
+            "table_code": "GT",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2020,
+            "value": "5.459100",
+            "flag": "E",
+            "note": "",
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 1232949
+          }
+        ],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "exact-index",
+      "language": "en-US",
+      "question": "What was Mexico's gross rice production index in 2020 (2014-2016 = 100)?",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "answer",
+      "retrieval_difficulty": "exact",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='QI' AND area_code='138' AND element_code='432' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE table_code='QI' AND area_code='138' AND element_code='432' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+      ],
+      "expected_series": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94"
+      ],
+      "expected_contexts": [
+        "QI"
+      ],
+      "expected_rows": [
+        {
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "27",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "year": 2020,
+          "value": "122.680000",
+          "flag": "E",
+          "note": "",
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+          "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+          "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+          "row_number": 853064
+        }
+      ],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "QI"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "27",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "year": 2020,
+          "value": "122.680000",
+          "flag": "E",
+          "note": "",
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+          "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+          "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+          "row_number": 853064
+        }
+      ],
+      "reference_response": {
+        "action": "answer",
+        "observations": [
+          {
+            "table_code": "QI",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "27",
+            "item": "Rice",
+            "element_code": "432",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source_code": "",
+            "source": "",
+            "year": 2020,
+            "value": "122.680000",
+            "flag": "E",
+            "note": "",
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+            "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+            "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+            "row_number": 853064
+          }
+        ],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "multi-country",
+      "language": "en-US",
+      "question": "Report rice cultivation CH4 emissions for India and Mexico in 2020, in kt, using FAO TIER 1.",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "answer",
+      "retrieval_difficulty": "multiple-entities",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code IN ('100','138') AND element_code='7225' AND source_code='3050' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code IN ('100','138') AND element_code='7225' AND source_code='3050' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+      ],
+      "expected_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef"
+      ],
+      "expected_contexts": [
+        "GT"
+      ],
+      "expected_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        },
+        {
+          "table_code": "GT",
+          "area_code": "100",
+          "area": "India",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "4750.971600",
+          "flag": "E",
+          "note": "",
+          "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          "row_id": "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 903784
+        }
+      ],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "GT"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        },
+        {
+          "table_code": "GT",
+          "area_code": "100",
+          "area": "India",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "4750.971600",
+          "flag": "E",
+          "note": "",
+          "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+          "row_id": "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 903784
+        }
+      ],
+      "reference_response": {
+        "action": "answer",
+        "observations": [
+          {
+            "table_code": "GT",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2020,
+            "value": "5.459100",
+            "flag": "E",
+            "note": "",
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 1232949
+          },
+          {
+            "table_code": "GT",
+            "area_code": "100",
+            "area": "India",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2020,
+            "value": "4750.971600",
+            "flag": "E",
+            "note": "",
+            "series_id": "df7abfcad9f5665666acc48d643f557a24ceece5ac3b9cd04e69bce8d7d481ef",
+            "row_id": "6aa596a396f1efb6057f847e7929e579ad2dd17169ee65870bd398f89a1105ce",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 903784
+          }
+        ],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "multi-year",
+      "language": "en-US",
+      "question": "Report Mexico's rice cultivation CH4 emissions for 2019 and 2020, in kt, using FAO TIER 1.",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "answer",
+      "retrieval_difficulty": "exact",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year IN (2019,2020) ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year IN (2019,2020) ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_contexts": [
+        "GT"
+      ],
+      "expected_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2019,
+          "value": "4.421900",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "e920f98fcc7541e52c031dd3197fd92bc2a6f2aa24850d407276b94710d8ec8d",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232948
+        },
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        }
+      ],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "GT"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2019,
+          "value": "4.421900",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "e920f98fcc7541e52c031dd3197fd92bc2a6f2aa24850d407276b94710d8ec8d",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232948
+        },
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        }
+      ],
+      "reference_response": {
+        "action": "answer",
+        "observations": [
+          {
+            "table_code": "GT",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2019,
+            "value": "4.421900",
+            "flag": "E",
+            "note": "",
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "row_id": "e920f98fcc7541e52c031dd3197fd92bc2a6f2aa24850d407276b94710d8ec8d",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 1232948
+          },
+          {
+            "table_code": "GT",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2020,
+            "value": "5.459100",
+            "flag": "E",
+            "note": "",
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 1232949
+          }
+        ],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "multi-context",
+      "language": "en-US",
+      "question": "Report Mexico's 2020 rice cultivation CH4 emissions (kt, FAO TIER 1) and gross rice production index (2014-2016 = 100). Keep the measures separate.",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "answer",
+      "retrieval_difficulty": "multiple-contexts",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE area_code='138' AND year=2020 AND ((table_code='GT' AND element_code='7225' AND source_code='3050') OR (table_code='QI' AND element_code='432')) ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE area_code='138' AND year=2020 AND ((table_code='GT' AND element_code='7225' AND source_code='3050') OR (table_code='QI' AND element_code='432')) ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_series": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_contexts": [
+        "GT",
+        "QI"
+      ],
+      "expected_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        },
+        {
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "27",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "year": 2020,
+          "value": "122.680000",
+          "flag": "E",
+          "note": "",
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+          "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+          "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+          "row_number": 853064
+        }
+      ],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "GT",
+        "QI"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        },
+        {
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "27",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "year": 2020,
+          "value": "122.680000",
+          "flag": "E",
+          "note": "",
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+          "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+          "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+          "row_number": 853064
+        }
+      ],
+      "reference_response": {
+        "action": "answer",
+        "observations": [
+          {
+            "table_code": "GT",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2020,
+            "value": "5.459100",
+            "flag": "E",
+            "note": "",
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 1232949
+          },
+          {
+            "table_code": "QI",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "27",
+            "item": "Rice",
+            "element_code": "432",
+            "element": "Gross Production Index Number (2014-2016 = 100)",
+            "unit": "",
+            "source_code": "",
+            "source": "",
+            "year": 2020,
+            "value": "122.680000",
+            "flag": "E",
+            "note": "",
+            "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+            "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+            "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+            "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+            "row_number": 853064
+          }
+        ],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "ambiguous-emissions",
+      "language": "en-US",
+      "question": "What were Mexico's rice emissions in 2020, in kt, using FAO TIER 1?",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "clarify",
+      "retrieval_difficulty": "ambiguous-measure",
+      "sql_complexity": "not-applicable",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND year=2020 AND source_code='3050' ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": null,
+      "candidate_series": [
+        "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+        "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23"
+      ],
+      "expected_series": [],
+      "expected_contexts": [
+        "GT"
+      ],
+      "expected_rows": [],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "GT"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "724413",
+          "element": "Emissions (CO2eq) from CH4 (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "152.854800",
+          "flag": "E",
+          "note": "",
+          "series_id": "968467fed1a4592065149c1475b556802bc63460f8999a3ec0dcf4ec9c753a94",
+          "row_id": "282a405623996a4a804d23b9330e32d621c758dfdc2deaacadc9888163ce8bc6",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1233015
+        },
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        },
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "723113",
+          "element": "Emissions (CO2eq) (AR5)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "152.854800",
+          "flag": "E",
+          "note": "",
+          "series_id": "d59790aef3f4500f0f3eaaf70aae461527a259d169ae55f637be124210bbca23",
+          "row_id": "92d181234bd421ec085223c811be2c67b65a970d6e5682f7f9c18a09e2df869e",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1233081
+        }
+      ],
+      "reference_response": {
+        "action": "clarify",
+        "observations": [],
+        "clarification": "Specify the emission element: CH4, CO2eq (AR5), or CO2eq from CH4 (AR5).",
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "ambiguous-index",
+      "language": "en-US",
+      "question": "What was Mexico's rice production index in 2020?",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "clarify",
+      "retrieval_difficulty": "ambiguous-measure",
+      "sql_complexity": "not-applicable",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='QI' AND area_code='138' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": null,
+      "candidate_series": [
+        "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+        "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af"
+      ],
+      "expected_series": [],
+      "expected_contexts": [
+        "QI"
+      ],
+      "expected_rows": [],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "QI"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [
+        {
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "27",
+          "item": "Rice",
+          "element_code": "432",
+          "element": "Gross Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "year": 2020,
+          "value": "122.680000",
+          "flag": "E",
+          "note": "",
+          "series_id": "74de71f6ec79130c4eb50cc6a28807d62825d648ccc699ae0fba1801cfe37e94",
+          "row_id": "5abd870cc29440ef009de0202b542297ffbf8b88664caf678a2f58fc890158ef",
+          "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+          "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+          "row_number": 853064
+        },
+        {
+          "table_code": "QI",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "27",
+          "item": "Rice",
+          "element_code": "434",
+          "element": "Gross per capita Production Index Number (2014-2016 = 100)",
+          "unit": "",
+          "source_code": "",
+          "source": "",
+          "year": 2020,
+          "value": "117.130000",
+          "flag": "E",
+          "note": "",
+          "series_id": "a5491632eb342fa550f53e7ef5c9f8671be5a6c0a4a2b47511f2ebcd62a896af",
+          "row_id": "55daed15a946741d1cc406927bfb3645592af475bf989d16388d0f4ad1bda385",
+          "source_file_id": "04c58034493d91f02e2495570d3864212ac870ec7f829a5f22577d143a6a8a72",
+          "archive_member": "Production_Indices_E_All_Data_(Normalized).csv",
+          "row_number": 853128
+        }
+      ],
+      "reference_response": {
+        "action": "clarify",
+        "observations": [],
+        "clarification": "Specify gross production index or gross per capita production index.",
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "missing-year",
+      "language": "en-US",
+      "question": "What were Mexico's rice cultivation CH4 emissions in 1800, in kt, using FAO TIER 1?",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "missing_observation",
+      "retrieval_difficulty": "no-data",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=1800 ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=1800 ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_contexts": [
+        "GT"
+      ],
+      "expected_rows": [],
+      "verified_series_evidence": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2050,
+          "value": "7.250600",
+          "flag": "F",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "e0eba7c80246f126de174b9e78fc8dda4350f3b14dfbe744283c2c26e1f87e0e",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232955
+        }
+      ],
+      "candidate_contexts": [
+        "GT"
+      ],
+      "unresolved_measures": [],
+      "source_evidence_rows": [],
+      "reference_response": {
+        "action": "missing_observation",
+        "observations": [],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "unavailable-unit",
+      "language": "en-US",
+      "question": "What were Mexico's rice cultivation CH4 emissions in USD in 2020, using FAO TIER 1?",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "unresolved_series",
+      "retrieval_difficulty": "incompatible-unit",
+      "sql_complexity": "selection",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=2020 AND unit='USD' ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=2020 AND unit='USD' ORDER BY table_code,series_id,year,row_id",
+      "candidate_series": [],
+      "expected_series": [],
+      "expected_contexts": [],
+      "expected_rows": [],
+      "verified_series_evidence": [],
+      "candidate_contexts": [],
+      "unresolved_measures": [],
+      "source_evidence_rows": [],
+      "reference_response": {
+        "action": "unresolved_series",
+        "observations": [],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": []
+      }
+    },
+    {
+      "case_id": "unavailable-measure",
+      "language": "en-US",
+      "question": "Compare Mexico's rice production volume (t), production value (USD), and CH4 emissions (kt, FAO TIER 1) in 2020 using this snapshot.",
+      "source_snapshot_id": "source-rice:66a9a68e1684fd8551ed676d24ab655025b06947dce6e18367ba9bd8cb88cbfd",
+      "expected_action": "incomplete",
+      "retrieval_difficulty": "unsupported-measure",
+      "sql_complexity": "not-applicable",
+      "evidence_sql": "SELECT * FROM observations WHERE table_code='GT' AND area_code='138' AND element_code='7225' AND source_code='3050' AND year=2020 ORDER BY table_code,series_id,year,row_id",
+      "reference_sql": null,
+      "candidate_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_series": [
+        "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515"
+      ],
+      "expected_contexts": [
+        "GT"
+      ],
+      "expected_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        }
+      ],
+      "verified_series_evidence": [],
+      "candidate_contexts": [
+        "GT"
+      ],
+      "unresolved_measures": [
+        "production_volume",
+        "production_value"
+      ],
+      "source_evidence_rows": [
+        {
+          "table_code": "GT",
+          "area_code": "138",
+          "area": "Mexico",
+          "item_code": "5060",
+          "item": "Rice Cultivation",
+          "element_code": "7225",
+          "element": "Emissions (CH4)",
+          "unit": "kt",
+          "source_code": "3050",
+          "source": "FAO TIER 1",
+          "year": 2020,
+          "value": "5.459100",
+          "flag": "E",
+          "note": "",
+          "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+          "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+          "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+          "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+          "row_number": 1232949
+        }
+      ],
+      "reference_response": {
+        "action": "incomplete",
+        "observations": [
+          {
+            "table_code": "GT",
+            "area_code": "138",
+            "area": "Mexico",
+            "item_code": "5060",
+            "item": "Rice Cultivation",
+            "element_code": "7225",
+            "element": "Emissions (CH4)",
+            "unit": "kt",
+            "source_code": "3050",
+            "source": "FAO TIER 1",
+            "year": 2020,
+            "value": "5.459100",
+            "flag": "E",
+            "note": "",
+            "series_id": "9a21cebe85cb6f803d11f5c263482957ca9df853d0a45dfefc257509642bb515",
+            "row_id": "108dd812e5c36bc22fe788227164f92dbf3254ce39c1b23fe6238d62aa7b3457",
+            "source_file_id": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+            "archive_member": "Emissions_Totals_E_All_Data_(Normalized).csv",
+            "row_number": 1232949
+          }
+        ],
+        "clarification": null,
+        "scope": "Only the audited GT/QI rice snapshot; missing here does not mean missing from all FAOSTAT.",
+        "limitations": [
+          "Production volume and value are not provided by these GT/QI rice tables. Do not exclude Mexico or substitute a production index for volume/value."
+        ]
+      }
+    }
+  ]
+}
