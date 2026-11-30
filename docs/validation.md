@@ -78,3 +78,6 @@ V4 live campaign: twenty attempts, flat 5/10 and HKB 6/10. Eleven decisions acce
 
 
 V5 per-query contract: 65 offline tests passed; twenty fixture traversals preserved validated business decisions, maximum calculated 2,841 bytes. Nine historical rejected responses excluded; eleven historical passes still admissible. SDK native output_schema is prompt plus post-validation, not provider constrained decoding. No new inference. See ADR and v4-rejection-diagnosis-offline-002.
+
+
+V5 live campaign: twenty attempts without retries; flat 10/10 and HKB 10/10, all packet contracts and independent reference checks passed. Tool years and required identities retained 20/20; maximum calculated input 2,841 bytes. Requests still omit response_format. These are development-set policy-compliance results, not unconstrained model accuracy or general retriever superiority. Evidence: tool-first-v5-live-001. No generated NL2SQL.
